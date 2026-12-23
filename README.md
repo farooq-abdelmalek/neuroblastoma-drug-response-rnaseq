@@ -10,7 +10,7 @@ The design includes 16 reported biological samples, four in each time-by-treatme
 
 ## Development status
 
-Phase 3: repository initialized; Linux and Docker runtime verification pending. No FASTQ, reference sequences, counts or differential expression results have been acquired or analyzed. No biological results are claimed.
+Phase 3: repository initialized, restored into Ubuntu, and initial Linux/Docker smoke and cached rerun verified. See [runtime verification](docs/phase3-runtime.md). No FASTQ, reference sequences, counts or differential expression results have been acquired or analyzed. No biological results are claimed.
 
 ## Verify the design
 

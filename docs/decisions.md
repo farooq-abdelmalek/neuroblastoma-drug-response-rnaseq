@@ -12,8 +12,8 @@ GSE104526 was selected after comparison of 13 studies (12 oncology studies and a
 
 The approved plan is preserved verbatim as a historical prespecification in statistical-analysis-plan.md. Its original proposed-status wording reflects its creation date; approval was subsequently granted by the project owner. The treatment-by-time interaction is the primary endpoint, with separate time-specific comparisons secondary. The independence of reported biological replicates and unknown batch structure remain limitations. Use Salmon, tximport, DESeq2 and Reactome/fgsea in later phases; exact tool images and reference checksums will be resolved before use. No expression data have been inspected.
 
-## Phase 3 — open
+## Phase 3 - runtime verified; final synchronization pending
 
 Keep the first commits in a local staging repository because WSL access and Docker daemon access failed in the restricted Windows session. Git Bash also failed to create an MSYS runtime object. This is not proof that the user's interactive Ubuntu session is broken. Preserve history through a Git bundle and migrate into Linux after the runtime is checked. Configured Git identity is repository-local, using the account-derived GitHub noreply address; confirm attribution on GitHub before pushing. No external repository has been created and no push authorized.
 
-Use Nextflow DSL2 and Docker. Target Nextflow 26.04.9 and Java 21 LTS. The synthetic smoke container uses a dated Ubuntu image tag pending digest verification. Base R 4.6.1 supports the existing design checks; the biology toolchain remains deliberately uninstalled until its corresponding phases. The code license awaits an owner decision.
+Use Nextflow DSL2 and Docker. Target Nextflow 26.04.9 and Java 21 LTS. The owner retrieved the dated Ubuntu image, verified its digest, and passed the initial workflow and cached rerun. The configuration now pins that digest; the revised harness requires a final Ubuntu rerun. See phase3-runtime.md. Base R 4.6.1 supports the existing design checks; the biology toolchain remains deliberately uninstalled until its corresponding phases. The code license awaits an owner decision.

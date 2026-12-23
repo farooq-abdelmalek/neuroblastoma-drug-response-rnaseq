@@ -56,7 +56,7 @@ Run from the repository root in Ubuntu:
 bash scripts/smoke.sh
 ```
 
-The script verifies Nextflow version, Docker connectivity, pulls only the small dated smoke image, records its RepoDigest and uses that digest for both runs. It checks the published synthetic output against the input on the initial run and with resume. Inspect the second log for CACHED. Outputs and logs are ignored under .smoke/. A successful run demonstrates basic execution and caching only. The smoke image is not the final scientific environment. The digest must be recorded before closing the gate.
+The script verifies Nextflow version, Docker connectivity, pulls only the small smoke image at the immutable digest verified in phase3-runtime.md, records the digest and uses that image for both runs. It checks the published synthetic output against the input on the initial run and with resume. Inspect the second log for CACHED. Outputs and logs are ignored under .smoke/. A successful run demonstrates basic execution and caching only. The smoke image is not the final scientific environment. The initial run and cached rerun passed, and the digest is now recorded; repeat after synchronizing the lock commit.
 
 R 4.6.1 base-R design tests were verified in Windows. Repeat in Linux when R is available or in an approved R container. Bioinformatics containers will use pinned versions and verified image digests before their first use. Full resource limits must be validated before biological work; the smoke task requests 1 CPU and 256 MB.
 
