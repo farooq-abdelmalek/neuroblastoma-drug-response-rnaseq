@@ -12,8 +12,14 @@ GSE104526 was selected after comparison of 13 studies (12 oncology studies and a
 
 The approved plan is preserved verbatim as a historical prespecification in statistical-analysis-plan.md. Its original proposed-status wording reflects its creation date; approval was subsequently granted by the project owner. The treatment-by-time interaction is the primary endpoint, with separate time-specific comparisons secondary. The independence of reported biological replicates and unknown batch structure remain limitations. Use Salmon, tximport, DESeq2 and Reactome/fgsea in later phases; exact tool images and reference checksums will be resolved before use. No expression data have been inspected.
 
-## Phase 3 - runtime verified; final synchronization pending
+## Phase 3 - approved and completed
 
 Keep the first commits in a local staging repository because WSL access and Docker daemon access failed in the restricted Windows session. Git Bash also failed to create an MSYS runtime object. This is not proof that the user's interactive Ubuntu session is broken. Preserve history through a Git bundle and migrate into Linux after the runtime is checked. Configured Git identity is repository-local, using the account-derived GitHub noreply address; confirm attribution on GitHub before pushing. No external repository has been created and no push authorized.
 
 Use Nextflow DSL2 and Docker. Target Nextflow 26.04.9 and Java 21 LTS. The owner retrieved the dated Ubuntu image, verified its digest, and passed the initial workflow and cached rerun. The configuration now pins that digest; the revised harness requires a final Ubuntu rerun. See phase3-runtime.md. Base R 4.6.1 supports the existing design checks; the biology toolchain remains deliberately uninstalled until its corresponding phases. The code license awaits an owner decision.
+
+The owner confirmed the post-pin smoke rerun passed, with submitted and cached SMOKE_COPY task [a9/8c0e52] and evidence .smoke/check.P0642crv. Five commits were pushed; HEAD 1d96118e0d4b33b3c5a5a9ed24717b0c78c70995 was verified on GitHub. The owner authorized renaming the private repository to neuroblastoma-drug-response-rnaseq. The permanent local directory retains its original name; the origin URL was updated and worktree remained clean. Physical backing-volume confirmation carries forward as the mandatory Phase 4 download preflight.
+
+## Phase 4 - approved, acquisition pending
+
+Use the ENA generated compressed FASTQs rather than regenerating from SRA, to preserve the published lengths and checksums. Compare the frozen 16-file manifest to the live ENA file report before transfer. Use sequential resumable HTTPS downloads, independent length/MD5/gzip validation, and atomic promotion of verified partial files. No biological samples or runs may be excluded without review. Actual FASTQ record counts, length distributions and sequence quality belong to Phase 5.

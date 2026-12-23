@@ -10,7 +10,7 @@ The design includes 16 reported biological samples, four in each time-by-treatme
 
 ## Development status
 
-Phase 3: repository initialized, restored into Ubuntu, and initial Linux/Docker smoke and cached rerun verified. See [runtime verification](docs/phase3-runtime.md). No FASTQ, reference sequences, counts or differential expression results have been acquired or analyzed. No biological results are claimed.
+Phase 3 completed: Linux/Docker smoke and digest-pinned cached rerun verified, five commits synchronized to the private GitHub repository. Phase 4 is open; acquisition implementation and frozen manifest are ready for execution. See [runtime verification](docs/phase3-runtime.md) and [acquisition instructions](docs/acquisition.md). No biological results are claimed.
 
 ## Verify the design
 
@@ -24,15 +24,15 @@ This checks accession identity, design rank, contrast directions, and rejection 
 
 ## Run the infrastructure smoke test
 
-Follow [environment and migration instructions](docs/environment.md). The smoke workflow only copies a synthetic text fixture using a container; it tests file staging and execution, not RNA-seq. Do not start data acquisition until Phase 4 is authorized.
+Follow [environment and migration instructions](docs/environment.md). The smoke workflow only copies a synthetic text fixture using a container; it tests file staging and execution, not RNA-seq. The smoke workflow has been verified; the approved Phase 4 uses the separate acquisition script.
 
 ## Files
 
-- `metadata/` — published sample and run identities, not a download manifest.
+- `metadata/` — published sample and run identities and frozen ENA download manifest.
 - `docs/` — scientific decisions and installation instructions.
 - `tests/` — design regression checks and synthetic smoke fixture.
 - `main.nf`, `nextflow.config`, `modules/` — incremental DSL2 workflow.
-- `scripts/` — runtime verification commands.
+- `scripts/` — runtime verification and raw FASTQ acquisition commands.
 
 Sequencing inputs, references, work caches and generated outputs live outside the tracked repository. Code licensing will be selected before public release.
 

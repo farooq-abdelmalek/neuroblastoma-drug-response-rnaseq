@@ -49,3 +49,7 @@ Windows R 4.6.1 design regression checks passed; the scientific R/Bioconductor e
 - [Docker image pull by digest](https://docs.docker.com/reference/cli/docker/image/pull/)
 - [Nextflow training: resume](https://training.nextflow.io/latest/hello_nextflow/01_hello_world/)
 - [Microsoft WSL disk space](https://learn.microsoft.com/en-us/windows/wsl/vhd-size)
+
+## Final validation and remote synchronization
+
+Owner-provided terminal output subsequently verified the digest-pinned script: Nextflow 26.04.9, the same pinned image digest, task [a9/8c0e52] submitted then cached, PASS and evidence .smoke/check.P0642crv. The repository head was synchronized and confirmed remotely; private repository renamed to [neuroblastoma-drug-response-rnaseq](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq), local origin updated without altering the five commits. The owner approved Phase 3 and progression to Phase 4. Confirm physical backing volume before large downloads.
