@@ -10,7 +10,7 @@ The design includes 16 reported biological samples, four in each time-by-treatme
 
 ## Development status
 
-Phase 3 completed: Linux/Docker smoke and digest-pinned cached rerun verified, five commits synchronized to the private GitHub repository. Phase 4 is open; acquisition implementation and frozen manifest are ready for execution. See [runtime verification](docs/phase3-runtime.md) and [acquisition instructions](docs/acquisition.md). No biological results are claimed.
+Phase 3 completed: Linux/Docker smoke and digest-pinned cached rerun verified. Phase 4 acquisition executed: 16 SRA-derived FASTQs validated (340,194,313 reads, 16.34 GiB compressed); the original ENA transfer failed and the audited alternative retains the approved sample identities. See [runtime verification](docs/phase3-runtime.md), [acquisition instructions](docs/acquisition.md), and [Phase 4 evidence](docs/phase4-acquisition.md). No expression or biological results are claimed; Phase 5 quality assessment awaits approval.
 
 ## Verify the design
 

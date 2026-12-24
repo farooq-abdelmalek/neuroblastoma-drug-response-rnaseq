@@ -8,3 +8,4 @@
 - Add frozen ENA file manifest, exact live-metadata reconciliation, resumable transfer and integrity verification with offline regression tests.
 - Add isolated single-run SRA fallback pilot and synthetic tests; pin the user-verified NCBI SRA Toolkit 3.4.1 image. Full acquisition remains pending pilot results.
 - Record successful real pilot and prepare sequential SRA batch workflow with source identity freezing, pilot reuse, explicit verified-archive cleanup and storage cap.
+- Record and audit the completed 16-run acquisition, including exact public metadata, SRA source identities, and regenerated FASTQ integrity evidence.

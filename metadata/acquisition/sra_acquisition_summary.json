@@ -1,0 +1,432 @@
+{
+  "status": "complete",
+  "started_utc": "2026-12-24T13:33:39.335110+00:00",
+  "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+  "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+  "files": [
+    {
+      "status": "complete_pilot_only",
+      "started_utc": "2026-12-24T13:10:28.307115+00:00",
+      "run": "SRR6127388",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127388/SRR6127388",
+        "bytes": 655449113,
+        "etag": "\"9a5aac593c4ef6a2f418dd8f7126e5c8-79\"",
+        "version_id": "aw1OmBvwCJCpYedeeM7coi3gzDRDfsgJ"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "ena_md5": "3bbb5a1001261b358e403c7f72f3b137",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "sra_sha256": "509eea3d8a4b73ca67e7062d7e34dc7ed7ecf7a0fe7224cb4b99835bfe2db1df",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 19652946,
+        "bases": 982647300,
+        "read_length": 50,
+        "reads_with_variable_quality": 19630423,
+        "gzip": "PASS",
+        "bytes": 1024738471,
+        "sha256": "0572c8be0c50491fc7eebc7b4146ad603dd66fce6edd592a633776ea243ac843"
+      },
+      "finished_utc": "2026-12-24T13:21:02.014149+00:00"
+    },
+    {
+      "run": "SRR6127389",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127389/SRR6127389",
+        "bytes": 650916232,
+        "etag": "\"3af5ae374f1562677f24ca4dbd5df486-78\"",
+        "version_id": "McAul3Y2odAA8TiO3i3yBTDC4.WX8Piv"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T13:35:29.807067+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "f53fc5e2dfea5e3e266ddb92cb44f0bc",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "b3a2776aa938404ced80490ab63385d1433ccd0628efc7b5443a0cc7418e4d7a",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 19493936,
+        "bases": 974696800,
+        "read_length": 50,
+        "reads_with_variable_quality": 19464411,
+        "gzip": "PASS",
+        "bytes": 1016856266,
+        "sha256": "9887f9e55cba7bf258aa866ebc1035013e4d3f59cb6fc4016ac13064ee9bc0c3"
+      },
+      "finished_utc": "2026-12-24T13:42:51.688429+00:00"
+    },
+    {
+      "run": "SRR6127390",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127390/SRR6127390",
+        "bytes": 867819981,
+        "etag": "\"e5b13aad035bbf155beaa37205d686b3-104\"",
+        "version_id": "2EXSU1hRtZ5Z09hr4CPutxr2r876tWJX"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T13:45:28.917243+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "c72dea755c5e0b05d0233ca43b564464",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "6af5ad30134957b0aff89362d6cc3b18a7992f8d6b1bff81854ef13786936056",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 25967903,
+        "bases": 1298395150,
+        "read_length": 50,
+        "reads_with_variable_quality": 25941913,
+        "gzip": "PASS",
+        "bytes": 1357185476,
+        "sha256": "dfeb78ae58460a163aa2bad488008f7469fb7d88cb841fb3ee35491041a3322e"
+      },
+      "finished_utc": "2026-12-24T13:55:18.383795+00:00"
+    },
+    {
+      "run": "SRR6127391",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127391/SRR6127391",
+        "bytes": 738778675,
+        "etag": "\"73bf1a3ecbd2a7b1bae7822155934e54-89\"",
+        "version_id": "X5VVN1gnRJrtdaMZTTvzpf6Ns6wQ5sAQ"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T13:56:44.578326+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "997c3a9a508b080b5b145cbc3264df5c",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "f276cc09a3f58c27ca8b8a9a3c208db564af8cc4018a40a2848bc734bf32ac60",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 22162999,
+        "bases": 1108149950,
+        "read_length": 50,
+        "reads_with_variable_quality": 22136925,
+        "gzip": "PASS",
+        "bytes": 1155057321,
+        "sha256": "7798b85b89c66d3ab941bcff7f98c1f5979db05d96fd64e9bdf05dd843a0a0ce"
+      },
+      "finished_utc": "2026-12-24T14:05:02.333193+00:00"
+    },
+    {
+      "run": "SRR6127392",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127392/SRR6127392",
+        "bytes": 683079721,
+        "etag": "\"d9fd21dbb5afa5296a9f23def27cd484-82\"",
+        "version_id": ".wFY0BfkAYWRu72swol4sM9vubnVKV9w"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T14:06:13.584632+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "c436085132506860d16e4b1f6590c779",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "3eb0d341422fcecd56309aed357e163cb7e6bb24daeb9d6df6eb4db36ff81607",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 20436958,
+        "bases": 1021847900,
+        "read_length": 50,
+        "reads_with_variable_quality": 20398487,
+        "gzip": "PASS",
+        "bytes": 1066911457,
+        "sha256": "4882c6a3c894b8243432c2a05f8b2930b5a84866950a1447f994417662bb3d7f"
+      },
+      "finished_utc": "2026-12-24T14:14:02.590331+00:00"
+    },
+    {
+      "run": "SRR6127393",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127393/SRR6127393",
+        "bytes": 642183090,
+        "etag": "\"e6e66b800131296412c255f5685a5436-77\"",
+        "version_id": "jRexlI1.Ob5bJSYQV1k30AK1HZvel_Zt"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T14:15:20.487406+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "fdc49b22bbeaa50c8206038641758730",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "6a78d8cf8c33e6a15f787f1e27db893c2a67bad648baba471e47aba544cc96a6",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 19200429,
+        "bases": 960021450,
+        "read_length": 50,
+        "reads_with_variable_quality": 19174207,
+        "gzip": "PASS",
+        "bytes": 1003552482,
+        "sha256": "1665e4da9599b5116c9c7cf3d32a5e49eb30cc6894d534a3a8cdc34ac788dbdd"
+      },
+      "finished_utc": "2026-12-24T14:23:09.243381+00:00"
+    },
+    {
+      "run": "SRR6127394",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127394/SRR6127394",
+        "bytes": 847645892,
+        "etag": "\"6983ac4516dbe9f1fb935a5b5a8759d9-102\"",
+        "version_id": "2UtrT_9PRrNTg4PgyhI4G.Aooe2cCa4c"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T14:25:00.007445+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "1053a5e06f57ba58f1d851cc81fa6767",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "6d17aa5f8e5c70ed6e791d5b3cb311912fdf69df1306158ed3f48d57cd37ad05",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 25446491,
+        "bases": 1272324550,
+        "read_length": 50,
+        "reads_with_variable_quality": 25418171,
+        "gzip": "PASS",
+        "bytes": 1325570605,
+        "sha256": "75959edaddc3f20f795f19acb6a9b22d6cd03caa5a8a68347736031770ba369a"
+      },
+      "finished_utc": "2026-12-24T14:35:40.133077+00:00"
+    },
+    {
+      "run": "SRR6127395",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127395/SRR6127395",
+        "bytes": 805749565,
+        "etag": "\"f14ad87888aeddbd33308b4286a3211d-97\"",
+        "version_id": "6xfGyj_muMuCfDDx5OfxzTrYOClG.KE8"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T14:37:32.619137+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "32013d7d9172479de769c12967e99dd5",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "083812e32356798122cc7a49e8ba14297ebb9f617fc404a2c4729eb259910cdd",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 24223015,
+        "bases": 1211150750,
+        "read_length": 50,
+        "reads_with_variable_quality": 24189330,
+        "gzip": "PASS",
+        "bytes": 1260325214,
+        "sha256": "7b853cf0c7a0b89f17a1e095337ca9cfbcb2c19ace3a47f018446d0c2f4491c3"
+      },
+      "finished_utc": "2026-12-24T14:47:55.050160+00:00"
+    },
+    {
+      "run": "SRR6127396",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127396/SRR6127396",
+        "bytes": 550859545,
+        "etag": "\"5810ca80193f46c6392c74dbe24fdb12-66\"",
+        "version_id": "j3qe7Q6CExzc.apJxCSssbTLorNdZBhm"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T14:50:05.476156+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "746ed127c5c6a0623c0f4157d8b903c1",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "32b8b052d9187d16ede943bc470ca46a6870de1af3fe9caa5599972408c79284",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 16972886,
+        "bases": 848644300,
+        "read_length": 50,
+        "reads_with_variable_quality": 16908880,
+        "gzip": "PASS",
+        "bytes": 863329258,
+        "sha256": "043b7053fa90200e0ff2ecef7d55c31c53ac0c20513d88a5af8b8106a0e31714"
+      },
+      "finished_utc": "2026-12-24T14:57:27.463520+00:00"
+    },
+    {
+      "run": "SRR6127397",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127397/SRR6127397",
+        "bytes": 616737187,
+        "etag": "\"464e8069c515d6c7074ff283b30bc3e4-74\"",
+        "version_id": "V7cudzmCNgqM7SvrZAGEat.o51jmvETj"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T14:58:57.219018+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "88672557f09b728dbf9013a4a622d2e1",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "a466d0cb8cbd9965d947cf87db86a96cd90b31b034f4ce8679c1747a169abace",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 19017786,
+        "bases": 950889300,
+        "read_length": 50,
+        "reads_with_variable_quality": 18959054,
+        "gzip": "PASS",
+        "bytes": 966575900,
+        "sha256": "700d9144e0c972503727091dc62e2b3d16c11968efb49bad71a5adbcc846092e"
+      },
+      "finished_utc": "2026-12-24T15:07:06.668156+00:00"
+    },
+    {
+      "run": "SRR6127398",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127398/SRR6127398",
+        "bytes": 567898652,
+        "etag": "\"86424c57fb822ba64f12fe43da5d2acc-68\"",
+        "version_id": "xyaX9XGGCKlypRafMwa9Llf4.sjDTWWc"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T15:08:21.447528+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "8505c481801438f17e9a030db26c11e4",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "eea813589bc387d04b18c15f51b44be552bcc69f118a7e0242e3665287789b17",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 17383802,
+        "bases": 869190100,
+        "read_length": 50,
+        "reads_with_variable_quality": 17361592,
+        "gzip": "PASS",
+        "bytes": 889329874,
+        "sha256": "8c3543ceb73ecc9e3c0e7ea2bff089ff17d4236ddab348a947a6deb4d8e7e5b0"
+      },
+      "finished_utc": "2026-12-24T15:16:25.393814+00:00"
+    },
+    {
+      "run": "SRR6127399",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127399/SRR6127399",
+        "bytes": 870367145,
+        "etag": "\"4d7e541aca9692b1cef5a35347e622db-104\"",
+        "version_id": "kyFgZ1FwgpFwtnnOO3nGsleae8xWbaEp"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T15:18:49.717860+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "b946788564fc3781f4d3baafdc57e160",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "ad567424e75fc85e0e7c9ce2733bb6d96854a8ca385844d700513f07895a0670",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 26902069,
+        "bases": 1345103450,
+        "read_length": 50,
+        "reads_with_variable_quality": 26847656,
+        "gzip": "PASS",
+        "bytes": 1365056143,
+        "sha256": "f6050e7abf1af1103c7e2c8ea557a02c9137165f68dcd31c65b176660cfef864"
+      },
+      "finished_utc": "2026-12-24T15:30:50.755076+00:00"
+    },
+    {
+      "run": "SRR6127400",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127400/SRR6127400",
+        "bytes": 688708580,
+        "etag": "\"712dc1559b97902044d8734862c429a6-83\"",
+        "version_id": "14H5UdIeiEvA6Y6P0mHMKQL1NqinOld6"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T15:34:13.194124+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "2e9a3db16659d7bd081f19c4614a73e7",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "6cbbf94714bd242e1e2dfd9201a5f8808705d68a7ece066c1ed9b2a56011fad5",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 21203366,
+        "bases": 1060168300,
+        "read_length": 50,
+        "reads_with_variable_quality": 21160617,
+        "gzip": "PASS",
+        "bytes": 1079066019,
+        "sha256": "3afa2a110069af56782640c478079f4c9fce60cea62f13029408e41cf4b92850"
+      },
+      "finished_utc": "2026-12-24T15:43:05.708431+00:00"
+    },
+    {
+      "run": "SRR6127401",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127401/SRR6127401",
+        "bytes": 651240638,
+        "etag": "\"972a41bcc3a7000c3753936ec29eb861-78\"",
+        "version_id": "2ZSUV5CIxen1brYMYe3f0MfZlf.xvE_d"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T15:45:01.590147+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "ef373eab542b958153469334cc033627",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "60b29dec40e89474f8df1959bef3777f3de337c8635858c0a46929d4d59d165e",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 20007979,
+        "bases": 1000398950,
+        "read_length": 50,
+        "reads_with_variable_quality": 19975370,
+        "gzip": "PASS",
+        "bytes": 1020105851,
+        "sha256": "38c45d2a72e08518ab4f25ea671ca36e6eb457b3691c1237df304058e7e379de"
+      },
+      "finished_utc": "2026-12-24T15:52:38.543169+00:00"
+    },
+    {
+      "run": "SRR6127402",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127402/SRR6127402",
+        "bytes": 682344547,
+        "etag": "\"41961c04650b7fa25542d88f049f1b1e-82\"",
+        "version_id": "GO7w2w9eTgSJMHFWFqpviN.TlOrk_RBY"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T15:56:53.478147+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "cc873fa58e98a6fdf0b91b0fd297f057",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "655a45d480671f9e0a11f5c482f047e8aca3c1752ed045d9950aef53502cd36a",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 20987158,
+        "bases": 1049357900,
+        "read_length": 50,
+        "reads_with_variable_quality": 20948720,
+        "gzip": "PASS",
+        "bytes": 1068627150,
+        "sha256": "8b8ad561a52a43283ebac977265742061bf7631a956230a565e1c156b1592fa9"
+      },
+      "finished_utc": "2026-12-24T16:04:37.672763+00:00"
+    },
+    {
+      "run": "SRR6127403",
+      "source": {
+        "url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR6127403/SRR6127403",
+        "bytes": 693902229,
+        "etag": "\"e4a49abcdecedd0203fde6a833b095c7-83\"",
+        "version_id": "FWylQrB4L5zFYMmUt9gNroCptrKBtxEw"
+      },
+      "image": "ncbi/sra-tools@sha256:1bf9aa259adc315df1cf9d6f8e9d5de7146f1d167e4b7abdc7a61438423da795",
+      "started_utc": "2026-12-24T16:06:41.292286+00:00",
+      "ena_manifest_sha256": "939b91c4b1b7616f642c4ef19636e51b31776ba9a947cdeb33189bd9ff6da393",
+      "ena_md5": "899011f43a75fd8ea1d6eef3d0a4321d",
+      "ena_md5_comparison": "not applicable to regenerated FASTQ",
+      "sra_sha256": "f0f9194c4d5bd207a9d370b8b0af52291aca6a9762683da78eb36daefead0499",
+      "vdb_validate": "PASS",
+      "fastq": {
+        "reads": 21134590,
+        "bases": 1056729500,
+        "read_length": 50,
+        "reads_with_variable_quality": 21110730,
+        "gzip": "PASS",
+        "bytes": 1085524276,
+        "sha256": "22af56b0a3e13dd47d6c970c1ca22d54cdfa80c50f69092d348a6baf4aa543cf"
+      },
+      "finished_utc": "2026-12-24T16:14:26.490657+00:00"
+    }
+  ],
+  "live_metadata_comparison": "PASS",
+  "live_metadata_sha256": "9333bde5f53aaca1fc8696a85420cd42f429996d419cd906939100091d0d5a4c",
+  "source_manifest_sha256": "85de1464d8305fabbbf1f697bfea0f0d12bee175c00fcbcc98b3a08f3a80cbc1",
+  "verified_bytes": 17547811763,
+  "verified_reads": 340194313,
+  "verified_bases": 17009715650,
+  "finished_utc": "2026-12-24T16:14:27.578933+00:00"
+}
