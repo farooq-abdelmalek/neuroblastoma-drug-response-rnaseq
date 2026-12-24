@@ -34,3 +34,19 @@ The script generates acquisition_summary.json outside Git with the live metadata
 - [ENA data retrieval](https://ena-docs.readthedocs.io/en/latest/retrieval/)
 - [curl manual](https://curl.se/docs/manpage.html)
 - [WSL virtual disk space](https://learn.microsoft.com/en-us/windows/wsl/vhd-size)
+
+## Alternative SRA pilot (24 December 2026)
+
+The live ENA report matched the frozen manifest, but the first ENA FASTQ transfer returned HTTP 403 then connection failures. The NCBI public SRA object for the same run, SRR6127388, returned HTTP 200 on HEAD (655449113 bytes, ETag and version ID recorded in the pilot script). The user verified fastq-dump, fasterq-dump and vdb-validate 3.4.1 on Ubuntu with the pinned amd64 image. No successful biological file acquisition has yet been reported.
+
+```bash
+python3 tests/test_sra_pilot.py
+python3 scripts/acquire_sra_pilot.py --host-volume /mnt/c
+```
+
+This command uses only the pilot run, retains the prior ENA evidence, resumes a partial SRA download against the observed object identity, and checks the SRA archive using vdb-validate. The archive is converted offline without an uncompressed FASTQ on disk. A complete gzip scan checks sequence and quality lengths/characters, number of reads, total bases and within-read quality variation. Variable quality is an additional screen against simplified qualities, not proof of byte-identical ENA quality scores. The generated FASTQ has a local SHA-256, not an ENA MD5 match. The S3 multipart ETag is an object identity token, not a whole-file MD5. Neither the pilot archive nor FASTQ is automatically deleted; outputs and logs are isolated in sibling data/GSE104526/sra_pilot/SRR6127388, outside Git and the final raw directory. The script reserves the original projected dataset budget plus 625 MiB SRA and 2 GiB pilot FASTQ allowance, in addition to the 30 GiB host free floor already included. Failed extraction partials require review rather than overwrite. No batch download is authorized by this pilot, and a successful result is not Phase 4 completion.
+
+- [NCBI public SRA data on AWS](https://www.ncbi.nlm.nih.gov/sra/docs/sra-aws-download/)
+- [NCBI SRA data formats](https://www.ncbi.nlm.nih.gov/sra/docs/sra-data-formats/)
+- [NCBI SRA Toolkit Docker tags](https://hub.docker.com/r/ncbi/sra-tools/tags)
+- [NCBI extraction and validation documentation](https://github.com/ncbi/sra-tools/wiki/08.-prefetch-and-fasterq-dump)
