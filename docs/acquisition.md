@@ -50,3 +50,14 @@ This command uses only the pilot run, retains the prior ENA evidence, resumes a 
 - [NCBI SRA data formats](https://www.ncbi.nlm.nih.gov/sra/docs/sra-data-formats/)
 - [NCBI SRA Toolkit Docker tags](https://hub.docker.com/r/ncbi/sra-tools/tags)
 - [NCBI extraction and validation documentation](https://github.com/ncbi/sra-tools/wiki/08.-prefetch-and-fasterq-dump)
+
+### Pilot outcome and batch gate
+
+User-reported pilot completed on 24 December 2026 in 10 min 34 s. SRR6127388: 19,652,946 reads, 982,647,300 bases, all length 50; 19,630,423 reads show within-read quality variation. SRA archive 655,449,113 bytes, validated by vdb-validate, SHA-256 `509eea3d8a4b73ca67e7062d7e34dc7ed7ecf7a0fe7224cb4b99835bfe2db1df`. Regenerated FASTQ 1,024,738,471 bytes, SHA-256 `0572c8be0c50491fc7eebc7b4146ad603dd66fce6edd592a633776ea243ac843`. ENA listed 934,754,263 compressed bytes; this is not a byte-identical ENA file. Host free space was approximately 100 GiB after the pilot. At the observed compression ratio, 16 runs might occupy about 16.34 GiB, not a guaranteed estimate; enforce a 25 GiB retained FASTQ cap, 35 GiB future computation allowance and 30 GiB host free reserve plus one current archive. The preflight uses physical backing-volume free space, not virtual WSL capacity.
+
+```bash
+python3 tests/test_sra_batch.py
+python3 scripts/acquire_sra.py --host-volume /mnt/c --discard-verified-sra
+```
+
+The batch refreshes exact ENA metadata, freezes all SRA object identities via HTTPS HEAD before transferring reads, and checks those identities again on reruns. It reuses the pilot after comparing SHA-256 with the reviewed report, then processes remaining runs sequentially. The explicit `--discard-verified-sra` flag authorizes deletion of only the named, SHA-256-verified temporary SRA archive after validated FASTQ promotion and durable per-run provenance. All FASTQs, original ENA provenance and diagnostic logs are preserved. No other projects, images or data are removed. A failed transfer can be resumed against the frozen identity. Failed FASTQ conversion partials stop for review. Reports are written outside Git, including `provenance/sra_sources.json`, `provenance/sra_records/<run>.json` and `provenance/sra_acquisition_summary.json`. Final success requires exact totals for all 16 runs and the 25 GiB cap. Phase 4 is not complete until actual batch results are reviewed.

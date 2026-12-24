@@ -23,40 +23,42 @@ MAX_FASTQ = 2 * ena.GIB
 SOURCE = {"url": URL, "bytes": SIZE, "etag": ETAG, "version_id": VERSION}
 
 
-def verify_response(response, offset):
-    ena.require(response.geturl() == URL, "Unexpected SRA response URL")
+def verify_response(response, offset, source=SOURCE):
+    size = source["bytes"]
+    ena.require(response.geturl() == source["url"], "Unexpected SRA response URL")
     ena.require(response.status == (206 if offset else 200), "Unexpected HTTP status")
     h = response.headers
-    ena.require(h.get("ETag") == ETAG and h.get("x-amz-version-id") == VERSION,
+    ena.require(h.get("ETag") == source["etag"] and h.get("x-amz-version-id") == source["version_id"],
                 "SRA object identity changed")
-    ena.require(h.get("Content-Length") == str(SIZE - offset), "SRA response size mismatch")
+    ena.require(h.get("Content-Length") == str(size - offset), "SRA response size mismatch")
     if offset:
-        ena.require(h.get("Content-Range") == f"bytes {offset}-{SIZE-1}/{SIZE}",
+        ena.require(h.get("Content-Range") == f"bytes {offset}-{size-1}/{size}",
                     "Invalid resume response range")
 
 
-def download(archive, partial):
+def download(archive, partial, source=SOURCE):
+    size = source["bytes"]
     if archive.exists():
-        ena.require(not partial.exists() and archive.stat().st_size == SIZE,
+        ena.require(not partial.exists() and archive.stat().st_size == size,
                     "Existing archive/partial conflict")
         return
     offset = partial.stat().st_size if partial.exists() else 0
-    ena.require(offset <= SIZE, "Oversized partial archive")
-    if offset < SIZE:
-        headers = {"If-Match": ETAG, "Accept-Encoding": "identity"}
+    ena.require(offset <= size, "Oversized partial archive")
+    if offset < size:
+        headers = {"If-Match": source["etag"], "Accept-Encoding": "identity"}
         if offset:
             headers["Range"] = f"bytes={offset}-"
-        req = urllib.request.Request(URL, headers=headers)
+        req = urllib.request.Request(source["url"], headers=headers)
         with urllib.request.urlopen(req, timeout=60) as response:
-            verify_response(response, offset)
+            verify_response(response, offset, source)
             with partial.open("ab") as out:
                 while chunk := response.read(4 * 1024 * 1024):
                     offset += len(chunk)
-                    ena.require(offset <= SIZE, "SRA transfer exceeded expected size")
+                    ena.require(offset <= size, "SRA transfer exceeded expected size")
                     out.write(chunk)
-                    if offset % (64 * 1024 * 1024) < len(chunk) or offset == SIZE:
-                        print(f"SRA transfer: {offset/SIZE:.1%}", flush=True)
-                ena.require(offset == SIZE, "Incomplete SRA transfer; rerun to resume")
+                    if offset % (64 * 1024 * 1024) < len(chunk) or offset == size:
+                        print(f"SRA transfer: {offset/size:.1%}", flush=True)
+                ena.require(offset == size, "Incomplete SRA transfer; rerun to resume")
     partial.rename(archive)
 
 
@@ -89,22 +91,22 @@ def docker_command(pilot, tool, *args):
             "--mount", f"type=bind,source={pilot},target=/input,readonly", IMAGE, tool, *args]
 
 
-def convert(pilot, partial, log):
+def convert(pilot, partial, log, run=RUN, limit=MAX_FASTQ):
     cmd = docker_command(pilot, "fastq-dump", "--stdout", "--split-spot", "--skip-technical",
-                         f"/input/{RUN}.sra")
+                         f"/input/{run}.sra")
     with log.open("wb") as errors, partial.open("xb") as raw:
         with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=errors) as child:
             try:
                 with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as out:
                     while chunk := child.stdout.read(4 * 1024 * 1024):
                         out.write(chunk)
-                        ena.require(raw.tell() <= MAX_FASTQ, "Pilot FASTQ exceeded 2 GiB allocation")
+                        ena.require(raw.tell() <= limit, "FASTQ exceeded storage allocation")
                 ena.require(child.wait() == 0, "fastq-dump failed; inspect conversion log")
             except BaseException:
                 child.stdout.close()
                 child.kill()
                 raise
-        ena.require(raw.tell() <= MAX_FASTQ, "Pilot FASTQ exceeded 2 GiB allocation")
+        ena.require(raw.tell() <= limit, "FASTQ exceeded storage allocation")
 
 
 def main():
