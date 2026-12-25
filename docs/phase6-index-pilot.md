@@ -9,6 +9,12 @@ python3 tests/test_index_pilot.py
 python3 scripts/index_pilot.py
 ```
 
+## Container locale
+
+The first WSL run at `8ce8916` passed the reference and version checks and mapped the synthetic sequences with MashMap. Salmon stopped during synthetic indexing with `locale::facet::_S_create_c_locale name not valid`. No study reads were used. The pinned image provides C.utf8. [Salmon 1.12.0](https://github.com/COMBINE-lab/salmon/blob/v1.12.0/cmake/SalmonDependencies.cmake#L11-L16) uses a Pufferfish revision that explicitly requests [en_US.UTF-8 for numeric logging](https://github.com/COMBINE-lab/pufferfish/blob/5dce7f41a772aa3845095cd9a0539c5cd1cf5716/include/Util.hpp#L31-L38) when [reporting the contig count](https://github.com/COMBINE-lab/pufferfish/blob/5dce7f41a772aa3845095cd9a0539c5cd1cf5716/src/PufferfishBinaryGFAReader.cpp#L133-L142).
+
+The [runtime setup](../scripts/salmon_runtime.sh) creates private aliases for the requested locale in each disposable Salmon container using [LOCPATH](https://man7.org/linux/man-pages/man7/locale.7.html). The aliases provide C.utf8 conventions, including a decimal point and no thousands grouping. A character map probe checks UTF-8 before invoking the program. The synthetic index remains the functional test. The setup also disables the [online version query](https://github.com/COMBINE-lab/salmon/blob/v1.12.0/src/cli/Salmon.cpp#L217-L230) while preserving the explicit version check and network isolation. Record the setup digest for every successful Salmon command. Use the same setup for future runs with this image.
+
 ## Synthetic controls
 
 The [Salmon manual](https://salmon.readthedocs.io/en/stable/salmon.html) recommends decoys to help prevent reads from similar genomic regions being assigned to annotated transcripts. For our short 50-base reads, test a 23-base seed. This choice is provisional. The pilot uses Salmon 1.12.0 and keeps transcripts with identical sequences using `--keepDuplicates`. The two copies must both appear in the estimates. Only their combined count is checked because identical sequences cannot distinguish the copies. See the [maintainer discussion](https://github.com/COMBINE-lab/salmon/issues/1008).

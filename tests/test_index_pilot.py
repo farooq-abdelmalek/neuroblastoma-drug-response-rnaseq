@@ -31,6 +31,34 @@ class PilotTest(unittest.TestCase):
         for name,info in m.IMAGES.items():
             self.assertRegex(info['image'],'^quay.io/biocontainers/'+name+'@sha256:[0-9a-f]{64}$')
 
+    @patch.object(m.os,'getuid',return_value=1000,create=True)
+    @patch.object(m.os,'getgid',return_value=1000,create=True)
+    def test_isolated_salmon_runtime(self,gid,uid):
+        for action in ('--version','index','quant'):
+            cmd = m.container_command(self.folder,'salmon',[action])
+            self.assertEqual(cmd[cmd.index('--network')+1],'none')
+            self.assertIn('--memory=4g',cmd)
+            self.assertIn('--memory-swap=4g',cmd)
+            setup = cmd[cmd.index('-ec')+1]
+            self.assertIn('SALMON_NO_VERSION_CHECK=1',setup)
+            self.assertIn('/usr/lib/locale/C.utf8 "$LOCPATH/en_US.UTF-8"',setup)
+            self.assertLess(setup.index('locale charmap'),setup.index('"$@"'))
+            self.assertEqual(cmd[-3:],['runner','salmon',action])
+        cmd = m.container_command(self.folder,'mashmap',['--version'])
+        self.assertNotIn('LOCPATH',cmd[cmd.index('-ec')+1])
+
+    @patch.object(m.os,'getuid',return_value=1000,create=True)
+    @patch.object(m.os,'getgid',return_value=1000,create=True)
+    def test_locale_failure_stops_run(self,gid,uid):
+        def fail(cmd,stdout,stderr):
+            stdout.write(b'Salmon container locale check failed')
+            return m.subprocess.CompletedProcess(cmd,1)
+        evidence = {'steps':{}}
+        with patch.object(m.subprocess,'run',side_effect=fail), patch('builtins.print'):
+            with self.assertRaisesRegex(RuntimeError,'locale check failed'):
+                m.run(self.folder,'salmon_version','salmon',['--version'],evidence)
+        self.assertEqual(evidence['steps'],{})
+
     def test_chromosome(self):
         self.path.write_bytes(gzip.compress(b'>chr2\nGC\n>chr22 desc\nac\nTG\n>chrX\nA\n'))
         self.assertEqual(m.chromosome(self.path,'chr22'),b'ACTG')

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Handle Salmon 1.12.0's numeric logging locale inside the isolated pilot container. Check the locale before indexing and record the runtime script hash.
+
 - Record agreement on all three GENCODE reference products. Add a synthetic Salmon test and chromosome 22 MashMap resource pilot pending WSL execution.
 
 - Pin the compressed GENCODE v50 inputs. Support offline import when WSL cannot reach EBI and report transcript sequences shared across gene IDs.

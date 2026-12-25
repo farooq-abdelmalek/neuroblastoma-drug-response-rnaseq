@@ -17,6 +17,7 @@ META = core.ROOT / 'metadata/reference'
 IMAGES = json.loads((META/'pilot_images.json').read_text())
 REF = core.ROOT.parent / 'references/gencode_v50'
 K = 23
+SALMON_RUNTIME = Path(__file__).with_name('salmon_runtime.sh')
 
 
 def verify_reference(root):
@@ -31,14 +32,19 @@ def verify_reference(root):
     print('PASS: reference inputs and products match Phase 6A', flush=True)
 
 
-def run(folder, step, tool, args, evidence):
-    """Run one network-isolated tool in a disposable directory. Record cgroup peak if available."""
+def container_command(folder, tool, args):
     image = IMAGES[tool]['image']
-    cmd = ['docker','run','--rm','--pull=never','--network','none','--cpus=2',
+    setup = SALMON_RUNTIME.read_text(encoding='ascii') if tool=='salmon' else ''
+    return ['docker','run','--rm','--pull=never','--network','none','--cpus=2',
            '--memory=4g','--memory-swap=4g','--user',f'{os.getuid()}:{os.getgid()}',
            '-e','HOME=/tmp','-v',f'{folder}:/pilot','-w','/pilot',image,'sh','-ec',
-           '"$@"; if test -r /sys/fs/cgroup/memory.peak; then echo PEAK=$(cat /sys/fs/cgroup/memory.peak); fi',
+           setup+'\n"$@"\nif test -r /sys/fs/cgroup/memory.peak; then echo PEAK=$(cat /sys/fs/cgroup/memory.peak); fi',
            'runner',tool,*args]
+
+
+def run(folder, step, tool, args, evidence):
+    """Run one network-isolated tool in a disposable directory. Record cgroup peak if available."""
+    cmd = container_command(folder,tool,args)
     print(step, flush=True)
     start = time.monotonic()
     log = folder / (step+'.log')
@@ -52,6 +58,8 @@ def run(folder, step, tool, args, evidence):
     peak = re.search(r'PEAK=(\d+)',tail)
     usage = dict(command=[tool,*args], seconds=round(time.monotonic()-start,2),
                  peak_bytes=int(peak[1]) if peak else None)
+    if tool=='salmon':
+        usage['runtime_sha256'] = core.hash_file(SALMON_RUNTIME,'sha256')
     evidence['steps'][step] = usage
     print(f"{step}: {usage['seconds']} s, memory peak in bytes {usage['peak_bytes']}",flush=True)
     return tail
@@ -238,6 +246,8 @@ def main():
                 print(version,flush=True)
                 require(IMAGES[tool]['tag'].split('--')[0] in version,'Review unexpected '+tool+' version')
                 evidence['versions'][tool]=version
+                if tool=='salmon':
+                    print('PASS: Salmon container locale probe (en_US.UTF-8 via C.utf8)',flush=True)
             for step in (synthetic,calibrate):
                 folder = root/step.__name__
                 folder.mkdir()
