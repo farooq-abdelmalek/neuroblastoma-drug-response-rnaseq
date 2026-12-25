@@ -7,5 +7,6 @@
 *.md text eol=lf
 *.py text eol=lf
 *.txt text eol=lf
+*.image text eol=lf
 # Preserve exact acquisition evidence bytes for published checksums.
 metadata/acquisition/* -text

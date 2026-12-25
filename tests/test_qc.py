@@ -10,6 +10,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import qc_check as qc
+from export_qc import export
 
 
 class QCTest(unittest.TestCase):
@@ -57,11 +58,37 @@ class QCTest(unittest.TestCase):
         data = gzip.decompress((self.out / "synthetic.fastq.gz").read_bytes()).splitlines()
         self.assertEqual(len(data), 40000)
         self.assertTrue(all(len(line) == 50 for line in data[1::2]))
+        self.assertEqual(min(map(min, data[3::4])), 58)
 
     def test_biological_inputs(self):
         runs = qc.records()
         self.assertEqual(len(runs), 16)
         self.assertEqual(runs[qc.PILOT]["fastq"]["reads"], 19652946)
+
+    def test_evidence_export(self):
+        base = self.out / "qc"
+        base.mkdir()
+        for tool in ("fastqc", "multiqc"):
+            pin = qc.ena.ROOT / "metadata/qc" / (tool + ".image")
+            (base / pin.name).write_bytes(pin.read_bytes())
+            (base / (tool + ".version")).write_text("test")
+        (base / "revision.txt").write_text("test")
+        smoke = base / "smoke/fastqc"
+        smoke.mkdir(parents=True)
+        (smoke / self.archive.name).write_bytes(self.archive.read_bytes())
+        batch = base / "batch"
+        batch.mkdir()
+        (batch / "module_status.json").write_text("{}")
+        (self.out / "fastqc").rename(batch / "fastqc")
+        (self.out / "multiqc").rename(batch / "multiqc")
+        qc.fixture(self.out)
+        target = self.out / "review.zip"
+        export(base, self.out, target, ["synthetic"])
+        with zipfile.ZipFile(target) as bundle:
+            self.assertEqual(bundle.read("first_headers.tsv"), b"run\theader\nsynthetic\t@synthetic.1\n")
+            self.assertFalse(any(name.endswith(".fastq.gz") for name in bundle.namelist()))
+        with self.assertRaises(FileExistsError):
+            export(base, self.out, target, ["synthetic"])
 
 
 if __name__ == "__main__":

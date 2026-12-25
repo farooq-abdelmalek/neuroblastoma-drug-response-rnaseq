@@ -1,9 +1,9 @@
 # Phase 5 | Raw single-end read quality
 
-Run from the Ubuntu checkout with Docker Desktop running. The launcher checks acquisition evidence and rehashes the inputs. Keep at least 35 GiB free before launch (30 GiB protected plus a provisional 5 GiB allowance). It resolves the two specified BioContainers builds once, saves digests in ../results/GSE104526/qc and uses those digests for Nextflow. Preserve the digest files and report them for version control after verification.
+Run from the Ubuntu checkout with Docker Desktop running. The launcher checks acquisition evidence and rehashes the inputs. Keep at least 35 GiB free before launch (30 GiB protected plus a provisional 5 GiB allowance). It uses the two BioContainers digests recorded in metadata/qc after the first Ubuntu run. A conflicting local digest stops execution.
 
 1. Run bash scripts/qc.sh pilot. The synthetic 10,000-read fixture and SRR6127388 are isolated. Review task status, runtime, memory and disk usage. The fixture is never included in the sample set.
-2. After pilot review, run bash scripts/qc.sh batch. This computes a separate complete 16-run set, including SRR6127388. Two FastQC jobs at most run concurrently. MultiQC consumes their ZIP files through the workflow channel.
+2. After pilot review, run bash scripts/qc.sh batch. This produces a complete 16-run set including the cached SRR6127388 pilot when available. Two FastQC jobs at most run concurrently. MultiQC consumes their ZIP files through the workflow channel.
 3. Review the batch FastQC ZIPs and HTML, MultiQC report and data, module_status.json, versions, digests and traces. Each sample must match its expected run, depth and 50 bp length. Each MultiQC identifier must occur once. A report check can pass while quality flags remain open.
 
 ## Review criteria set before seeing results
@@ -14,3 +14,9 @@ Run from the Ubuntu checkout with Docker Desktop running. The launcher checks ac
 - Follow the approved statistical plan for persistent failures and biological identity issues. Document evidence and impact before exclusion. Review the design if fewer than three credible units remain in any group.
 
 [FastQC adapter documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/10%20Adapter%20Content.html) | [MultiQC FastQC module](https://docs.seqera.io/multiqc/modules/fastqc/)
+
+## Initial batch review, 25 December 2026
+
+The Ubuntu log for commit 26270a9 showed 15 new FastQC tasks, one cached pilot and one successful MultiQC task. All 16 reports matched the expected depth and length. All libraries passed eight modules including per-base quality, per-sequence quality, adapters and overrepresented sequences. All failed per-base composition. Tile quality failed for replicate labels 1 and 2 and warned for labels 3 and 4 within each of the four groups. Replicate labels alone do not establish technical batches or pairing. Duplication failed for SRR6127402 and SRR6127403 (HCI-2509, 24 h) and warned for the remaining 14. These categories cannot establish the magnitude or cause of a difference. Retain all original reads and libraries pending quantitative review. No change to the design.
+
+The separate synthetic smoke run flagged both quality modules. The original fixture used only high ASCII scores compatible with more than one quality encoding. A revised fixture adds a small number of unambiguous Phred+33 characters. Its FastQC interpretation awaits a live smoke rerun. Neither fixture enters the batch.

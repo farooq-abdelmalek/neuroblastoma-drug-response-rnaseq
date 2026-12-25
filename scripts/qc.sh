@@ -14,20 +14,18 @@ docker version > "$base/docker-version.txt"
 nextflow -version | tee "$base/nextflow-version.txt"
 grep -Eq 'version[[:space:]]+26\.04\.9([[:space:]]|$)' "$base/nextflow-version.txt"
 resolve_image() {
-    local tag=$1 lock=$2 ref
-    if [[ -s "$lock" ]]; then
-        ref=$(cat "$lock")
-    else
-        docker pull "$tag" >&2 || return 1
-        ref=$(docker image inspect --format '{{index .RepoDigests 0}}' "$tag")
+    local ref=$1 lock=$2
+    [[ "$ref" =~ @sha256:[0-9a-f]{64}$ ]] || return 1
+    if [[ -s "$lock" && "$(cat "$lock")" != "$ref" ]]; then
+        echo "QC image differs from the verified digest in $lock. Review before running." >&2
+        return 1
     fi
-    [[ "$ref" == "${tag%:*}@sha256:"* && "$ref" =~ @sha256:[0-9a-f]{64}$ ]] || return 1
     docker image inspect "$ref" >/dev/null 2>&1 || docker pull "$ref" >&2 || return 1
     printf '%s\n' "$ref" > "$lock"
     printf '%s\n' "$ref"
 }
-fq=$(resolve_image quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0 "$base/fastqc.image")
-mq=$(resolve_image quay.io/biocontainers/multiqc:1.27.1--pyhdfd78af_0 "$base/multiqc.image")
+fq=$(resolve_image "$(cat metadata/qc/fastqc.image)" "$base/fastqc.image")
+mq=$(resolve_image "$(cat metadata/qc/multiqc.image)" "$base/multiqc.image")
 docker run --rm --network none "$fq" fastqc --version 2>&1 | tee "$base/fastqc.version"
 docker run --rm --network none "$mq" multiqc --version 2>&1 | tee "$base/multiqc.version"
 grep -Fq '0.12.1' "$base/fastqc.version"

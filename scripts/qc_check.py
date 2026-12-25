@@ -41,6 +41,9 @@ def fixture(folder):
     for i in range(COUNT):
         seq = "".join(rng.choices("ACGT", k=50))
         qual = "".join(rng.choices("DEFGHI", k=50))
+        # Include Q25 (ASCII 58) to disambiguate Phred+33 in the smoke fixture.
+        if i % 100 == 0:
+            qual = ":" + qual[1:]
         seqs.append(f"@synthetic.{i+1}\n{seq}\n+\n{qual}\n")
     (folder / "synthetic.fastq.gz").write_bytes(gzip.compress("".join(seqs).encode(), mtime=0))
 
