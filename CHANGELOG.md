@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a reproducible R figure for lane and duplication QC. Start Phase 6 with GENCODE release 50 source verification and transcript-to-gene preparation.
+
 - Verify full FASTQ lane counts and the corrected synthetic fixture. Apply the prespecified technical block rule before expression analysis. Retain all 16 libraries untrimmed.
 
 - Reconcile raw FastQC and MultiQC metrics across 16 libraries. Record the untrimmed retention decision, validate candidate lane contrasts, and provide full-header lane verification.

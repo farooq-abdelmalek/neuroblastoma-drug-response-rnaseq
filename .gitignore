@@ -43,3 +43,5 @@ Thumbs.db
 *.fq.gz.part
 *.sra
 *.sra.part
+*.gtf.gz.part
+*.fa.gz.part

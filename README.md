@@ -18,6 +18,8 @@ Phase 5 approved. The [acquisition audit](docs/phase4-acquisition.md) covers 16 
 
 Each group spans both sequencing lanes, allowing an additive lane adjustment. Two treated libraries at 24 hours need follow-up during quantification. Rebuild the figure with `Rscript --vanilla scripts/plot_qc.R` from the [QC metrics](metadata/qc/raw_metrics.tsv) and [verified lane counts](metadata/qc/lane_counts.tsv).
 
+See [Phase 6 reference preparation](docs/phase6-reference.md) for the annotation, transcript and genome checks.
+
 ## Verify the design
 
 From the repository root, using R 4.6.1 (base R only):

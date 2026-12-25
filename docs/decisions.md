@@ -26,6 +26,10 @@ Use the ENA generated compressed FASTQs rather than regenerating from SRA, to pr
 
 Superseding implementation decision (24 December 2026): direct ENA data transfers failed despite matching live metadata. Use the same 16 accessions from the NCBI public SRA Open Data archive, pinned NCBI SRA Toolkit 3.4.1, and archive validation plus complete FASTQ record validation. Freeze S3 object identities and record archive and FASTQ SHA-256 (multipart ETag is not a file MD5; regenerated FASTQs need not match ENA byte hashes). The pilot was successful and reused. All 16 were subsequently validated, 340,194,313 reads, 17,009,715,650 bases, 17,547,811,763 compressed bytes (16.34 GiB). No run excluded. The owner executed explicit temporary-archive cleanup; observed raw data 17G (`du -sh`), scratch 184K and pilot 24K, 83G free on the Windows backing volume. The 25 GiB retained-data cap was met. Record-level validation is distinct from Phase 5 analytical quality assessment. See phase4-acquisition.md and metadata/acquisition/ for evidence.
 
-## Phase 5 - technical review completed, 25 December 2026
+## Phase 5 - approved, 25 December 2026
 
-Retain all 16 single-end libraries untrimmed, without deduplication. Revisit SRR6127402 and SRR6127403 during mapping and expression diagnostics. The [full-header lane counts](../metadata/qc/lane_counts.tsv) establish two lanes crossed with treatment and time. Apply the predeclared rule for crossed blocks using `~ lane + time * drug`. See [the dated review](phase5-review.md) for contrast order, limitations and the completed smoke rerun. No gene statistics were inspected. Phase 6 awaits approval.
+Retain all 16 single-end libraries untrimmed, without deduplication. Revisit SRR6127402 and SRR6127403 during mapping and expression diagnostics. The [full-header lane counts](../metadata/qc/lane_counts.tsv) establish two lanes crossed with treatment and time. Apply the predeclared rule for crossed blocks using `~ lane + time * drug`. See [the dated review](phase5-review.md) for contrast order, limitations and the completed smoke rerun. No gene statistics were inspected. GitHub synchronization at 2774679 was confirmed by the owner.
+
+## Phase 6 - authorized, reference preparation in progress
+
+Start with a [release-specific reference check](phase6-reference.md). Review primary transcript coverage, identical sequences, short records and storage use before fixing the compact decoy recipe. Preserve all original read files.
