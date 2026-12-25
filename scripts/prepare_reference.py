@@ -19,6 +19,7 @@ TX = "gencode.v50.transcripts.fa.gz"
 GENOME = "GRCh38.primary_assembly.genome.fa.gz"
 GIB = 1024**3
 LIMITS = {GTF: GIB // 2, TX: GIB, GENOME: 3 * GIB // 2}
+PIN = core.ROOT / 'metadata/reference/gencode_v50.json'
 FIELDS = re.compile(r'\b(gene_id|transcript_id|gene_type|transcript_type) "([^"]+)"')
 require = core.require
 
@@ -42,9 +43,35 @@ def preflight(root, host):
         require(free >= 36*GIB, "Need 30 GiB free reserve plus 6 GiB reference allowance")
 
 
-def acquire(root):
+def import_sources(root, source, pin):
+    """Stage verified local inputs under the preparation lock, without network access."""
+    names = ('MD5SUMS', *LIMITS)
+    require(set(pin) == set(names), 'Incomplete GENCODE source pin')
+    with tempfile.TemporaryDirectory(dir=root) as tmp:
+        stage = Path(tmp)
+        for name in names:
+            dest = root / name
+            part = root / (name + '.part')
+            require(not dest.is_symlink() and not part.exists() and not part.is_symlink(),
+                    f'{name}: conflicting partial or link, inspect before retrying')
+            path = dest if dest.exists() else source / name
+            require(path.is_file() and not path.is_symlink(), f'Missing or redirected input: {path}')
+            require(path.stat().st_size == pin[name]['bytes'], f'{name}: unexpected byte count')
+            if path != dest:
+                print(f'Importing {name}', flush=True)
+                shutil.copyfile(path, stage / name)
+                path = stage / name
+            require(core.hash_file(path, 'sha256') == pin[name]['sha256'], f'{name}: SHA-256 mismatch')
+        for path in list(stage.iterdir()):
+            dest = root / path.name
+            require(not dest.exists() and not dest.is_symlink(), f'{dest} appeared during import')
+            path.rename(dest)
+
+
+def acquire(root, *, offline=False):
     listing = root / 'MD5SUMS'
     if not listing.exists():
+        require(not offline, "Offline import missing MD5SUMS")
         print("Checking GENCODE v50 MD5SUMS before downloading references", flush=True)
         result = subprocess.run(["curl", "-fsSL", "--proto", "=https", "--max-filesize", "2097152",
                                  "--connect-timeout", "20", "--max-time", "90", BASE+"MD5SUMS"],
@@ -61,6 +88,7 @@ def acquire(root):
         require(not (dest.exists() and part.exists()), f"{name}: conflicting partial")
         print(f"Checking {name}", flush=True)
         if not dest.exists():
+            require(not offline, f"Offline import missing {name}")
             if not part.exists() or core.hash_file(part, 'md5') != expected[name]:
                 core.curl_transfer(BASE+name, part, limit)
             require(0 < part.stat().st_size <= limit and core.hash_file(part, 'md5') == expected[name],
@@ -140,11 +168,12 @@ def fasta(path):
 
 
 def build(root, out):
-    print("Checking genome contigs and primary GTF exon lengths", flush=True)
+    print("Reading compressed genome and checking contig lengths", flush=True)
     sizes = genome_lengths(root / GENOME)
+    print(f"Checking primary GTF coordinates and exons against {len(sizes):,} contigs", flush=True)
     tx, lengths, genes = annotation(root / GTF, sizes)
-    seen, sequences = set(), set()
-    excluded = kept = bases = short = 0
+    seen, first_gene, shared = set(), {}, set()
+    excluded = kept = bases = short = short_coding_gene = 0
     print(f"Matching {len(tx):,} primary transcript models to FASTA", flush=True)
     with (out / 'primary.fa.gz').open('xb') as raw, \
          gzip.GzipFile(filename='', fileobj=raw, mode='wb', mtime=0, compresslevel=5) as fa, \
@@ -167,25 +196,33 @@ def build(root, out):
             kept += 1
             bases += len(seq)
             short += len(seq) < 31
-            sequences.add(hashlib.sha256(seq.encode()).digest())
+            short_coding_gene += len(seq) < 31 and gt == 'protein_coding'
+            digest = hashlib.sha256(seq.encode()).digest()
+            if first_gene.setdefault(digest, gene) != gene:
+                shared.add(digest)
             fa.write(f">{tid}\n{seq}\n".encode('ascii'))
             mapping.write(f"{tid}\t{gene}\t{gt}\t{tt}\t{len(seq)}\n")
             if kept % 50000 == 0:
                 require(raw.tell() < 2*GIB and mapping.tell()+skipped.tell() < GIB, "Output cap exceeded")
+            if kept % 100000 == 0:
+                print(f"Verified {kept:,} of {len(tx):,} primary transcripts", flush=True)
     missing = tx.keys() - seen
     require(not missing, f"{len(missing)} missing transcripts, e.g. {sorted(missing)[:3]}")
     require(sum(p.stat().st_size for p in out.iterdir()) <= 3*GIB, "Reference products exceeded 3 GiB")
     return dict(genome_contigs=len(sizes), primary_transcripts=kept, primary_genes=len(genes),
                 protein_coding_genes=sum(v=='protein_coding' for v in genes.values()),
                 outside_primary_ids=excluded, primary_bases=bases,
-                redundant_sequence_records=kept-len(sequences), shorter_than_31=short)
+                redundant_sequence_records=kept-len(first_gene),
+                sequences_shared_across_gene_ids=len(shared), shorter_than_31=short,
+                shorter_than_31_from_protein_coding_genes=short_coding_gene)
 
 
 def main():
     import fcntl  # The execution host is Ubuntu WSL2.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare",action="store_true",required=True)
-    parser.parse_args()
+    parser.add_argument("--source-dir", type=Path, help="Offline folder with MD5SUMS and all three .gz inputs")
+    args = parser.parse_args()
     root = core.ROOT.parent / 'references/gencode_v50'
     root.mkdir(exist_ok=True, parents=True)
     require(root.resolve() == root, "Unexpected reference path")
@@ -193,7 +230,13 @@ def main():
     with (root / 'prepare.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         preflight(root, host)
-        evidence = acquire(root)
+        pin = json.loads(PIN.read_text())
+        if args.source_dir is not None:
+            import_sources(root, args.source_dir, pin)
+        evidence = acquire(root, offline=args.source_dir is not None)
+        for name, info in evidence.items():
+            require(all(info[k] == pin[name][k] for k in ('bytes','sha256')),
+                    f'{name}: unexpected GENCODE release content')
         dest = root / 'primary'
         if dest.exists():
             report = json.loads((dest/'report.json').read_text())

@@ -49,9 +49,19 @@ class TestReference(unittest.TestCase):
         self.assertEqual(stats['protein_coding_genes'],1)
         self.assertEqual(stats['outside_primary_ids'],1)
         self.assertEqual(stats['redundant_sequence_records'],1)
+        self.assertEqual(stats['sequences_shared_across_gene_ids'],1)
+        self.assertEqual(stats['shorter_than_31'],2)
+        self.assertEqual(stats['shorter_than_31_from_protein_coding_genes'],1)
         self.assertIn('lncRNA',(self.out/'tx2gene.tsv').read_text())
         self.assertEqual(gzip.decompress((self.out/'primary.fa.gz').read_bytes()),
                          b'>ENST1.2\nACGT\n>ENST2.2_PAR_Y\nACGT\n')
+
+    def test_same_gene_identical_sequences(self):
+        self.write(ref.GTF,annotation()+annotation('ENST2.2'))
+        self.write(ref.TX,entry()+entry('ENST2.2'))
+        stats = ref.build(self.root,self.out)
+        self.assertEqual(stats['redundant_sequence_records'],1)
+        self.assertEqual(stats['sequences_shared_across_gene_ids'],0)
 
     def test_wrong_version(self):
         self.write(ref.TX,entry('ENST1.1'))
@@ -103,6 +113,61 @@ class TestReference(unittest.TestCase):
         with patch.object(ref.shutil,'disk_usage',return_value=type("Usage",(),{"free":35*ref.GIB})()):
             with self.assertRaisesRegex(ValueError,'reserve'):
                 ref.preflight(self.root,Path(self.root.anchor))
+
+    def local_pin(self):
+        (self.root/'MD5SUMS').write_text(''.join(ref.core.hash_file(self.root/name, 'md5')
+                                                + '  '+name+'\n' for name in ref.LIMITS))
+        return {name: dict(bytes=(self.root/name).stat().st_size,
+                           sha256=ref.core.hash_file(self.root/name, 'sha256'))
+                for name in ('MD5SUMS', *ref.LIMITS)}
+
+    def test_import_offline_and_reuse(self):
+        pin = self.local_pin()
+        with patch.object(ref.subprocess,'run',side_effect=AssertionError), \
+             patch.object(ref.core,'curl_transfer',side_effect=AssertionError):
+            ref.import_sources(self.out,self.root,pin)
+            ref.import_sources(self.out,self.root/'absent',pin)
+            self.assertEqual(len(ref.acquire(self.out,offline=True)),3)
+
+    def test_no_network_after_interrupted_import(self):
+        self.local_pin()
+        with patch.object(ref.subprocess,'run',side_effect=AssertionError), \
+             patch.object(ref.core,'curl_transfer',side_effect=AssertionError):
+            with self.assertRaisesRegex(ValueError,'Offline import missing MD5SUMS'):
+                ref.acquire(self.out,offline=True)
+            (self.root/'MD5SUMS').rename(self.out/'MD5SUMS')
+            with self.assertRaisesRegex(ValueError,'Offline import missing gencode'):
+                ref.acquire(self.out,offline=True)
+
+    def test_import_wrong_content(self):
+        pin = self.local_pin()
+        pin[ref.GENOME]['sha256'] = '0'*64
+        with self.assertRaisesRegex(ValueError,'SHA-256'):
+            ref.import_sources(self.out,self.root,pin)
+        self.assertEqual(list(self.out.iterdir()),[])
+
+    def test_missing_source_stays_offline(self):
+        pin = self.local_pin()
+        with patch.object(ref.subprocess,'run',side_effect=AssertionError):
+            with self.assertRaisesRegex(ValueError,'Missing'):
+                ref.import_sources(self.out,self.root/'absent',pin)
+        self.assertEqual(list(self.out.iterdir()),[])
+
+    def test_import_existing_file_preserved(self):
+        pin = self.local_pin()
+        target = self.out / ref.TX
+        target.write_bytes(b'other')
+        with self.assertRaisesRegex(ValueError,'byte count'):
+            ref.import_sources(self.out,self.root,pin)
+        self.assertEqual(target.read_bytes(),b'other')
+
+    def test_import_partial_preserved(self):
+        pin = self.local_pin()
+        part = self.out / (ref.TX+'.part')
+        part.write_bytes(b'partial')
+        with self.assertRaisesRegex(ValueError,'conflicting partial'):
+            ref.import_sources(self.out,self.root,pin)
+        self.assertEqual(part.read_bytes(),b'partial')
 
 
 if __name__ == '__main__':
