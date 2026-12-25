@@ -10,7 +10,13 @@ The design includes 16 reported biological samples, four in each time-by-treatme
 
 ## Development status
 
-Phase 4 approved. The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Phase 5 raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. Each group has two libraries on each lane. No expression or treatment results are claimed.
+Phase 5 approved. The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. Phase 6 reference preparation is in progress. No expression or treatment results are claimed.
+
+## What the raw reads show
+
+![QC of all 16 libraries. Each group includes two libraries on each lane. Tile quality deficits are larger on lane 1, while two treated 24-hour libraries on lane 2 exceed 50% estimated duplication.](docs/figures/lane-qc.png)
+
+Each group spans both sequencing lanes, allowing an additive lane adjustment. Two treated libraries at 24 hours need follow-up during quantification. Rebuild the figure with `Rscript --vanilla scripts/plot_qc.R` from the [QC metrics](metadata/qc/raw_metrics.tsv) and [verified lane counts](metadata/qc/lane_counts.tsv).
 
 ## Verify the design
 
