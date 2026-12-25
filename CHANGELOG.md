@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reconcile raw FastQC and MultiQC metrics across 16 libraries. Record the untrimmed retention decision, validate candidate lane contrasts, and provide full-header lane verification.
+
 - Close Phase 4 after the Ubuntu rehash and GitHub synchronization at c1bf573. Add Phase 5 raw QC workflow and offline report checks pending live pilot.
 
 - Establish the repository, register the approved scientific design, and add design regression tests.

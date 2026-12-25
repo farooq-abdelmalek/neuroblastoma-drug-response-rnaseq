@@ -1,5 +1,7 @@
 # Phase 5 | Raw single-end read quality
 
+See the [quantitative review and provisional lane decision](phase5-review.md).
+
 Run from the Ubuntu checkout with Docker Desktop running. The launcher checks acquisition evidence and rehashes the inputs. Keep at least 35 GiB free before launch (30 GiB protected plus a provisional 5 GiB allowance). It uses the two BioContainers digests recorded in metadata/qc after the first Ubuntu run. A conflicting local digest stops execution.
 
 1. Run bash scripts/qc.sh pilot. The synthetic 10,000-read fixture and SRR6127388 are isolated. Review task status, runtime, memory and disk usage. The fixture is never included in the sample set.
