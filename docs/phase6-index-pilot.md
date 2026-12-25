@@ -1,0 +1,30 @@
+# Phase 6B | Decoy and indexing pilot
+
+The [Phase 6A report](../metadata/reference/primary_report.json) records the verified reference. The three output hashes and every reported metric agreed across Windows and Ubuntu. This pilot uses no study reads. It tests a candidate recipe before any full index build.
+
+Run in Ubuntu with Docker Desktop running. The pilot requires 36 GiB free on the Windows backing volume and the Ubuntu filesystem. It pulls [two digest-pinned images](../metadata/reference/pilot_images.json) when missing. Each tool runs alone with networking disabled, at most two CPUs, a 4 GiB memory limit and no additional swap. Temporary data stay under the sibling work directory. On success, inspect `../work/index_pilot/pilot.json` for the revision, versions, commands, synthetic results, chromosome statistics, elapsed seconds and cgroup peak bytes where available.
+
+```bash
+python3 tests/test_index_pilot.py
+python3 scripts/index_pilot.py
+```
+
+## Synthetic controls
+
+The [Salmon manual](https://salmon.readthedocs.io/en/stable/salmon.html) recommends decoys to help prevent reads from similar genomic regions being assigned to annotated transcripts. For our short 50-base reads, test a 23-base seed. This choice is provisional. The pilot uses Salmon 1.12.0 and keeps transcripts with identical sequences using `--keepDuplicates`. The two copies must both appear in the estimates. Only their combined count is checked because identical sequences cannot distinguish the copies. See the [maintainer discussion](https://github.com/COMBINE-lab/salmon/issues/1008).
+
+The simulated reference has four transcripts, including one identical pair, plus a genomic region that differs from one transcript every 50 bases. MashMap must identify a match spanning at least 1,000 bases. The matched region is appended as a decoy. Generate 16,000 single-end reads of length 50 with a fixed seed. Use an unstranded synthetic library and a fragment length prior of 150 ± 20 bases for this check only.
+
+| Read origin | Simulated reads | Acceptance check |
+|---|---:|---|
+| Unique transcript | 12,000 | Estimated count within 100 |
+| Identical pair | 2,000 | Both IDs present and combined count within 100 |
+| Genomic decoy | 2,000 | At least 1,900 classified as decoy, at most 100 assigned to the similar transcript |
+
+Require exactly four target IDs, one decoy, 16,000 processed reads and 13,900 to 14,100 mapped reads. These tolerances test the fixture only. They are unsuitable as quality thresholds for real libraries.
+
+## Human reference calibration
+
+Adapt the [SalmonTools compact decoy method](https://github.com/COMBINE-lab/SalmonTools/blob/master/scripts/generateDecoyTranscriptome.sh) to [MashMap 3](https://github.com/marbl/MashMap/tree/v3.1.3). Convert one-based closed exon coordinates to zero-based half-open intervals before masking. The input check uses the 50,818,468 bases of chromosome 22 and 4,486,302 newly masked bases. Of 15,002 annotated transcript models, 13,695 have at least 500 bases and contribute 32,052,304 query bases. These counts were checked separately against the original GENCODE FASTA. The 500-base segment setting applies only to locating decoy candidates. It does not filter the expression target set.
+
+Run at 80% identity and a 500-base segment length. Validate target intervals in the default PAF output, merge overlapping or adjacent spans and require at least one usable match. Inspect memory and time before extending this to the complete genome. This pilot omits cross-chromosome matches and cannot establish full-genome memory requirements or mapping quality. Decide how to partition the work, audit short targets and verify the full index in a separate step. No differential expression or sample exclusion decisions arise here.

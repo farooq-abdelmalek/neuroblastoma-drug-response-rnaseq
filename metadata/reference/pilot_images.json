@@ -1,0 +1,10 @@
+{
+  "mashmap": {
+    "tag": "3.1.3--pl5321hb4818e0_2",
+    "image": "quay.io/biocontainers/mashmap@sha256:583811458b1fdee13028e5dc81573aa7edc0b18d285fa0cb2029496632ab5876"
+  },
+  "salmon": {
+    "tag": "1.12.0--h017bda4_1",
+    "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+  }
+}

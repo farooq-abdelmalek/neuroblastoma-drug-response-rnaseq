@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record agreement on all three GENCODE reference products. Add a synthetic Salmon test and chromosome 22 MashMap resource pilot pending WSL execution.
+
 - Pin the compressed GENCODE v50 inputs. Support offline import when WSL cannot reach EBI and report transcript sequences shared across gene IDs.
 
 - Add a reproducible R figure for lane and duplication QC. Start Phase 6 with GENCODE release 50 source verification and transcript-to-gene preparation.
