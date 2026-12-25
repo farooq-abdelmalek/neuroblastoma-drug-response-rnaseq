@@ -10,3 +10,4 @@
 *.image text eol=lf
 # Preserve exact acquisition evidence bytes for published checksums.
 metadata/acquisition/* -text
+metadata/reference/primary_report.json -text

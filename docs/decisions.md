@@ -33,3 +33,7 @@ Retain all 16 single-end libraries untrimmed, without deduplication. Revisit SRR
 ## Phase 6 - authorized, reference preparation in progress
 
 Start with a [release-specific reference check](phase6-reference.md). Review primary transcript coverage, identical sequences, short records and storage use before fixing the compact decoy recipe. Preserve all original read files.
+
+On 25 December 2026 the Ubuntu build at a231948 matched the Windows verification on every metric and all three output SHA-256 values. The [Ubuntu report](../metadata/reference/primary_report.json) covers 646,577 primary transcripts and 78,941 genes, including 20,131 protein-coding genes. The complete transcript FASTA supplied 24,093 additional IDs outside the primary model set. All primary IDs matched. The reference occupies about 1.3 GiB in WSL.
+
+There are 1,663 sequence records beyond the first copy and 1,245 distinct sequences shared across gene IDs. Keeping duplicate transcript records preserves identifiers. Shared sequence alone cannot identify the originating gene. Flag this ambiguity during interpretation. The 38 transcripts under 31 bases include two from protein-coding genes. Reconcile short targets to the actual index and quantification outputs before gene-level import. The next step is a bounded [index pilot](phase6-index-pilot.md).

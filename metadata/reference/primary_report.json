@@ -1,0 +1,43 @@
+{
+  "release": 50,
+  "assembly": "GRCh38.p14",
+  "finished_utc": "2026-12-25T15:45:35.403329+00:00",
+  "inputs": {
+    "gencode.v50.primary_assembly.annotation.gtf.gz": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_50/gencode.v50.primary_assembly.annotation.gtf.gz",
+      "md5": "289b91e5e95e8b0450d223246f10a12e",
+      "sha256": "89bbad69a8c89fee5fadec0a2f14a098752d27a4ef7f24e4de9bac681e1b18f4",
+      "bytes": 124650284
+    },
+    "gencode.v50.transcripts.fa.gz": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_50/gencode.v50.transcripts.fa.gz",
+      "md5": "4d5bd41b247480e12c0b370490f52ddd",
+      "sha256": "5a320f524d73b5793518eb19b118829033713443d0f42af20a67bb31cc06cf56",
+      "bytes": 183554921
+    },
+    "GRCh38.primary_assembly.genome.fa.gz": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_50/GRCh38.primary_assembly.genome.fa.gz",
+      "md5": "da1a11258be075cfa7af718162c894e7",
+      "sha256": "b760d18dbb651dd14dfc290083371b3ef3bff122d43a9cefb13ca4ecf38f05ca",
+      "bytes": 845635028
+    }
+  },
+  "metrics": {
+    "genome_contigs": 194,
+    "primary_transcripts": 646577,
+    "primary_genes": 78941,
+    "protein_coding_genes": 20131,
+    "outside_primary_ids": 24093,
+    "primary_bases": 1445864253,
+    "redundant_sequence_records": 1663,
+    "sequences_shared_across_gene_ids": 1245,
+    "shorter_than_31": 38,
+    "shorter_than_31_from_protein_coding_genes": 2
+  },
+  "md5sums_sha256": "b681a9bbebc0a6ea3d05370ab8511efc12aa806738013f45ffb473730ecc3b36",
+  "products": {
+    "tx2gene.tsv": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+    "primary.fa.gz": "cb27c5b0fa385cbe447ef42cdc593a9a85f75d216e6e667511b196d4cb6dab93",
+    "outside_primary.tsv": "f480702845b7df58abc633e714fdd9622d2033c56ec3ac3cca809147e88a9dbc"
+  }
+}
