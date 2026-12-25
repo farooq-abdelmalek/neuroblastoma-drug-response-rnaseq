@@ -1,0 +1,143 @@
+{
+  "revision": "92bd89a4befca637fd62cf1d059873b7804ab823",
+  "images": {
+    "mashmap": {
+      "tag": "3.1.3--pl5321hb4818e0_2",
+      "image": "quay.io/biocontainers/mashmap@sha256:583811458b1fdee13028e5dc81573aa7edc0b18d285fa0cb2029496632ab5876"
+    },
+    "salmon": {
+      "tag": "1.12.0--h017bda4_1",
+      "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+    }
+  },
+  "steps": {
+    "mashmap_version": {
+      "command": [
+        "mashmap",
+        "--version"
+      ],
+      "seconds": 0.45,
+      "peak_bytes": 55037952
+    },
+    "salmon_version": {
+      "command": [
+        "salmon",
+        "--version"
+      ],
+      "seconds": 0.41,
+      "peak_bytes": 23810048,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "synthetic_map": {
+      "command": [
+        "mashmap",
+        "-r",
+        "masked.fa",
+        "-q",
+        "query.fa",
+        "-t",
+        "2",
+        "--pi",
+        "80",
+        "-s",
+        "500",
+        "-o",
+        "hits.paf"
+      ],
+      "seconds": 0.97,
+      "peak_bytes": 5476352
+    },
+    "synthetic_index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "2",
+        "--decoys",
+        "decoys.txt",
+        "-k",
+        "23",
+        "--keepDuplicates"
+      ],
+      "seconds": 0.38,
+      "peak_bytes": 16523264,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "synthetic_quant": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "reads.fq",
+        "-o",
+        "out",
+        "-p",
+        "2",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings"
+      ],
+      "seconds": 0.93,
+      "peak_bytes": 204750848,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "chr22_map": {
+      "command": [
+        "mashmap",
+        "-r",
+        "masked.fa",
+        "-q",
+        "query.fa",
+        "-t",
+        "2",
+        "--pi",
+        "80",
+        "-s",
+        "500",
+        "-o",
+        "hits.paf"
+      ],
+      "seconds": 82.73,
+      "peak_bytes": 4079226880
+    }
+  },
+  "versions": {
+    "mashmap": "3.1.3",
+    "salmon": "salmon 1.12.0"
+  },
+  "started": "2026-12-25T16:20:00.127475+00:00",
+  "synthetic": {
+    "processed": 16000,
+    "mapped": 14000,
+    "decoy_fragments": 2000,
+    "counts": {
+      "unique1": 12000.0,
+      "copy1": 1000.0,
+      "copy2": 1000.0,
+      "similar1": 0.0
+    }
+  },
+  "chr22": {
+    "bases": 50818468,
+    "newly_masked": 4486302,
+    "models": 15002,
+    "queries": 13695,
+    "query_bases": 32052304,
+    "paf_records": 16755,
+    "merged_regions": 3640,
+    "span_bases": 2162124,
+    "non_N_bases": 1904475
+  },
+  "finished": "2026-12-25T16:21:50.809089+00:00",
+  "status": "pilot_only"
+}

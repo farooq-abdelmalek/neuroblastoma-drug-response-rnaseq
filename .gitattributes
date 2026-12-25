@@ -11,3 +11,4 @@
 # Preserve exact acquisition evidence bytes for published checksums.
 metadata/acquisition/* -text
 metadata/reference/primary_report.json -text
+metadata/reference/pilot_result.json -text

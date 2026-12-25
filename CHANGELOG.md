@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record the verified synthetic assignments and chromosome 22 resource measurements. Add the first candidate compact-decoy shard using MashMap 2 and whole-transcriptome queries.
+
 - Handle Salmon 1.12.0's numeric logging locale inside the isolated pilot container. Check the locale before indexing and record the runtime script hash.
 
 - Record agreement on all three GENCODE reference products. Add a synthetic Salmon test and chromosome 22 MashMap resource pilot pending WSL execution.

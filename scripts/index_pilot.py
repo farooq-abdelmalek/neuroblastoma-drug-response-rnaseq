@@ -124,12 +124,12 @@ def validate_quant(meta, rows):
                 decoy_fragments=meta['num_decoy_fragments'],counts=counts)
 
 
-def synthetic(folder, evidence):
+def synthetic(folder, evidence, *, aligner=align, region_parser=regions):
     tx,genomic = fixture()
     write_fasta(folder/'query.fa',tx.items())
     write_fasta(folder/'masked.fa',[('test_region',genomic)])
-    align(folder,'synthetic_map',evidence)
-    _,spans = regions(folder/'hits.paf','test_region',len(genomic),tx)
+    aligner(folder,'synthetic_map',evidence)
+    _,spans = region_parser(folder/'hits.paf','test_region',len(genomic),tx)
     require(spans,'Synthetic genomic match not found')
     start,end = max(spans,key=lambda ab:ab[1]-ab[0])
     require(end-start>=1000,'Synthetic match unexpectedly short')
