@@ -6,6 +6,7 @@ import json
 import math
 import os
 from pathlib import Path
+import random
 import re
 import shutil
 import subprocess
@@ -22,6 +23,7 @@ RECIPE = dict(image=IMAGE, version_tag='2.0--h9dd4a16_2',
               k=pilot.K, threads=4, memory_gib=8, search_budget_seconds=1200)
 MATCH = re.compile(b'\x01+')
 ACGT = re.compile(rb'[ACGT]+')
+BACKGROUND_SIZE = 65536
 
 
 def query_lengths(path):
@@ -74,6 +76,21 @@ def map_command(folder, source=None, *, name):
                 '-s','500','-f','map','-o','hits.paf']
 
 
+def sketch_stats(log):
+    """Read the actual MashMap 2 settings. Its window is in k-mers, not bases."""
+    settings = {}
+    for label,key in [('Kmer size','kmer'),('Window size','window'),('Segment length','segment')]:
+        value = re.search(r'(?im)^\s*'+label+r'\s*=\s*(\d+)',log)
+        if not value:
+            return {}
+        settings[key] = int(value[1])
+    settings['kmers_per_segment'] = settings['segment']-settings['kmer']+1
+    counts = re.search(r'total input reads\]\s*=\s*\[(\d+),\s*(\d+),\s*(\d+)\]',log)
+    if counts:
+        settings.update(zip(('mapped','eligible','total'),map(int,counts.groups())))
+    return settings
+
+
 def map2(folder, step, evidence, *, source=None, logdir=None):
     name=f'ngp-decoy-{os.getpid()}-{time.time_ns()}'
     cmd=map_command(folder,source,name=name)
@@ -107,16 +124,62 @@ def map2(folder, step, evidence, *, source=None, logdir=None):
                     child.kill()
                     child.wait()
     with log.open('rb') as f:
+        head=f.read(5000).decode(errors='replace')
         f.seek(max(0,log.stat().st_size-5000))
         tail=f.read().decode(errors='replace')
     peak=re.search(r'PEAK=(\d+)',tail)
     record=dict(command=cmd[cmd.index('mashmap'):],seconds=round(time.monotonic()-start,2),
                 peak_bytes=int(peak[1]) if peak else None,exit_code=child.returncode,
-                time_budget_exceeded=expired)
+                time_budget_exceeded=expired,sketch=sketch_stats(head+'\n'+tail))
     evidence['steps'][step]=record
     if expired or child.returncode:
         raise RuntimeError(f'{step}: exit {child.returncode} after {record["seconds"]} s; budget exceeded={expired}. Log: {log}\n{tail}')
     print(json.dumps(record),flush=True)
+    if source is None or 'total' not in record['sketch']:
+        print(tail,flush=True)
+    return record['sketch']
+
+
+def check_sketch(stats, expected_total, expected_eligible):
+    require(stats and stats['segment']==500 and stats['kmer']==16,
+            'Unexpected or missing MashMap 2 settings. Inspect the printed log.')
+    require(0<stats['window']<=stats['kmers_per_segment'],
+            'MashMap 2 window does not fit in a query segment')
+    require(stats.get('total')==expected_total and stats.get('eligible')==expected_eligible,
+            'Unexpected MashMap 2 input counts. Inspect the log.')
+
+
+def synthetic_control(folder, evidence, logdir):
+    def align_control(work,step,ev):
+        # Reproduce the original search to capture the automatic window on this binary.
+        original=work/'diagnostic'
+        original.mkdir()
+        for name in ('masked.fa','query.fa'):
+            shutil.copyfile(work/name,original/name)
+        before=map2(original,'tiny_reference_diagnostic',ev,logdir=logdir)
+        ev['tiny_reference_output_bytes']=(original/'hits.paf').stat().st_size
+        if before and before['window']>before['kmers_per_segment']:
+            print('Confirmed: the tiny reference selected a window larger than the available k-mers.',flush=True)
+        # Keep the entire test region and all four queries unchanged. The second contig
+        # influences the mapper's reference-size estimate only. It cannot pass the test.
+        background=''.join(random.Random(2509).choices('ACGT',k=BACKGROUND_SIZE))
+        pilot.write_fasta(work/'background.fa',[('background',background)])
+        with (work/'masked.fa').open('ab') as out:
+            out.write((work/'background.fa').read_bytes())
+        ev['control_background_bases']=BACKGROUND_SIZE
+        stats=map2(work,step,ev,logdir=logdir)
+        check_sketch(stats,4,4)
+
+    def control_hits(path,target,size,tx):
+        # Only the true similar transcript can supply the known genomic control.
+        with path.open() as hits:
+            for line in hits:
+                a=line.split()
+                require(len(a)==10 and a[0]=='similar1' and a[5]==target and a[4]=='+',
+                        'Unexpected synthetic mapping. Inspect control output.')
+        return legacy_regions(path,target,size,{key:len(seq) for key,seq in tx.items()})
+
+    pilot.synthetic(folder,evidence,aligner=align_control,region_parser=control_hits)
 
 
 def write_decoys(out, chrom, bases, spans):
@@ -193,8 +256,7 @@ def main():
                 stage=Path(tmp)
                 synthetic=stage/'synthetic'
                 synthetic.mkdir()
-                pilot.synthetic(synthetic,evidence,aligner=lambda folder,step,ev:map2(folder,step,ev,logdir=logdir),
-                    region_parser=lambda path,target,size,tx:legacy_regions(path,target,size,{k:len(v) for k,v in tx.items()}))
+                synthetic_control(synthetic,evidence,logdir)
                 print('Preparing chr22 against all transcript models',flush=True)
                 lengths=query_lengths(pilot.REF/'primary/tx2gene.tsv')
                 require(len(lengths)==646577 and sum(lengths.values())==1445864253,'Query manifest differs from reference')
@@ -208,8 +270,10 @@ def main():
                 work.mkdir()
                 pilot.write_fasta(work/'masked.fa',[('chr22',bases.decode())])
                 print(f'Query set: {len(elig):,} eligible transcripts ({sum(elig.values()):,} bases)',flush=True)
-                map2(work,'chr22_all_queries',evidence,source=SOURCE,logdir=logdir)
+                stats=map2(work,'chr22_all_queries',evidence,source=SOURCE,logdir=logdir)
+                check_sketch(stats,len(lengths),len(elig))
                 hits,spans=legacy_regions(work/'hits.paf','chr22',len(bases),elig)
+                require(0<stats['mapped']<=hits,'Unexpected chr22 mapping count')
                 product=stage/'result'
                 product.mkdir()
                 evidence['chr22']=dict(eligible_transcripts=len(elig),eligible_bases=sum(elig.values()),

@@ -11,7 +11,15 @@ python3 scripts/decoy_shard.py
 
 The digest-pinned MashMap 2.0 BioContainer uses no networking, four CPUs and at most 8 GiB of RAM, with no additional swap. Its map output is bounded by the shell file-size limit. Each mapping command has a 20-minute initial calibration budget and prints progress every minute. A timeout is a resource result and triggers review. It does not imply a failed biological reference. All steps run sequentially. The Windows backing volume must retain at least 30 GiB free with the existing 6 GiB working allowance. Do not start another heavy job concurrently.
 
-First repeat the existing synthetic fixture with the candidate mapper (80% identity, segment length 500, map filtering). The already pinned Salmon 1.12.0 image, locale setup, seed length 23 and duplicate handling are unchanged. Require successful synthetic assignment before using the candidate on the human reference.
+First repeat the small synthetic search as a diagnostic, then run the positive control with an additional independent 65,536-base synthetic background contig (seed 2509). Both use 80% identity, segment length 500 and map filtering. The pinned Salmon 1.12.0 image, locale setup, seed length 23 and duplicate handling are unchanged. Require successful synthetic assignment before using the candidate on the human reference.
+
+### Why the synthetic reference includes background
+
+The original 8,113-byte reference at revision 13dc7bf returned no mappings with exit code zero. MashMap 2 [uses reference file size](https://github.com/marbl/MashMap/blob/v2.0/src/map/include/commonFunc.hpp) to [choose its sketch window](https://github.com/marbl/MashMap/blob/v2.0/src/map/include/map_stats.hpp). For this tiny input, the expected window is 500 k-mers. Each 500-base segment contains just 485 overlapping 16-mers. A window of 500 cannot fit. The retry records the actual settings for both input sizes to test this explanation. The unmodified small search is diagnostic only.
+
+The four query sequences and the original 8,000-base positive target remain unchanged. The additional contig changes the reference size used for sketching. Only forward matches from `similar1` to `test_region` qualify, with at least 1,000 bases of contiguous span required. Any background or unrelated query hit stops the run. Background is excluded from the Salmon index. The original 16,000-read acceptance checks still apply. The software checks the effective window and the numbers of eligible and total queries before accepting results from the positive control or chr22.
+
+### Chromosome 22
 
 Then search all eligible primary transcripts against the exon-masked chr22. The complete compressed primary transcript FASTA is mounted read-only. MashMap ignores queries below its segment length. The complete expression target set remains intact, including short targets. This search includes transcripts on other chromosomes. No study FASTQ is opened.
 

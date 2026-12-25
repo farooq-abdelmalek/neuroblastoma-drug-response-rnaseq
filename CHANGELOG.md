@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Diagnose the empty MashMap 2 control at 13dc7bf. Record the observed window sizes, add independent synthetic background and verify the identity of each positive match before indexing.
+
 - Record the verified synthetic assignments and chromosome 22 resource measurements. Add the first candidate compact-decoy shard using MashMap 2 and whole-transcriptome queries.
 
 - Handle Salmon 1.12.0's numeric logging locale inside the isolated pilot container. Check the locale before indexing and record the runtime script hash.

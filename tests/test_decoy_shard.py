@@ -21,6 +21,50 @@ class ShardTest(unittest.TestCase):
     def test_pilot_record(self):
         m.check_pilot()
 
+    def test_log_and_window_limits(self):
+        log=('Kmer size = 16\nWindow size = 500\nSegment length = 500 (read split allowed)\n'
+             'INFO, skch::Map::mapQuery, [count of mapped reads, reads qualified for mapping, total input reads] = [0, 4, 4]\n')
+        bad=m.sketch_stats(log)
+        self.assertEqual(bad['kmers_per_segment'],485)
+        with self.assertRaisesRegex(ValueError,'window'):
+            m.check_sketch(bad,4,4)
+        good=m.sketch_stats(log.replace('size = 500','size = 10'))
+        m.check_sketch(good,4,4)
+        with self.assertRaisesRegex(ValueError,'counts'):
+            m.check_sketch(good,5,4)
+        with self.assertRaisesRegex(ValueError,'missing'):
+            m.check_sketch(m.sketch_stats(''),4,4)
+
+    def test_synthetic_reference_preserves_positive_target(self):
+        def fake_map(folder,step,evidence,logdir):
+            original=folder.parent if step=='tiny_reference_diagnostic' else folder/'diagnostic'
+            ref=(folder/'masked.fa').read_bytes()
+            self.assertEqual((folder/'query.fa').read_bytes(),(original/'query.fa').read_bytes())
+            if step=='tiny_reference_diagnostic':
+                self.assertEqual(len(ref),8113)
+                (folder/'hits.paf').write_bytes(b'')
+                return dict(window=500,kmers_per_segment=485)
+            self.assertTrue(ref.startswith((original/'masked.fa').read_bytes()+b'>background\n'))
+            self.assertEqual(len(b''.join(ref.split(b'>background\n')[1].splitlines())),65536)
+            (folder/'hits.paf').write_text('similar1 8000 0 7999 + test_region 8000 0 7999 98\n')
+            return dict(window=10,kmer=16,segment=500,kmers_per_segment=485,total=4,eligible=4)
+        def stop_before_index(*args,**kwargs):
+            self.assertEqual(args[1],'synthetic_index')
+            self.assertNotIn('background',(self.folder/'combined.fa').read_text())
+            raise RuntimeError('Reached index')
+        with patch.object(m,'map2',side_effect=fake_map), patch.object(m.pilot,'run',side_effect=stop_before_index), patch('builtins.print'):
+            with self.assertRaisesRegex(RuntimeError,'Reached index'):
+                m.synthetic_control(self.folder,{},self.folder)
+
+    def test_wrong_control_never_passes(self):
+        def fake_map(folder,step,evidence,logdir):
+            (folder/'hits.paf').write_text('unique1 8000 0 7999 + background 65536 0 7999 98\n')
+            return dict(window=10,kmer=16,segment=500,kmers_per_segment=485,total=4,eligible=4)
+        with patch.object(m,'map2',side_effect=fake_map), patch.object(m.pilot,'run') as index:
+            with self.assertRaisesRegex(ValueError,'Unexpected synthetic'):
+                m.synthetic_control(self.folder,{},self.folder)
+            index.assert_not_called()
+
     def test_query_manifest(self):
         self.path.write_text('transcript_id\tlength\na.1\t500\nb.1\t31\n')
         self.assertEqual(m.query_lengths(self.path),{'a.1':500,'b.1':31})
