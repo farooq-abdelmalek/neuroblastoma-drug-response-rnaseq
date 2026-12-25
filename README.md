@@ -6,11 +6,11 @@ An incremental, reproducible bulk RNA-seq project using public data from [GSE104
 
 Which protein-coding genes exhibit different drug-versus-vehicle expression ratios after 4 and 24 hours of exposure to HCI-2509 in MYCN-amplified NGP neuroblastoma cells?
 
-The design includes 16 reported biological samples, four in each time-by-treatment group. The primary estimand is the log2 drug-by-time interaction. The approved [statistical analysis plan](docs/statistical-analysis-plan.md) defines the tests, sensitivity analyses and interpretation limits.
+The design includes 16 reported biological samples, four in each time-by-treatment group. The primary estimand is the log2 drug-by-time interaction. The approved [statistical analysis plan](docs/statistical-analysis-plan.md) defines the tests, sensitivity analyses and interpretation limits. Its crossed-block rule applies. The [Phase 5 review](docs/phase5-review.md) records the verified sequencing lanes and the planned model `~ lane + time * drug`.
 
 ## Development status
 
-Phase 4 approved. The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Phase 5 raw read QC](docs/phase5-qc.md) is in progress. No expression or treatment results are claimed.
+Phase 4 approved. The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Phase 5 raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. Each group has two libraries on each lane. No expression or treatment results are claimed.
 
 ## Verify the design
 
@@ -18,20 +18,21 @@ From the repository root, using R 4.6.1 (base R only):
 
 ```bash
 Rscript --vanilla tests/check_design.R metadata/GSE104526_design.tsv
+Rscript --vanilla tests/check_lane_design.R
 ```
 
 This checks accession identity, design rank, contrast directions, and rejection of invalid metadata. The synthetic examples are not expression measurements.
 
 ## Run the infrastructure smoke test
 
-Follow [environment and migration instructions](docs/environment.md). The smoke workflow only copies a synthetic text fixture using a container; it tests file staging and execution, not RNA-seq. The smoke workflow has been verified; the approved Phase 4 uses the separate acquisition script.
+Follow [environment and migration instructions](docs/environment.md). The smoke workflow only copies a synthetic text fixture using a container; it tests file staging and execution, not RNA-seq. The smoke workflow has been verified. See the [QC instructions](docs/phase5-qc.md) for the separate FastQC and MultiQC workflow.
 
 ## Files
 
 - `metadata/` — published sample and run identities and frozen ENA download manifest.
 - `docs/` — scientific decisions and installation instructions.
 - `tests/` — design regression checks and synthetic smoke fixture.
-- `main.nf`, `nextflow.config`, `modules/` — incremental DSL2 workflow.
+- `main.nf`, `qc.nf`, `nextflow.config`, `modules/` — incremental DSL2 workflow.
 - `scripts/` — runtime verification and raw FASTQ acquisition commands.
 
 Sequencing inputs, references, work caches and generated outputs live outside the tracked repository. Code licensing will be selected before public release.

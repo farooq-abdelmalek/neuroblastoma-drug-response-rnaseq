@@ -1,6 +1,6 @@
 # Phase 5 | Raw single-end read quality
 
-See the [quantitative review and provisional lane decision](phase5-review.md).
+See the [quantitative review and confirmed lane decision](phase5-review.md).
 
 Run from the Ubuntu checkout with Docker Desktop running. The launcher checks acquisition evidence and rehashes the inputs. Keep at least 35 GiB free before launch (30 GiB protected plus a provisional 5 GiB allowance). It uses the two BioContainers digests recorded in metadata/qc after the first Ubuntu run. A conflicting local digest stops execution.
 
@@ -19,6 +19,6 @@ Run from the Ubuntu checkout with Docker Desktop running. The launcher checks ac
 
 ## Initial batch review, 25 December 2026
 
-The Ubuntu log for commit 26270a9 showed 15 new FastQC tasks, one cached pilot and one successful MultiQC task. All 16 reports matched the expected depth and length. All libraries passed eight modules including per-base quality, per-sequence quality, adapters and overrepresented sequences. All failed per-base composition. Tile quality failed for replicate labels 1 and 2 and warned for labels 3 and 4 within each of the four groups. Replicate labels alone do not establish technical batches or pairing. Duplication failed for SRR6127402 and SRR6127403 (HCI-2509, 24 h) and warned for the remaining 14. These categories cannot establish the magnitude or cause of a difference. Retain all original reads and libraries pending quantitative review. No change to the design.
+The Ubuntu log for commit 26270a9 showed 15 new FastQC tasks, one cached pilot and one successful MultiQC task. All 16 reports matched the expected depth and length. All libraries passed eight modules including per-base quality, per-sequence quality, adapters and overrepresented sequences. All failed per-base composition. Tile quality failed for replicate labels 1 and 2 and warned for labels 3 and 4 within each of the four groups. Replicate labels alone do not establish technical batches or pairing. Duplication failed for SRR6127402 and SRR6127403 (HCI-2509, 24 h) and warned for the remaining 14. These categories cannot establish the magnitude or cause of a difference. The quantitative review retained all libraries and documented a crossed sequencing lane term after the full header check.
 
-The separate synthetic smoke run flagged both quality modules. The original fixture used only high ASCII scores compatible with more than one quality encoding. A revised fixture adds a small number of unambiguous Phred+33 characters. Its FastQC interpretation awaits a live smoke rerun. Neither fixture enters the batch.
+The separate synthetic smoke run flagged both quality modules. The original fixture used only high ASCII scores compatible with more than one quality encoding. A revised fixture adds a small number of unambiguous Phred+33 characters. The revised fixture passed the live FastQC smoke rerun in Ubuntu. Neither fixture enters the batch.
