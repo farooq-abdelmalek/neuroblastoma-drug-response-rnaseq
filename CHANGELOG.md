@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Close Phase 4 after the Ubuntu rehash and GitHub synchronization at c1bf573. Add Phase 5 raw QC workflow and offline report checks pending live pilot.
+
 - Establish the repository, register the approved scientific design, and add design regression tests.
 - Prepare and verify a containerized infrastructure smoke workflow and cached rerun in Ubuntu WSL2. Pin the retrieved image digest for reproducibility.
 

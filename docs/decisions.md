@@ -20,7 +20,7 @@ Use Nextflow DSL2 and Docker. Target Nextflow 26.04.9 and Java 21 LTS. The owner
 
 The owner confirmed the post-pin smoke rerun passed, with submitted and cached SMOKE_COPY task [a9/8c0e52] and evidence .smoke/check.P0642crv. Five commits were pushed; HEAD 1d96118e0d4b33b3c5a5a9ed24717b0c78c70995 was verified on GitHub. The owner authorized renaming the private repository to neuroblastoma-drug-response-rnaseq. The permanent local directory retains its original name; the origin URL was updated and worktree remained clean. Physical backing-volume confirmation carries forward as the mandatory Phase 4 download preflight.
 
-## Phase 4 - approved, acquisition executed
+## Phase 4 - approved and completed
 
 Use the ENA generated compressed FASTQs rather than regenerating from SRA, to preserve the published lengths and checksums. Compare the frozen 16-file manifest to the live ENA file report before transfer. Use sequential resumable HTTPS downloads, independent length/MD5/gzip validation, and atomic promotion of verified partial files. No biological samples or runs may be excluded without review. Actual FASTQ record counts, length distributions and sequence quality belong to Phase 5.
 
