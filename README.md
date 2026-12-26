@@ -26,7 +26,7 @@ The [GENCODE v50 preparation](docs/phase6-reference.md) passed on Ubuntu and Win
 
 ![In a synthetic test, a genomic read matches the decoy at 50 of 50 bases and the transcript at 49. Salmon classified 2,000 of 16,000 simulated reads as decoys.](docs/figures/decoy-control.png)
 
-The [chromosome 22 calibration](docs/phase6-decoy-shard.md) is paused after one of 36 batches for a runtime review. The [figure guide](docs/figures/README.md) lists the evidence, plotting commands and conventions for all three figures.
+The [chromosome 22 comparison](docs/phase6-alignment-comparison.md) found a large runtime difference and limited overlap between sets of candidate regions. The original search remains paused pending validation of the reference strategy. See the [benchmark figure](docs/figures/reference-benchmark.png) and the [figure guide](docs/figures/README.md).
 
 ## Verify the design
 

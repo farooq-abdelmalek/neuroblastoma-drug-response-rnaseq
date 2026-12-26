@@ -4,6 +4,20 @@ Can we obtain checkable transcript-to-genome alignments at a practical cost on t
 
 This is a feasibility test. [Salmon's compact decoy method](https://salmon.readthedocs.io/en/stable/salmon.html#preparing-transcriptome-indices-mapping-based-mode) uses masked genomic sequence. The [SalmonTools reference implementation](https://github.com/COMBINE-lab/SalmonTools/blob/master/scripts/generateDecoyTranscriptome.sh) uses MashMap. Using minimap2 for candidate discovery is an experimental modification. A successful pilot alone cannot establish equivalence.
 
+## Observed pilot on 26 December 2026
+
+![On one paired batch minimap2 took 5.21 seconds and MashMap 2 took 1,014.86 seconds. Their candidate regions shared 11,979 bases.](figures/reference-benchmark.png)
+
+The [minimap2 report](../metadata/reference/chr22_minimap2.json) at `ce4c1d5` and [MashMap 2 report](../metadata/reference/chr22_batch01.json) refer to the same batch. The synthetic control gave the same totals with both methods. Of 16,000 simulated reads, Salmon assigned 14,000 to transcript targets and classified 2,000 as decoys. This checks one known near-match and cannot measure sensitivity across all genomic contexts.
+
+The elapsed times cover one mapper invocation each, including container startup. They exclude the download, reference verification, synthetic tests and postprocessing. The 194.8-fold time ratio applies only to this batch.
+
+Minimap2 reported 746 alignments involving 325 distinct queries. After checks, 213 alignments from 130 queries passed. All 130 had a continuous 23-base match and 82 had a 50-base match within a passing alignment. The earlier pooled-sequence audit asked a different question and its counts cannot be compared directly to these.
+
+The 49 merged minimap2 regions cover 43,459 bases. Of these, 11,979 bases (27.56%) intersect the original [6,722,754 bases of MashMap spans](../metadata/reference/chr22_overlap.json) before sequence filtering. In the reverse direction, those same bases represent 0.18% of the original spans. The region definitions differ. Neither set is a truth standard.
+
+**Decision.** Leave the original search paused. Before selecting a production recipe, test both sets on the same held-out 50-base reads of known origin. Include genomic regions unique to each set, shared regions, independent regions and annotated transcripts. Measure erroneous transcript assignments and loss of genuine transcript reads separately. Account for reads with indistinguishable sequences. Test resource use on larger reference inputs before building the full index. No study sample has been quantified.
+
 ## Run in WSL
 
 Use the verified Phase 6A reference, the original first checkpoint and Docker Desktop. From the repository root run
