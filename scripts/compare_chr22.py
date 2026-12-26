@@ -46,7 +46,7 @@ def replay(query, target, cigar):
     return matches, columns, longest
 
 
-def inspect(path, target, bases, queries, synthetic=False, *, minimum_span=500):
+def inspect(path, target, bases, queries, synthetic=False, *, minimum_span=500, offsets=None):
     """PAF intervals are zero-based, end-exclusive. Count unique query IDs."""
     raw, aligned, seed, full = set(), set(), set(), set()
     coverage = bytearray(len(bases))
@@ -54,13 +54,17 @@ def inspect(path, target, bases, queries, synthetic=False, *, minimum_span=500):
     with path.open(encoding='ascii') as f:
         for line in f:
             a = line.rstrip().split('\t')
-            require(len(a)>=13 and a[0] in queries and a[4] in ('+','-') and a[5]==target,
+            require(len(a)>=13 and a[0] in queries and a[4] in ('+','-') and
+                    (a[5] in offsets if offsets else a[5]==target),
                     'Unexpected PAF identifiers')
             name = a[0]
             qlen,qs,qe = map(int,a[1:4])
             tlen,ts,te = map(int,a[6:9])
-            require(qlen==len(queries[name]) and tlen==len(bases)
+            offset,size=offsets[a[5]] if offsets else (0,len(bases))
+            require(qlen==len(queries[name]) and tlen==size and 0<=offset<=len(bases)-size
                     and 0<=qs<qe<=qlen and 0<=ts<te<=tlen,'PAF coordinates disagree')
+            ts+=offset
+            te+=offset
             cg = [s[5:] for s in a[12:] if s.startswith('cg:Z:')]
             require(len(cg)==1,'Expected one CIGAR')
             records += 1

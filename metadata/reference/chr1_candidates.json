@@ -1,0 +1,159 @@
+{
+  "status": "chr1_candidates_only",
+  "started": "2026-12-26T22:08:39.842612+00:00",
+  "chromosome": "chr1",
+  "length": 248956422,
+  "steps": {
+    "chr1_all_001": {
+      "version": "2.28-r1209",
+      "seconds": 15.75,
+      "peak_bytes": 2706370560,
+      "input_queries": 65536
+    },
+    "chr1_all_002": {
+      "version": "2.28-r1209",
+      "seconds": 19.35,
+      "peak_bytes": 3077378048,
+      "input_queries": 65536
+    },
+    "chr1_all_003": {
+      "version": "2.28-r1209",
+      "seconds": 16.87,
+      "peak_bytes": 2728452096,
+      "input_queries": 65536
+    },
+    "chr1_all_004": {
+      "version": "2.28-r1209",
+      "seconds": 15.3,
+      "peak_bytes": 2668986368,
+      "input_queries": 65536
+    },
+    "chr1_all_005": {
+      "version": "2.28-r1209",
+      "seconds": 12.48,
+      "peak_bytes": 2556968960,
+      "input_queries": 65536
+    },
+    "chr1_all_006": {
+      "version": "2.28-r1209",
+      "seconds": 12.07,
+      "peak_bytes": 2557181952,
+      "input_queries": 65536
+    },
+    "chr1_all_007": {
+      "version": "2.28-r1209",
+      "seconds": 14.23,
+      "peak_bytes": 3222806528,
+      "input_queries": 65536
+    },
+    "chr1_all_008": {
+      "version": "2.28-r1209",
+      "seconds": 12.03,
+      "peak_bytes": 2865446912,
+      "input_queries": 65536
+    },
+    "chr1_all_009": {
+      "version": "2.28-r1209",
+      "seconds": 12.15,
+      "peak_bytes": 2646278144,
+      "input_queries": 65536
+    },
+    "chr1_all_010": {
+      "version": "2.28-r1209",
+      "seconds": 11.28,
+      "peak_bytes": 2666848256,
+      "input_queries": 56651
+    }
+  },
+  "batches": {
+    "chr1_all_001": {
+      "sha256": "30e10b6a02e45836ec577a2342157424e0b8cd098b18d4c222c3337eddd0b935",
+      "reused": false
+    },
+    "chr1_all_002": {
+      "sha256": "adfd85fe8de646da27fdb38370ff850399cd2a62935e4e0554ebaa93e17a8bf1",
+      "reused": false
+    },
+    "chr1_all_003": {
+      "sha256": "7cbd690c9455152eb042099b8125707b899c040a8424e882b040e30230865a1c",
+      "reused": false
+    },
+    "chr1_all_004": {
+      "sha256": "ccd81a7e09b46f41e986954c403b5d947ed1b940e59109ab7500eadbce735355",
+      "reused": false
+    },
+    "chr1_all_005": {
+      "sha256": "110d6d31684e7b1f1f898a1b1a961a71be31bd7f5d243b2fb9e3debb99c0ca1d",
+      "reused": false
+    },
+    "chr1_all_006": {
+      "sha256": "97a750faeed12bb82b69990afa60d1ab97909bfc685dca4f7c0c1c20419a5276",
+      "reused": false
+    },
+    "chr1_all_007": {
+      "sha256": "9cbd1e26b8aa04b12289bcc56ec1c9abd5d286de4d550c5e8139639830a42732",
+      "reused": false
+    },
+    "chr1_all_008": {
+      "sha256": "c4ef806cd3e336a74a60f52abd5c9d3725c2a7fb589d9e69792149c1361022a5",
+      "reused": false
+    },
+    "chr1_all_009": {
+      "sha256": "d8d69eb5043f6feaee3bc814b025c09d9ccaa99d8d7b89e7a45ea1a7e01369ef",
+      "reused": false
+    },
+    "chr1_all_010": {
+      "sha256": "8caa36dcba5b1ef9660d4f0a79e4ce8c822eece68f93e4c5b8bf27fa979bb039",
+      "reused": false
+    }
+  },
+  "regions": {
+    "strict": {
+      "count": 4140,
+      "bases": 5931380,
+      "fasta_sha256": "e49a40e7bdd28260bee8a3a9d3aa4c4a24b328bb8c8440c4779bb5924875ab47"
+    },
+    "extended": {
+      "count": 6183,
+      "bases": 6742886,
+      "fasta_sha256": "79e5eaa7c66df40e56222650cdc3c8f165cb2ac255d65b9e4b777fa97e16e5cc"
+    }
+  },
+  "minimap2": "quay.io/biocontainers/minimap2@sha256:8310d4996f929c1dbde6d2b17b755d211d6e4493ce6cc3d514842cf8df27af80",
+  "args": [
+    "-x",
+    "asm20",
+    "-t",
+    "4",
+    "-K",
+    "20M",
+    "-N",
+    "10",
+    "-c",
+    "--eqx",
+    "-o",
+    "hits.paf",
+    "masked.fa",
+    "query.fa"
+  ],
+  "filters": {
+    "strict": 500,
+    "extended": 50
+  },
+  "memory_gib": 6,
+  "seed_length": 23,
+  "reference_sha256": "1a10c63c53c3714638a6162a922a26c661bb7a37952a8cccd3593d6561f89bd4",
+  "revision": "2a8b760fa2e47eb7c1608298369b06982b6795f8",
+  "mask": {
+    "masked_sha256": "01e46877febd403a0d352f582192843fc21cc7d5b7e2572c2ff6d8cddb2f75f4",
+    "masked_exon_bases": 19892130,
+    "models": 62277
+  },
+  "queries_checked": 646475,
+  "excluded_shorter_than_50": 102,
+  "summary": {
+    "mapper_seconds": 141.51,
+    "peak_container_bytes": 3222806528
+  },
+  "finished": "2026-12-26T22:12:04.452755+00:00"
+}

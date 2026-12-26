@@ -52,8 +52,10 @@ def check_lengths(lengths):
     require(len(lengths)==646577 and sum(lengths.values())==1445864253,'Unexpected reference size')
 
 
-def screen(base,entry,bases,report,seconds=1200,*,chrom='chr22',memory_gib=4,version=None):
-    require(chrom in ('chr22','chr1') and 1<=memory_gib<=8,'Unsupported screen')
+def screen(base,entry,bases,report,seconds=1200,*,chrom='chr22',memory_gib=4,version=None,offsets=None):
+    require(re.fullmatch(r'chr(?:[1-9]|1[0-9]|2[0-2]|X|Y)|other',chrom)
+            and bool(offsets)==(chrom=='other') and 1<=memory_gib<=8,'Unsupported screen')
+    end=time.monotonic()+seconds
     root=base/f'mm2_{chrom}_v1'
     root.mkdir(exist_ok=True)
     require(root.resolve()==root,'Unexpected checkpoint directory')
@@ -62,10 +64,10 @@ def screen(base,entry,bases,report,seconds=1200,*,chrom='chr22',memory_gib=4,ver
     check_lengths(lengths)
     done=0
     coverage={name:bytearray(len(bases)) for name in FILTERS}
-    end=time.monotonic()+seconds
     with tempfile.TemporaryDirectory(dir=base) as tmp:
         folder=Path(tmp)
-        pilot.write_fasta(folder/'masked.fa',[(chrom,bases.decode())])
+        records=((name,bases[a:a+n].decode()) for name,(a,n) in offsets.items()) if offsets else [(chrom,bases.decode())]
+        pilot.write_fasta(folder/'masked.fa',records)
         mask=core.hash_file(folder/'masked.fa','sha256')
         require(mask==entry['key']['masked_sha256'],'Different masked chromosome')
         for i,queries in enumerate(batches(shard.SOURCE,lengths),1):
@@ -93,7 +95,7 @@ def screen(base,entry,bases,report,seconds=1200,*,chrom='chr22',memory_gib=4,ver
                 mm.execute(folder,step,report,budget=min(300,remaining),memory_gib=memory_gib)
                 data=dict(key=key,run=report['steps'][step])
                 for name,minimum in FILTERS.items():
-                    data[name]=mm.inspect(paf,chrom,bases,queries,minimum_span=minimum)
+                    data[name]=mm.inspect(paf,chrom,bases,queries,minimum_span=minimum,offsets=offsets)
                 digest=shard.checksum(data)
             consume(data,key,coverage)
             if not cached:
@@ -109,7 +111,7 @@ def screen(base,entry,bases,report,seconds=1200,*,chrom='chr22',memory_gib=4,ver
         require(coverage['extended'].count(1,a,b)==b-a,'Extended search lost a strict match')
     report['excluded_shorter_than_50']=len(lengths)-done
     for name,regions in spans.items():
-        require(regions and list(v.intervals(bases,regions))==regions,'Invalid or masked sequence')
+        require((regions or offsets) and list(v.intervals(bases,regions))==regions,'Invalid or masked sequence')
         report['regions'][name]=dict(count=len(regions),bases=sum(b-a for a,b in regions))
     print('Candidate intervals:',json.dumps(report['regions']),flush=True)
     return spans
