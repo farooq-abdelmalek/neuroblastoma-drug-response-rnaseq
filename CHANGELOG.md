@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a sequence diagram and measured read totals from the Phase 6B synthetic pilot.
+- Checkpoint whole-transcript searches on chromosome 22 within a 20-minute search budget per launch. Document the control result, timeout and restart procedure.
+
 - Diagnose the empty MashMap 2 control at 13dc7bf. Record the observed window sizes, add independent synthetic background and verify the identity of each positive match before indexing.
 
 - Record the verified synthetic assignments and chromosome 22 resource measurements. Add the first candidate compact-decoy shard using MashMap 2 and whole-transcriptome queries.

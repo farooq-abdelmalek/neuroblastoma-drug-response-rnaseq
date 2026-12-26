@@ -18,7 +18,13 @@ Phase 5 approved. The [acquisition audit](docs/phase4-acquisition.md) covers 16 
 
 Each group spans both sequencing lanes, allowing an additive lane adjustment. Two treated libraries at 24 hours need follow-up during quantification. Rebuild the figure with `Rscript --vanilla scripts/plot_qc.R` from the [QC metrics](metadata/qc/raw_metrics.tsv) and [verified lane counts](metadata/qc/lane_counts.tsv).
 
-The [GENCODE v50 preparation](docs/phase6-reference.md) passed on Ubuntu and Windows. The [reference report](metadata/reference/primary_report.json) covers 646,577 primary transcripts. The [synthetic indexing pilot](docs/phase6-index-pilot.md) passed. A [compact decoy shard](docs/phase6-decoy-shard.md) tests the resource requirements before full indexing.
+## How we check the reference
+
+The [GENCODE v50 preparation](docs/phase6-reference.md) passed on Ubuntu and Windows. The [reference report](metadata/reference/primary_report.json) covers 646,577 primary transcripts. The [synthetic indexing pilot](docs/phase6-index-pilot.md) tested whether a read with a better genomic match could inflate a similar transcript's estimated expression.
+
+![In a synthetic test, a genomic read matches the decoy at 50 of 50 bases and the transcript at 49. Salmon classified 2,000 of 16,000 simulated reads as decoys.](docs/figures/decoy-control.png)
+
+The [chromosome 22 calibration](docs/phase6-decoy-shard.md) tests the cost of finding these genomic regions before full indexing.
 
 ## Verify the design
 
