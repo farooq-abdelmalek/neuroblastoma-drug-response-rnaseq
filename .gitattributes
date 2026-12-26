@@ -13,3 +13,4 @@ metadata/acquisition/* -text
 metadata/reference/primary_report.json -text
 metadata/reference/pilot_result.json -text
 metadata/reference/chr22_batch01.json -text
+metadata/reference/index_capacity.json -text

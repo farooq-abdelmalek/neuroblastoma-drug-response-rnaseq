@@ -46,7 +46,7 @@ def replay(query, target, cigar):
     return matches, columns, longest
 
 
-def inspect(path, target, bases, queries, synthetic=False):
+def inspect(path, target, bases, queries, synthetic=False, *, minimum_span=500):
     """PAF intervals are zero-based, end-exclusive. Count unique query IDs."""
     raw, aligned, seed, full = set(), set(), set(), set()
     coverage = bytearray(len(bases))
@@ -73,7 +73,7 @@ def inspect(path, target, bases, queries, synthetic=False):
                 q = q.translate(audit.COMPLEMENT)[::-1]
             score, length, longest = replay(q,t,cg[0])
             require((score,length)==(int(a[9]),int(a[10])), 'PAF score disagrees with alignment')
-            if min(len(q),len(t))<500 or score*100<80*length:
+            if min(len(q),len(t))<minimum_span or score*100<80*length:
                 continue
             if synthetic:
                 require(name=='similar1' and a[4]=='+','Unexpected synthetic alignment')
@@ -93,10 +93,10 @@ def inspect(path, target, bases, queries, synthetic=False):
     return stats, spans
 
 
-def execute(folder, step, evidence, budget=300):
+def execute(folder, step, evidence, budget=300, *, memory_gib=8):
     name = f'ngp-mm2-{os.getpid()}-{time.time_ns()}'
     command = ['docker','run','--rm','--name',name,'--network','none','--pull=never',
-               '--cpus=4','--memory=8g','--memory-swap=8g','--ulimit','fsize=536870912:536870912',
+               '--cpus=4',f'--memory={memory_gib}g',f'--memory-swap={memory_gib}g','--ulimit','fsize=536870912:536870912',
                '--user',f'{os.getuid()}:{os.getgid()}','-v',f'{folder}:/pilot','-w','/pilot',
                IMAGE,'sh','-ec',
                'minimap2 --version; minimap2 "$@"; '

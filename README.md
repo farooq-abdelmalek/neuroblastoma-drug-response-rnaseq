@@ -26,7 +26,7 @@ The [GENCODE v50 preparation](docs/phase6-reference.md) passed on Ubuntu and Win
 
 ![In a synthetic test, a genomic read matches the decoy at 50 of 50 bases and the transcript at 49. Salmon classified 2,000 of 16,000 simulated reads as decoys.](docs/figures/decoy-control.png)
 
-The [chromosome 22 comparison](docs/phase6-alignment-comparison.md) found a large runtime difference and limited overlap between sets of candidate regions. The [paired simulation](docs/phase6-decoy-validation.md) found that each method prevented errors the other missed. The combined set is our pilot benchmark while we [test indexing capacity](docs/phase6-capacity.md). Whole-genome decoy construction remains unresolved. See the [timing figure](docs/figures/reference-benchmark.png), [validation figure](docs/figures/decoy-validation.png) and [figure guide](docs/figures/README.md).
+The [chromosome 22 comparison](docs/phase6-alignment-comparison.md) found a large runtime difference and limited overlap between sets of candidate regions. The [paired simulation](docs/phase6-decoy-validation.md) found that each method prevented errors the other missed. The [capacity test](docs/phase6-capacity.md) returned all transcript IDs with a limited decoy set and reached the 8 GiB container limit. A [chromosome 22 screen](docs/phase6-scale.md) evaluates a less expensive way to find candidate regions. The production index remains open. See the [timing figure](docs/figures/reference-benchmark.png), [validation figure](docs/figures/decoy-validation.png) and [figure guide](docs/figures/README.md).
 
 ## Verify the design
 

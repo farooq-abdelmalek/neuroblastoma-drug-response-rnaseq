@@ -173,7 +173,7 @@ def display(paired):
     print('For transcript controls, higher retention is preferable. For genomic reads, lower is preferable.')
 
 
-def regenerate(folder,entry,queries,bases,evidence):
+def regenerate(folder,entry,queries,bases,evidence, *, memory_gib=8):
     ref = json.loads((pilot.META/'chr22_minimap2.json').read_text())
     require(ref['checkpoint']==entry['sha256'] and ref['args']==compare.ARGS
             and ref['image']==compare.IMAGE and ref['salmon']==pilot.IMAGES['salmon'],
@@ -182,7 +182,7 @@ def regenerate(folder,entry,queries,bases,evidence):
     pilot.write_fasta(folder/'query.fa',((n,s.decode()) for n,s in queries))
     for name,key in [('masked.fa','masked_sha256'),('query.fa','query_sha256')]:
         require(core.hash_file(folder/name,'sha256')==entry['key'][key],'Pilot input changed')
-    compare.execute(folder,'chr22_repeat',evidence)
+    compare.execute(folder,'chr22_repeat',evidence,memory_gib=memory_gib)
     repeat=evidence['steps']['chr22_repeat']
     require(repeat['input_queries']==len(queries) and repeat['version']==ref['steps']['chr22_batch01']['version'],
             'Unexpected input count or mapper version')

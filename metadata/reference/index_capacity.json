@@ -1,0 +1,96 @@
+{
+  "status": "capacity_only",
+  "revision": "220bb8d9d484aa0859f81dcf635e5c43e2da120b",
+  "steps": {
+    "chr22_repeat": {
+      "version": "2.28-r1209",
+      "seconds": 5.7,
+      "peak_bytes": 1076973568,
+      "input_queries": 16384
+    },
+    "index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "4",
+        "-k",
+        "23",
+        "--keepDuplicates",
+        "--decoys",
+        "decoys.txt"
+      ],
+      "max_observed_scratch": 7219014610,
+      "seconds": 817.63,
+      "exit_code": 0,
+      "oom_killed": false,
+      "peak_bytes": 8589934592
+    },
+    "load": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "probe.fq",
+        "-o",
+        "out",
+        "-p",
+        "4",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings"
+      ],
+      "max_observed_scratch": 2894826184,
+      "seconds": 7.63,
+      "exit_code": 0,
+      "oom_killed": false,
+      "peak_bytes": 2770931712
+    }
+  },
+  "salmon": {
+    "tag": "1.12.0--h017bda4_1",
+    "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+  },
+  "minimap2": "quay.io/biocontainers/minimap2@sha256:8310d4996f929c1dbde6d2b17b755d211d6e4493ce6cc3d514842cf8df27af80",
+  "started": "2026-12-26T14:55:32.600688+00:00",
+  "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+  "regenerated": {
+    "queries": 16384,
+    "raw_records": 746,
+    "raw_queries": 325,
+    "ambiguous_records_skipped": 1,
+    "passing_records": 213,
+    "passing_queries": 130,
+    "aligned_exact_23": 130,
+    "aligned_exact_50": 82,
+    "seeded_spans": 49,
+    "seeded_bases": 43459,
+    "seeded_bases_in_previous_spans": 11979
+  },
+  "pilot_fasta_sha256": "cf120137ef09bfbb4c53e76641f93f9d57bbeadea5d05321139e16996fcf9031",
+  "combined_sha256": "bb51c35b3c91e2f9033f9df67e2c93f81812614c439e1245cb7e1a91a3e99293",
+  "decoys": 10326,
+  "probe_reads": 16384,
+  "probe_sha256": "808af1482e60d87ae7de45d8d4f164d639bead4d33deae2872a38763d11813d1",
+  "index_bytes": 1387473386,
+  "targets": {
+    "expected": 646577,
+    "reported": 646577,
+    "missing_count": 0,
+    "first_missing": [],
+    "under_k": 27,
+    "mapped_probes": 16327,
+    "indexed_decoys": 10326
+  },
+  "finished": "2026-12-26T15:09:57.882709+00:00"
+}

@@ -2,6 +2,27 @@
 
 Before spending more time on genomic search, check whether Salmon 1.12.0 can build and open an index with all 646,577 primary targets and the **limited** combined chromosome 22 pilot decoys. This measures a near-baseline workload. It cannot establish whether a complete decoy set fits. The [Salmon manual](https://salmon.readthedocs.io/en/stable/salmon.html#preparing-transcriptome-indices-mapping-based-mode) describes the additional memory cost of full genome decoys.
 
+## Observed capacity, 26 December 2026
+
+The [archived report](../metadata/reference/index_capacity.json) at `220bb8d` covers the complete primary transcript list and 10,326 pilot decoys from part of chromosome 22. Run `python3 scripts/check_capacity.py` for the offline audit.
+
+| Measurement | Result |
+|---|---:|
+| Build time | 817.63 s |
+| Build container peak | 8.00 GiB |
+| Largest observed temporary footprint | 6.72 GiB |
+| Temporary index | 1.29 GiB |
+| Load and synthetic quantification | 7.63 s |
+| Load container peak | 2.58 GiB |
+| Synthetic sequences mapped | 16,327 of 16,384 |
+| Reported target IDs | 646,577 of 646,577 |
+
+Both Salmon calls returned zero and Docker recorded no OOM kill. The [cgroup peak](https://docs.kernel.org/admin-guide/cgroup-v2.html#memory) reached the configured limit. This includes cache and cannot establish how much additional sequence will fit. The 27 targets shorter than the 23-base seed still have output rows. Their IDs alone do not establish that reads can be assigned to them. The 57 unmapped probes are unclassified. They came from a different set of sequences and cannot be equated with the 27 short targets.
+
+The temporary index was removed. Windows reported 79.74 GiB available before the run and approximately 69 GiB immediately afterward. Free space in the Linux filesystem can diverge from physical free space because [dynamic virtual disks can retain allocation](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/compact-vdisk). The logs cannot attribute the entire change to one file. Keep the 30 GiB host reserve.
+
+## Reproduce only when needed
+
 From the WSL checkout, with the verified primary reference, first checkpoint and cached Docker images, run
 
 ```bash

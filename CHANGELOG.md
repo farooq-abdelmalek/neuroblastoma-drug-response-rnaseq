@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record all-target capacity results and add a checkpointed chr22 screen that reuses the known-origin test panel.
+
 - Archive the paired pilot, reconcile the four arms and add Figure 05. Add a temporary full-target capacity check with the existing chr22 pilot decoys.
 
 - Add a paired simulation comparing transcript-only, MashMap, minimap2 and combined reference indexes on the first chromosome 22 batch.
