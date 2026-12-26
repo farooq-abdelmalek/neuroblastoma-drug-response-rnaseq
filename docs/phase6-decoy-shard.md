@@ -10,6 +10,12 @@ MashMap reported a candidate match for 16,262 queries (99.26%) and wrote 68,741 
 
 At the same cost per transcript, the full chromosome would require about 10 hours of mapping. A single batch in FASTA order may differ substantially from later batches. The earlier chromosome-local pilot used a different mapper version and query set, so its runtime cannot serve as a direct speed comparison. Keep the checkpoint while reviewing feasibility. No production index has been built.
 
+### Read-only check of the first batch
+
+Run `python3 tests/test_audit_chr22.py` and `python3 scripts/audit_chr22.py` from the repository root with the first checkpoint available. This verifies the input and checkpoint hashes, reconstructs the original masked chr22 and first query batch, and splits spans at masked bases as in decoy extraction.
+
+For each of 16,384 transcripts, ask whether any retained candidate segment shares an exact string on either strand. Count each transcript at most once per length. Use 23 bases for the proposed [Salmon seed length](https://salmon.readthedocs.io/en/stable/salmon.html) and 50 bases for the library read length. The second test is stricter. Neither test runs Salmon. This measures sequence sharing, including repeats, within the pooled candidate regions. The merged checkpoint lacks individual query-to-region associations, so this cannot verify individual MashMap hits, estimate false positives or predict study read assignment.
+
 ## Reproduction
 
 These commands reproduce or resume the calibration in WSL with the verified GENCODE reference and Docker available.
