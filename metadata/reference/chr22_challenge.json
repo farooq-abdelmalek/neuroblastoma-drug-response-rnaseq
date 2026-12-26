@@ -1,0 +1,401 @@
+{
+  "status": "reference_challenge_only",
+  "revision": "fd64d6f90c54e6a164604014d2777fe410641b6f",
+  "checkpoint": "7c8172a5c7722b6bf980d3f3438357bc5cea33c6e44c0067c548bc05344baff8",
+  "salmon": {
+    "tag": "1.12.0--h017bda4_1",
+    "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+  },
+  "minimap2": "quay.io/biocontainers/minimap2@sha256:8310d4996f929c1dbde6d2b17b755d211d6e4493ce6cc3d514842cf8df27af80",
+  "steps": {
+    "chr22_repeat": {
+      "version": "2.28-r1209",
+      "seconds": 3.42,
+      "peak_bytes": 1019609088,
+      "input_queries": 16384
+    },
+    "baseline_index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "2",
+        "-k",
+        "23",
+        "--keepDuplicates"
+      ],
+      "seconds": 15.91,
+      "peak_bytes": 332013568,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "baseline_quant": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "panel.fq",
+        "-o",
+        "out",
+        "-p",
+        "2",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings",
+        "--writeUnmappedNames"
+      ],
+      "seconds": 2.44,
+      "peak_bytes": 1108049920,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "mashmap_index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "2",
+        "-k",
+        "23",
+        "--keepDuplicates",
+        "--decoys",
+        "decoys.txt"
+      ],
+      "seconds": 22.0,
+      "peak_bytes": 496427008,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "mashmap_quant": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "panel.fq",
+        "-o",
+        "out",
+        "-p",
+        "2",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings",
+        "--writeUnmappedNames"
+      ],
+      "seconds": 2.78,
+      "peak_bytes": 1131896832,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "minimap_index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "2",
+        "-k",
+        "23",
+        "--keepDuplicates",
+        "--decoys",
+        "decoys.txt"
+      ],
+      "seconds": 15.4,
+      "peak_bytes": 319356928,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "minimap_quant": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "panel.fq",
+        "-o",
+        "out",
+        "-p",
+        "2",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings",
+        "--writeUnmappedNames"
+      ],
+      "seconds": 2.31,
+      "peak_bytes": 1105915904,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "union_index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "2",
+        "-k",
+        "23",
+        "--keepDuplicates",
+        "--decoys",
+        "decoys.txt"
+      ],
+      "seconds": 21.99,
+      "peak_bytes": 517353472,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "union_quant": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "panel.fq",
+        "-o",
+        "out",
+        "-p",
+        "2",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings",
+        "--writeUnmappedNames"
+      ],
+      "seconds": 2.77,
+      "peak_bytes": 1131823104,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    }
+  },
+  "arms": {
+    "baseline": {
+      "input_decoys": 0,
+      "indexed_decoys": 0,
+      "bases": 0,
+      "totals": {
+        "t": 43859,
+        "u": 21677
+      },
+      "fasta_sha256": "9e82442e078f24cd77df81bbb9b51edb1d5d00634c45cae03a18d4aa8997101d"
+    },
+    "mashmap": {
+      "input_decoys": 10298,
+      "indexed_decoys": 10298,
+      "bases": 6504809,
+      "totals": {
+        "t": 36445,
+        "u": 20049,
+        "d": 9042
+      },
+      "fasta_sha256": "ffff3cea3ce3d34de8ecaa718134d0e74135778bf893572b24b2550f6c6d827d"
+    },
+    "minimap": {
+      "input_decoys": 49,
+      "indexed_decoys": 49,
+      "bases": 43459,
+      "totals": {
+        "t": 36285,
+        "u": 20553,
+        "d": 8698
+      },
+      "fasta_sha256": "0f71b0dab1fa043667473ec61f5c8f305438629853a833e3e5aed892803c7548"
+    },
+    "union": {
+      "input_decoys": 10326,
+      "indexed_decoys": 10326,
+      "bases": 6536289,
+      "totals": {
+        "t": 34723,
+        "u": 19860,
+        "d": 10953
+      },
+      "fasta_sha256": "cf120137ef09bfbb4c53e76641f93f9d57bbeadea5d05321139e16996fcf9031"
+    }
+  },
+  "arm_order": [
+    "baseline",
+    "mashmap",
+    "minimap",
+    "union"
+  ],
+  "regenerated": {
+    "queries": 16384,
+    "raw_records": 746,
+    "raw_queries": 325,
+    "ambiguous_records_skipped": 1,
+    "passing_records": 213,
+    "passing_queries": 130,
+    "aligned_exact_23": 130,
+    "aligned_exact_50": 82,
+    "seeded_spans": 49,
+    "seeded_bases": 43459,
+    "seeded_bases_in_previous_spans": 11979
+  },
+  "design": {
+    "seed": 104526,
+    "available_genomic_starts": {
+      "outside": 27360717,
+      "mash_only": 5990207,
+      "mini_only": 29526,
+      "shared": 10962
+    },
+    "templates": 32768,
+    "transcripts_skipped": 0,
+    "origin_sha256": "042c1b432a03c4ac570478497e5aaafd912ca485efb30667ee372cc43508b587"
+  },
+  "panel_sha256": "ab8cad7e59d8fd24687574390ed424bb6a90ced3445fcba74d42b8dbf7beb634",
+  "paired_counts": {
+    "mash_only/clean/ambiguous": {
+      "tttt": 44
+    },
+    "mash_only/clean/distinct": {
+      "tddd": 3,
+      "tdtd": 612,
+      "tutu": 2,
+      "uddd": 1,
+      "udud": 283,
+      "uuuu": 3151
+    },
+    "mash_only/one_sub/ambiguous": {
+      "tdtd": 9,
+      "tttt": 35
+    },
+    "mash_only/one_sub/distinct": {
+      "tddd": 3,
+      "tdtd": 469,
+      "tttt": 8,
+      "tutu": 2,
+      "uddd": 1,
+      "udud": 288,
+      "uuuu": 3281
+    },
+    "mini_only/clean/ambiguous": {
+      "tttt": 312
+    },
+    "mini_only/clean/distinct": {
+      "tddd": 1244,
+      "ttdd": 974,
+      "tttt": 1,
+      "tudd": 6,
+      "uddd": 203,
+      "utdd": 1,
+      "uudd": 70,
+      "uuuu": 1285
+    },
+    "mini_only/one_sub/ambiguous": {
+      "tddd": 2,
+      "tdtd": 2,
+      "ttdd": 2,
+      "tttt": 306
+    },
+    "mini_only/one_sub/distinct": {
+      "tddd": 869,
+      "tdtd": 2,
+      "ttdd": 737,
+      "tttt": 27,
+      "ttuu": 1,
+      "tudd": 4,
+      "tudu": 1,
+      "tuuu": 2,
+      "uddd": 214,
+      "uduu": 2,
+      "utdd": 2,
+      "uudd": 111,
+      "uuuu": 1812
+    },
+    "outside/clean/ambiguous": {
+      "tttt": 21
+    },
+    "outside/clean/distinct": {
+      "tddd": 6,
+      "tdtd": 247,
+      "ttdd": 1,
+      "ttdt": 1,
+      "tttt": 156,
+      "tutu": 2,
+      "uddd": 3,
+      "udud": 60,
+      "uuuu": 3599
+    },
+    "outside/one_sub/ambiguous": {
+      "tdtd": 3,
+      "tttt": 18
+    },
+    "outside/one_sub/distinct": {
+      "tddd": 7,
+      "tdtd": 192,
+      "tttt": 114,
+      "tutu": 2,
+      "uddd": 2,
+      "udud": 71,
+      "uudd": 1,
+      "uuuu": 3686
+    },
+    "shared/clean/ambiguous": {
+      "tttt": 454
+    },
+    "shared/clean/distinct": {
+      "tddd": 2120,
+      "tdtd": 3,
+      "uddd": 251,
+      "uuuu": 1268
+    },
+    "shared/one_sub/ambiguous": {
+      "tddd": 1,
+      "tdtd": 5,
+      "ttdd": 4,
+      "tttt": 444
+    },
+    "shared/one_sub/distinct": {
+      "tddd": 1579,
+      "tdtd": 4,
+      "ttdt": 1,
+      "tttt": 23,
+      "tuuu": 5,
+      "uddd": 272,
+      "uuuu": 1758
+    },
+    "transcript/clean/ambiguous": {
+      "tttt": 59
+    },
+    "transcript/clean/distinct": {
+      "tttt": 16325
+    },
+    "transcript/one_sub/ambiguous": {
+      "tdtd": 4,
+      "tttt": 55
+    },
+    "transcript/one_sub/distinct": {
+      "tddd": 1,
+      "tdtd": 4,
+      "tttt": 16319,
+      "uuuu": 1
+    }
+  }
+}

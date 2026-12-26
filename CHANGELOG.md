@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Archive the paired pilot, reconcile the four arms and add Figure 05. Add a temporary full-target capacity check with the existing chr22 pilot decoys.
+
 - Add a paired simulation comparing transcript-only, MashMap, minimap2 and combined reference indexes on the first chromosome 22 batch.
 
 - Archive the paired chromosome 22 pilot and plot mapper runtime, peak memory and directional region overlap in Figure 04.

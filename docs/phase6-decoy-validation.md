@@ -2,6 +2,20 @@
 
 The [timing comparison](phase6-alignment-comparison.md) identified different candidate regions on masked chromosome 22. The question here is whether the choice changes how often Salmon maps a simulated genomic read to a transcript or fails to retain a simulated transcript read.
 
+## Results on 26 December 2026
+
+The [archived WSL run](../metadata/reference/chr22_challenge.json) at `fd64d6f` reconciled 65,536 simulated reads per arm. Run `python3 scripts/challenge_results.py` to verify the totals and reproduce the distinct-template counts.
+
+![Genomic error rates and transcript retention by simulated source, substitution and reference strategy.](figures/decoy-validation.png)
+
+The combined reference had the lowest or joint-lowest genomic error count in all eight distinct-template comparisons. Among clean reads unique to MashMap regions, adding MashMap to minimap2 removed 614 transcript mappings out of 4,052 reads. Among clean reads unique to minimap2 regions, adding minimap2 to MashMap removed 975 out of 3,784. Even outside both sets, 157 of 4,075 clean genomic reads mapped to a transcript with the combined reference. The combined set does not catch all errors.
+
+All four strategies retained 16,325 of 16,325 distinct clean transcript controls. With one substitution, the combined set retained 16,319. One read failed in all four arms and five additional reads were lost relative to baseline. This endpoint checks mapping to any transcript, not the correct gene.
+
+An additional 831 genomic and 59 transcript templates were identical across source classes. All 890 clean ambiguous reads mapped to transcripts in every arm. Their outcomes and those of their altered partners remain in the archived report, separate from the figure. The simulation deliberately oversampled small genomic regions. It cannot provide an overall error rate for the 16 study libraries.
+
+The combined set added 31,480 bases to the 6,504,809 usable MashMap bases. Generating MashMap candidates remains costly despite this small marginal size. Keep the union as a benchmark, leave the 36-batch search paused and check [full transcript indexing capacity](phase6-capacity.md) before committing to a production strategy.
+
 ## Run
 
 Use the WSL checkout, the saved first MashMap batch, verified references and locally cached minimap2 and Salmon images. The pilot opens no study FASTQs. It verifies the first batch and repeats the short minimap2 call because that comparison saved summary metrics only. Require agreement with the archived input hashes and alignment counts, spans and overlap before proceeding.
