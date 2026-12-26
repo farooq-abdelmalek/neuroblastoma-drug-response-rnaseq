@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Audit the completed chromosome 22 comparison, plot Figure 06 and prepare reusable chromosome 1 candidates under a 6 GiB container limit.
+
 - Reconcile duplicate decoys against exact sequences, Salmon cluster IDs and the index log. Support a retry using only the ten saved discovery batches.
 
 - Record all-target capacity results and add a checkpointed chr22 screen that reuses the known-origin test panel.

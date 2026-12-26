@@ -25,3 +25,28 @@ The [first run](../metadata/reference/chr22_scale_stop.json) at `46143ce` comple
 Use `python3 -u scripts/scale_chr22.py --retry` with the original checkpoints. The small first-batch comparison is repeated to reconstruct the control. The ten expanded discovery batches must match the archived digests. A missing batch stops the retry. For a fresh run without checkpoints, omit `--retry`.
 
 The FASTA remains unchanged. Each duplicate decoy must have exactly the same forward sequence as an earlier transcript or decoy. Check every such ID pair against `duplicate_clusters.tsv`, check the duplicate total in the log and require indexed plus verified duplicates to equal input intervals. A reverse complement alone cannot explain a loss. The report stores the evidence under `decoy_audit`. The two previously completed arms must reproduce their FASTA hashes and totals. No comparison is complete until all three arms and the paired outcomes pass.
+
+## Completed comparison, 26 December 2026
+
+The [retry](../metadata/reference/chr22_scale.json) at `9b4f513` recovered all ten batches. The original mapper calls took 123.51 seconds in total, excluding preparation and validation. Every missing interval was a verified duplicate of an earlier decoy in the same arm. Strict retained 819 of 823 intervals and extended retained 1,487 of 1,504. All 10,326 pilot union intervals were indexed.
+
+![The pilot union had the fewest genomic errors. Both minimap2 sets lost two transcript controls.](figures/decoy-screen.png)
+
+Run `python3 scripts/scale_results.py` to reconcile the 65,536 simulated reads per arm, including ambiguous templates. The figure excludes templates shared across source classes. Each source template contributes a clean read and a read with one substitution. The no-decoy baseline comes from the earlier experiment with the same panel and the same 16,384 transcript targets. The union control reproduced the original group counts.
+
+| Reference | Genomic reads assigned to transcripts / 31,106 | Transcript reads lost / 32,650 |
+|---|---:|---:|
+| No decoys | 9,430 | 1 |
+| Original pilot union | 331 | 6 |
+| Strict minimap2 | 1,751 | 2 |
+| Extended minimap2 | 1,532 | 2 |
+
+Extended prevented 219 additional genomic errors relative to strict with unchanged transcript retention. Relative to the pilot union, extended produced 1,201 more errors on balance. Of this difference, 887 came from the original MashMap-only group. Sampling deliberately balanced groups defined by the original two methods. This favors coverage of the original regions. The panel measures neither study-wide error prevalence nor correct gene assignment. Both minimap2 filters operate on alignments already reported by [asm20](https://lh3.github.io/minimap2/minimap2.html). Lowering the length threshold cannot recover unreported matches.
+
+## First large chromosome
+
+The extended filter is the practical candidate for the next resource measurement. The combined set remains the pilot benchmark. The first 16,384-query MashMap search alone took 1,014.86 seconds on chromosome 22. Its cost limits wider use. No method is approved for the final index yet.
+
+Run `python3 -u scripts/chr1_candidates.py` in Ubuntu. The [GRCh38.p14 chromosome 1 sequence](https://www.ncbi.nlm.nih.gov/grc/human/data) spans 248,956,422 bases. After input checks and exon masking, the same ten batches run sequentially with the pinned minimap2 image. The container ceiling is four CPUs and 6 GiB without extra swap. The 20-minute discovery budget excludes preparation. Each mapper call has a five-minute timeout. Keep at least 36 GiB free before launch. The runner checks space again before each new batch.
+
+The two filters share a single search. Completed batch intervals stay under `../references/gencode_v50/compact_decoy_v2/mm2_chr1_v1/`. The report records merged sequence digests, time and memory. A normal pause is resumable. Review resource use and candidate volume before extending to more contigs. This step uses no study reads and builds no index.

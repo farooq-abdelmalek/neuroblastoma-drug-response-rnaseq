@@ -9,8 +9,9 @@ Run these commands from the repository root. The published PNGs are checked in, 
 | [03 / Synthetic control](decoy-control.png) | [Pilot sequences](../../scripts/index_pilot.py) and [observed totals](../../metadata/reference/pilot_result.json) | `python3 scripts/plot_decoy_control.py` |
 | [04 / Reference benchmark](reference-benchmark.png) | [MashMap 2](../../metadata/reference/chr22_batch01.json), [pooled spans](../../metadata/reference/chr22_overlap.json), [minimap2](../../metadata/reference/chr22_minimap2.json) | `python3 scripts/plot_reference_benchmark.py` |
 | [05 / Known-origin reads](decoy-validation.png) | [Paired read outcomes](../../metadata/reference/chr22_challenge.json) and the first batch reports | `python3 scripts/plot_decoy_validation.py` |
+| [06 / Expanded search](decoy-screen.png) | [Screen](../../metadata/reference/chr22_scale.json) and [original controls](../../metadata/reference/chr22_challenge.json) | `python3 scripts/plot_scale.py` |
 
-Use Python with Pillow (tested with 13.0.0) for figures 01, 03, 04 and 05, and base R with grid (tested with 4.6.1) for figure 02. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
+Use Python with Pillow (tested with 13.0.0) for figures 01 and 03–06, and base R with grid (tested with 4.6.1) for figure 02. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
 
 ## Conventions for future figures
 

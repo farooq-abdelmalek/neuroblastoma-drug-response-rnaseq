@@ -52,8 +52,9 @@ def check_lengths(lengths):
     require(len(lengths)==646577 and sum(lengths.values())==1445864253,'Unexpected reference size')
 
 
-def screen(base,entry,bases,report,seconds=1200):
-    root=base/'mm2_chr22_v1'
+def screen(base,entry,bases,report,seconds=1200,*,chrom='chr22',memory_gib=4,version=None):
+    require(chrom in ('chr22','chr1') and 1<=memory_gib<=8,'Unsupported screen')
+    root=base/f'mm2_{chrom}_v1'
     root.mkdir(exist_ok=True)
     require(root.resolve()==root,'Unexpected checkpoint directory')
     lengths=shard.query_lengths(pilot.REF/'primary/tx2gene.tsv')
@@ -64,14 +65,14 @@ def screen(base,entry,bases,report,seconds=1200):
     end=time.monotonic()+seconds
     with tempfile.TemporaryDirectory(dir=base) as tmp:
         folder=Path(tmp)
-        pilot.write_fasta(folder/'masked.fa',[('chr22',bases.decode())])
+        pilot.write_fasta(folder/'masked.fa',[(chrom,bases.decode())])
         mask=core.hash_file(folder/'masked.fa','sha256')
         require(mask==entry['key']['masked_sha256'],'Different masked chromosome')
         for i,queries in enumerate(batches(shard.SOURCE,lengths),1):
-            step=f'chr22_all_{i:03d}'
+            step=f'{chrom}_all_{i:03d}'
             path=root/(step+'.json')
             key=dict(image=mm.IMAGE,args=mm.ARGS,filters=FILTERS,k=pilot.K,
-                     version=report['steps']['chr22_repeat']['version'],
+                     version=version or report['steps']['chr22_repeat']['version'],
                      mask=mask,query=v.audit.fasta_digest(queries.items()),n=len(queries),batch=i)
             cached=path.exists()
             if cached:
@@ -89,10 +90,10 @@ def screen(base,entry,bases,report,seconds=1200):
                 remaining=int(end-time.monotonic())
                 if remaining<30:
                     return None
-                mm.execute(folder,step,report,budget=min(300,remaining),memory_gib=4)
+                mm.execute(folder,step,report,budget=min(300,remaining),memory_gib=memory_gib)
                 data=dict(key=key,run=report['steps'][step])
                 for name,minimum in FILTERS.items():
-                    data[name]=mm.inspect(paf,'chr22',bases,queries,minimum_span=minimum)
+                    data[name]=mm.inspect(paf,chrom,bases,queries,minimum_span=minimum)
                 digest=shard.checksum(data)
             consume(data,key,coverage)
             if not cached:

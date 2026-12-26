@@ -28,6 +28,8 @@ The [GENCODE v50 preparation](docs/phase6-reference.md) passed on Ubuntu and Win
 
 The [chromosome 22 comparison](docs/phase6-alignment-comparison.md) found a large runtime difference and limited overlap between sets of candidate regions. The [paired simulation](docs/phase6-decoy-validation.md) found that each method prevented errors the other missed. The [capacity test](docs/phase6-capacity.md) returned all transcript IDs with a limited decoy set and reached the 8 GiB container limit. A [chromosome 22 screen](docs/phase6-scale.md) evaluates a less expensive way to find candidate regions. The production index remains open. See the [timing figure](docs/figures/reference-benchmark.png), [validation figure](docs/figures/decoy-validation.png) and [figure guide](docs/figures/README.md).
 
+The [expanded screen](docs/phase6-scale.md) found 219 fewer genomic misassignments with the extended minimap2 filter than with the strict filter. The combined pilot still prevented more errors on this selected simulation panel. [Figure 06](docs/figures/decoy-screen.png) compares genomic errors and transcript retention.
+
 ## Verify the design
 
 From the repository root, using R 4.6.1 (base R only):
