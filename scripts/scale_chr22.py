@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Screen all primary transcripts on masked chr22. Test candidates on the frozen pilot."""
 from collections import Counter
+import csv
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -129,25 +131,85 @@ def score(reads,flags,prior):
     return pairs
 
 
-def validate(base,entry,queries,bases,mini,regions,report):
+def audit_decoys(folder,arm,queries,bases,spans,report):
+    """Reconcile the FASTA, exact duplicate assignments and Salmon's target count."""
+    meta=report['arms'][arm]
+    decoys=[v.decoy_name(a,b) for a,b in spans]
+    require(len(decoys)==meta['input_decoys'] and
+            (folder/'decoys.txt').read_text().splitlines()==decoys,'Decoy list changed')
+    expected={}
+    first={}
+    targets=set()
+    for name,seq in queries:
+        targets.add(name)
+        first.setdefault(seq,name)
+    for name,(a,b) in zip(decoys,spans):
+        require(name not in targets and shard.ACGT.fullmatch(bases[a:b]),'Invalid decoy record')
+        targets.add(name)
+        retained=first.setdefault(bases[a:b],name)
+        if retained!=name:
+            expected[name]=retained
+    log=(folder/(arm+'_index.log')).read_text(errors='replace')
+    counts=[int(n) for n in re.findall(r'There were (\d+) duplicate decoy sequences',log)]
+    info=report.setdefault('decoy_audit',{}).setdefault(arm,{})
+    info.update(exact_duplicates=expected,log_counts=counts,observed_pairs={})
+    table=folder/'idx/duplicate_clusters.tsv'
+    info['cluster_table']=table.is_file()
+    if table.is_file():
+        with table.open(newline='') as source:
+            rows=csv.reader(source,delimiter='\t')
+            require(next(rows,None)==['RetainedRef','DuplicateRef'],'Unexpected cluster header')
+            candidates=set(decoys)
+            for retained,duplicate in rows:
+                require(retained in targets and duplicate in targets,'Unknown duplicate cluster ID')
+                if duplicate in candidates:
+                    require(duplicate not in info['observed_pairs'],'Repeated duplicate assignment')
+                    info['observed_pairs'][duplicate]=retained
+    n=len(expected)
+    require(info['observed_pairs']==expected and (not n or info['cluster_table']),
+            f'{arm}: exact decoy matches disagree with duplicate_clusters.tsv')
+    require(counts==([n] if n else []),f'{arm}: duplicate count disagrees with index log')
+    require(meta['indexed_decoys']+n==len(spans),f'{arm}: unexplained change in decoy count')
+    print(f"{arm}: {len(spans):,} candidates = {meta['indexed_decoys']:,} indexed + {n} verified duplicates")
+
+
+def check_replay(report,previous):
+    for key in ('checkpoint','minimap2','args','filters','salmon','queries_checked',
+                'excluded_shorter_than_50','regions','regenerated'):
+        require(report[key]==previous[key],'Changed discovery inputs or results: '+key)
+    def digests(run):
+        return {k:x['sha256'] for k,x in run['batches'].items()}
+    require(digests(report)==digests(previous) and len(report['batches'])==10,
+            'Discovery checkpoints differ from saved screen')
+
+
+def validate(base,entry,queries,bases,mini,regions,report,previous=None):
     prior=results.load('chr22_challenge')
     labels,regions['union']=v.membership(bases,list(v.intervals(bases,entry['spans'])),mini)
     reads,design=v.panel(bases,labels,queries)
     require(design==prior['design'],'Different source panel')
     report['panel_sha256']=prior['panel_sha256']
+    if previous:
+        require(report['panel_sha256']==previous['panel_sha256'],'Different retry panel')
     flags={}
     for name in ORDER:
         require(sum(b-a for a,b in regions[name])<=50_818_468,'Unexpected decoy volume')
         with tempfile.TemporaryDirectory(dir=base) as tmp:
-            flags[name]=v.run_arm(Path(tmp),name,queries,bases,regions[name],reads,report)
-        require(report['arms'][name]['input_decoys']==report['arms'][name]['indexed_decoys'],
-                'Candidate count changed during indexing')
+            folder=Path(tmp)
+            flags[name]=v.run_arm(folder,name,queries,bases,regions[name],reads,report)
+            audit_decoys(folder,name,queries,bases,regions[name],report)
+            if previous and name in previous['arms']:
+                require(report['arms'][name]==previous['arms'][name],name+': prior arm changed')
     require(report['arms']['union']==prior['arms']['union'],'Union sequences or counts changed')
     report['paired_counts']=score(reads,flags,prior)
 
 
 def main():
+    import argparse
     import fcntl
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--retry',action='store_true',help='Require all original search checkpoints')
+    retry=parser.parse_args().retry
     base=pilot.REF/'compact_decoy_v2'
     require(base.resolve()==base and base.is_dir(),'Missing pilot workspace')
     with (base/'prepare.lock').open('a') as lock:
@@ -170,12 +232,17 @@ def main():
         try:
             with tempfile.TemporaryDirectory(dir=base) as tmp:
                 mini=v.regenerate(Path(tmp),entry,queries,bases,report,memory_gib=4)
-            regions=screen(base,entry,bases,report)
+            previous=results.load('chr22_scale_stop') if retry else None
+            regions=screen(base,entry,bases,report,seconds=0 if retry else 1200)
+            if retry:
+                require(regions is not None,'Missing original checkpoint. No new discovery started.')
+                check_replay(report,previous)
+                print('PASS: all ten saved search batches and both interval sets reproduced.')
             if regions is None:
                 report['status']='paused'
                 print('PAUSED: rerun the same command to continue from saved batches.')
                 return
-            validate(base,entry,queries,bases,mini,regions,report)
+            validate(base,entry,queries,bases,mini,regions,report,previous)
             report['status']='chr22_screen_only'
             print('PASS: chr22 candidate comparison only. No study reads or production index.')
         except Exception as exc:

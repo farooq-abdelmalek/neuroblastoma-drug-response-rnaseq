@@ -196,10 +196,14 @@ def regenerate(folder,entry,queries,bases,evidence, *, memory_gib=8):
     return spans
 
 
+def decoy_name(a,b):
+    return f'decoy_chr22_{a}_{b}'
+
+
 def run_arm(folder, arm, queries, bases, spans, reads, evidence):
     print(f'{arm}: {len(queries):,} transcript targets and {len(spans):,} candidate intervals',flush=True)
     ids = {n for n,_ in queries}
-    names = [f'decoy_chr22_{a}_{b}' for a,b in spans]
+    names = [decoy_name(a,b) for a,b in spans]
     def records():
         for name,seq in queries:
             yield name,seq.decode()

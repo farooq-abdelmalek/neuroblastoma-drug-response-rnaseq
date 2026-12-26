@@ -85,6 +85,69 @@ class ScaleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'checksum'):
                 run()
 
+    def test_restart_requires_original_digests(self):
+        prev=s.results.load('chr22_scale_stop')
+        run=s.results.load('chr22_scale_stop')
+        for batch in run['batches'].values():
+            batch['reused']=True
+        s.check_replay(run,prev)
+        run['batches']['chr22_all_004']['sha256']='bad'
+        with self.assertRaisesRegex(ValueError,'checkpoints'):
+            s.check_replay(run,prev)
+
+    def audit(self,seqs,kept,pairs,count,queries=()):
+        spans=[(i*60,i*60+50) for i in range(len(seqs))]
+        names=[s.v.decoy_name(*span) for span in spans]
+        (self.folder/'decoys.txt').write_text('\n'.join(names)+'\n')
+        (self.folder/'strict_index.log').write_text(
+            f'[warning] There were {count} duplicate decoy sequences.\n' if count else '')
+        idx=self.folder/'idx'
+        idx.mkdir(exist_ok=True)
+        if pairs is not None:
+            def label(x):
+                return names[x] if isinstance(x,int) else x
+            (idx/'duplicate_clusters.tsv').write_text('RetainedRef\tDuplicateRef\n'+
+                ''.join(f'{label(a)}\t{label(b)}\n' for a,b in pairs))
+        report={'arms':{'strict':dict(input_decoys=len(seqs),indexed_decoys=kept)}}
+        s.audit_decoys(self.folder,'strict',queries,(b'N'*10).join(seqs),spans,report)
+        return report['decoy_audit']['strict']
+
+    def test_decoy_and_transcript_duplicates(self):
+        a,b=b'AC'*25,b'CG'*25
+        info=self.audit([a,b,a,b],1,[('tx','tx2'),(0,2),('tx',1),('tx',3)],3,
+                        [('tx',b),('tx2',b)])
+        self.assertEqual(len(info['observed_pairs']),3)
+        self.assertEqual(info['observed_pairs']['decoy_chr22_120_170'],'decoy_chr22_0_50')
+
+    def test_reconcile_strict_size(self):
+        import random
+        rng=random.Random(23)
+        seqs=[bytes(rng.choices(b'ACGT',k=50)) for _ in range(819)]
+        info=self.audit(seqs+seqs[:4],819,[(i,i+819) for i in range(4)],4)
+        self.assertEqual(len(info['exact_duplicates']),4)
+
+    def test_reject_unexplained_loss(self):
+        a,b=b'AC'*25,b'GT'*25
+        self.audit([a,b],2,[],0)
+        with self.assertRaisesRegex(ValueError,'unexplained'):
+            self.audit([a,b],1,[],0)
+        with self.assertRaisesRegex(ValueError,'disagree'):
+            self.audit([a,b],1,[(0,1)],1)
+
+    def test_missing_table_or_wrong_log(self):
+        seqs=[b'GT'*25]*2
+        with self.assertRaisesRegex(ValueError,'disagree'):
+            self.audit(seqs,1,None,1)
+        with self.assertRaisesRegex(ValueError,'index log'):
+            self.audit(seqs,1,[(0,1)],0)
+
+    def test_reject_wrong_retained_id_and_double_reporting(self):
+        seqs=[b'AG'*25,b'CG'*25,b'CG'*25]
+        with self.assertRaisesRegex(ValueError,'disagree'):
+            self.audit(seqs,2,[(0,2)],1)
+        with self.assertRaisesRegex(ValueError,'Repeated'):
+            self.audit(seqs,2,[(1,2),(1,2)],1)
+
 
 if __name__=='__main__':
     unittest.main()

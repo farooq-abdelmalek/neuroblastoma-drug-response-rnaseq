@@ -1,0 +1,288 @@
+{
+  "status": "stopped",
+  "steps": {
+    "chr22_repeat": {
+      "version": "2.28-r1209",
+      "seconds": 8.43,
+      "peak_bytes": 1053364224,
+      "input_queries": 16384
+    },
+    "chr22_all_001": {
+      "version": "2.28-r1209",
+      "seconds": 12.37,
+      "peak_bytes": 1062223872,
+      "input_queries": 65536
+    },
+    "chr22_all_002": {
+      "version": "2.28-r1209",
+      "seconds": 17.73,
+      "peak_bytes": 1222246400,
+      "input_queries": 65536
+    },
+    "chr22_all_003": {
+      "version": "2.28-r1209",
+      "seconds": 12.35,
+      "peak_bytes": 1075945472,
+      "input_queries": 65536
+    },
+    "chr22_all_004": {
+      "version": "2.28-r1209",
+      "seconds": 13.0,
+      "peak_bytes": 1552547840,
+      "input_queries": 65536
+    },
+    "chr22_all_005": {
+      "version": "2.28-r1209",
+      "seconds": 10.26,
+      "peak_bytes": 1164193792,
+      "input_queries": 65536
+    },
+    "chr22_all_006": {
+      "version": "2.28-r1209",
+      "seconds": 10.04,
+      "peak_bytes": 1101410304,
+      "input_queries": 65536
+    },
+    "chr22_all_007": {
+      "version": "2.28-r1209",
+      "seconds": 13.05,
+      "peak_bytes": 1297321984,
+      "input_queries": 65536
+    },
+    "chr22_all_008": {
+      "version": "2.28-r1209",
+      "seconds": 12.06,
+      "peak_bytes": 1160572928,
+      "input_queries": 65536
+    },
+    "chr22_all_009": {
+      "version": "2.28-r1209",
+      "seconds": 12.71,
+      "peak_bytes": 1376915456,
+      "input_queries": 65536
+    },
+    "chr22_all_010": {
+      "version": "2.28-r1209",
+      "seconds": 9.94,
+      "peak_bytes": 1194782720,
+      "input_queries": 56651
+    },
+    "union_index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "2",
+        "-k",
+        "23",
+        "--keepDuplicates",
+        "--decoys",
+        "decoys.txt"
+      ],
+      "seconds": 28.17,
+      "peak_bytes": 534278144,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "union_quant": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "panel.fq",
+        "-o",
+        "out",
+        "-p",
+        "2",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings",
+        "--writeUnmappedNames"
+      ],
+      "seconds": 3.95,
+      "peak_bytes": 1131073536,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "strict_index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "2",
+        "-k",
+        "23",
+        "--keepDuplicates",
+        "--decoys",
+        "decoys.txt"
+      ],
+      "seconds": 23.26,
+      "peak_bytes": 340488192,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "strict_quant": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "panel.fq",
+        "-o",
+        "out",
+        "-p",
+        "2",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings",
+        "--writeUnmappedNames"
+      ],
+      "seconds": 3.78,
+      "peak_bytes": 1108996096,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    }
+  },
+  "arms": {
+    "union": {
+      "input_decoys": 10326,
+      "indexed_decoys": 10326,
+      "bases": 6536289,
+      "totals": {
+        "t": 34723,
+        "u": 19860,
+        "d": 10953
+      },
+      "fasta_sha256": "cf120137ef09bfbb4c53e76641f93f9d57bbeadea5d05321139e16996fcf9031"
+    },
+    "strict": {
+      "input_decoys": 823,
+      "indexed_decoys": 819,
+      "bases": 1277904,
+      "totals": {
+        "t": 36154,
+        "u": 20510,
+        "d": 8872
+      },
+      "fasta_sha256": "13d9055f3205e09dd49988b76694f872e5a95c11bf2dabb96623072262ff9ad4"
+    }
+  },
+  "regions": {
+    "strict": {
+      "count": 823,
+      "bases": 1277904
+    },
+    "extended": {
+      "count": 1504,
+      "bases": 1525798
+    }
+  },
+  "batches": {
+    "chr22_all_001": {
+      "sha256": "ce729876c8869beb8c60d3252b8b83be544480d846652bbd88f673581e6af69a",
+      "reused": false
+    },
+    "chr22_all_002": {
+      "sha256": "d843917997de717bde30f891f4c8460e84da555ce8f85ee9af4dd8204f2ed349",
+      "reused": false
+    },
+    "chr22_all_003": {
+      "sha256": "e238b7b106f8d7a564d96ae714f71501347eee61eee363a2c7bb537331097b0c",
+      "reused": false
+    },
+    "chr22_all_004": {
+      "sha256": "f3954080c1f808b796e89fc3a75ca82e0541187e7ef842d362bf95c1c91c0a8f",
+      "reused": false
+    },
+    "chr22_all_005": {
+      "sha256": "27da0d03803b28010f13c7e576e0404c97b058dca933810a62235e60e3e0e933",
+      "reused": false
+    },
+    "chr22_all_006": {
+      "sha256": "e5e8a1dc37f8fa88ca71ce5d0b2572a8edf33a43e5003d075b04417b540fef32",
+      "reused": false
+    },
+    "chr22_all_007": {
+      "sha256": "6aaa5a2d31bbce8c1763006b0e89332aa50aae910ffaa815e70f8132e32012c7",
+      "reused": false
+    },
+    "chr22_all_008": {
+      "sha256": "bf5df0239fe4be0dde05780938d03c7863c3ca71642a0f7cbde8942e6d1199bc",
+      "reused": false
+    },
+    "chr22_all_009": {
+      "sha256": "aac3134810d4dd3aa2a67a0f046305485ee5028e5ad2cf25d004e90a764caf52",
+      "reused": false
+    },
+    "chr22_all_010": {
+      "sha256": "d78314a1c5ec81a91bca43b1322a2e0ef6ef3091ba82ae6213c2b224db211aa2",
+      "reused": false
+    }
+  },
+  "arm_order": [
+    "union",
+    "strict",
+    "extended"
+  ],
+  "checkpoint": "7c8172a5c7722b6bf980d3f3438357bc5cea33c6e44c0067c548bc05344baff8",
+  "minimap2": "quay.io/biocontainers/minimap2@sha256:8310d4996f929c1dbde6d2b17b755d211d6e4493ce6cc3d514842cf8df27af80",
+  "args": [
+    "-x",
+    "asm20",
+    "-t",
+    "4",
+    "-K",
+    "20M",
+    "-N",
+    "10",
+    "-c",
+    "--eqx",
+    "-o",
+    "hits.paf",
+    "masked.fa",
+    "query.fa"
+  ],
+  "filters": {
+    "strict": 500,
+    "extended": 50
+  },
+  "salmon": {
+    "tag": "1.12.0--h017bda4_1",
+    "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+  },
+  "started": "2026-12-26T20:28:12.432377+00:00",
+  "revision": "46143ce28258d9822c65e83e6f89ef54d12c8bc7",
+  "regenerated": {
+    "queries": 16384,
+    "raw_records": 746,
+    "raw_queries": 325,
+    "ambiguous_records_skipped": 1,
+    "passing_records": 213,
+    "passing_queries": 130,
+    "aligned_exact_23": 130,
+    "aligned_exact_50": 82,
+    "seeded_spans": 49,
+    "seeded_bases": 43459,
+    "seeded_bases_in_previous_spans": 11979
+  },
+  "queries_checked": 646475,
+  "excluded_shorter_than_50": 102,
+  "panel_sha256": "ab8cad7e59d8fd24687574390ed424bb6a90ced3445fcba74d42b8dbf7beb634",
+  "error": "Candidate count changed during indexing",
+  "finished": "2026-12-26T20:32:02.660049+00:00"
+}

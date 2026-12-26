@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reconcile duplicate decoys against exact sequences, Salmon cluster IDs and the index log. Support a retry using only the ten saved discovery batches.
+
 - Record all-target capacity results and add a checkpointed chr22 screen that reuses the known-origin test panel.
 
 - Archive the paired pilot, reconcile the four arms and add Figure 05. Add a temporary full-target capacity check with the existing chr22 pilot decoys.
