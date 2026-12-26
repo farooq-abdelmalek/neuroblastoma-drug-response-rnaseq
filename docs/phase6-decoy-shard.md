@@ -2,7 +2,17 @@
 
 The measured peak of MashMap 3 on chr22 was 3.80 GiB with only chromosome-local queries. The [Salmon 1.12 manual](https://salmon.readthedocs.io/en/stable/salmon.html#preparing-transcriptome-indices-mapping-based-mode) describes MashMap 2 as a compact decoy construction method. The [MashMap project](https://github.com/marbl/MashMap#MashMap3-important-changes) notes the higher sketch sampling rate and RAM use of version 3. Therefore test the original [MashMap 2.0](https://github.com/marbl/MashMap/tree/v2.0) method under a fixed CPU and memory envelope.
 
-Run the new script in WSL with the verified GENCODE reference and Docker available.
+## Calibration paused on 26 December 2026
+
+The [first batch report](../metadata/reference/chr22_batch01.json) records 16,384 of 582,422 eligible queries checked (2.81%) at revision `4d2e899`. The mapper finished successfully in 1,014.86 seconds with 1,071,525,888 bytes of peak memory (1.00 GiB). The next batch did not start because the remaining time was below the safety margin.
+
+MashMap reported a candidate match for 16,262 queries (99.26%) and wrote 68,741 records. These are reference transcripts searched against masked chr22. This percentage tells us nothing about the mapping rate of study reads. Review the genomic intervals and the specificity of these matches before expanding the search.
+
+At the same cost per transcript, the full chromosome would require about 10 hours of mapping. A single batch in FASTA order may differ substantially from later batches. The earlier chromosome-local pilot used a different mapper version and query set, so its runtime cannot serve as a direct speed comparison. Keep the checkpoint while reviewing feasibility. No production index has been built.
+
+## Reproduction
+
+These commands reproduce or resume the calibration in WSL with the verified GENCODE reference and Docker available.
 
 ```bash
 python3 tests/test_decoy_shard.py

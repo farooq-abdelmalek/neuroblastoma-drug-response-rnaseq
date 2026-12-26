@@ -1,0 +1,189 @@
+{
+  "status": "paused",
+  "recipe": {
+    "image": "quay.io/biocontainers/mashmap@sha256:5d300043c271e847a369a1e2af9fa75273f37a251e6b8fcf19b2649707aaed8c",
+    "version_tag": "2.0--h9dd4a16_2",
+    "chromosome": "chr22",
+    "segment": 500,
+    "identity": 80,
+    "filter": "map",
+    "k": 23,
+    "threads": 4,
+    "memory_gib": 8,
+    "search_budget_seconds": 1200,
+    "batch_size": 16384,
+    "batch_format": 1
+  },
+  "reference": {
+    "tx2gene.tsv": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+    "primary.fa.gz": "cb27c5b0fa385cbe447ef42cdc593a9a85f75d216e6e667511b196d4cb6dab93",
+    "outside_primary.tsv": "f480702845b7df58abc633e714fdd9622d2033c56ec3ac3cca809147e88a9dbc"
+  },
+  "steps": {
+    "tiny_reference_diagnostic": {
+      "command": [
+        "mashmap",
+        "-r",
+        "masked.fa",
+        "-q",
+        "query.fa",
+        "-t",
+        "4",
+        "--pi",
+        "80",
+        "-s",
+        "500",
+        "-f",
+        "map",
+        "-o",
+        "hits.paf"
+      ],
+      "seconds": 0.42,
+      "peak_bytes": 34955264,
+      "exit_code": 0,
+      "time_budget_exceeded": false,
+      "sketch": {
+        "kmer": 16,
+        "window": 500,
+        "segment": 500,
+        "kmers_per_segment": 485,
+        "mapped": 0,
+        "eligible": 4,
+        "total": 4
+      }
+    },
+    "synthetic_map": {
+      "command": [
+        "mashmap",
+        "-r",
+        "masked.fa",
+        "-q",
+        "query.fa",
+        "-t",
+        "4",
+        "--pi",
+        "80",
+        "-s",
+        "500",
+        "-f",
+        "map",
+        "-o",
+        "hits.paf"
+      ],
+      "seconds": 0.37,
+      "peak_bytes": 7413760,
+      "exit_code": 0,
+      "time_budget_exceeded": false,
+      "sketch": {
+        "kmer": 16,
+        "window": 10,
+        "segment": 500,
+        "kmers_per_segment": 485,
+        "mapped": 1,
+        "eligible": 4,
+        "total": 4
+      }
+    },
+    "synthetic_index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "2",
+        "--decoys",
+        "decoys.txt",
+        "-k",
+        "23",
+        "--keepDuplicates"
+      ],
+      "seconds": 0.57,
+      "peak_bytes": 43831296,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "synthetic_quant": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "reads.fq",
+        "-o",
+        "out",
+        "-p",
+        "2",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings"
+      ],
+      "seconds": 1.05,
+      "peak_bytes": 204967936,
+      "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751"
+    },
+    "chr22_001": {
+      "command": [
+        "mashmap",
+        "-r",
+        "masked.fa",
+        "-q",
+        "query.fa",
+        "-t",
+        "4",
+        "--pi",
+        "80",
+        "-s",
+        "500",
+        "-f",
+        "map",
+        "-o",
+        "hits.paf"
+      ],
+      "seconds": 1014.86,
+      "peak_bytes": 1071525888,
+      "exit_code": 0,
+      "time_budget_exceeded": false,
+      "sketch": {
+        "kmer": 16,
+        "window": 10,
+        "segment": 500,
+        "kmers_per_segment": 485,
+        "mapped": 16262,
+        "eligible": 16384,
+        "total": 16384
+      }
+    }
+  },
+  "started": "2026-12-26T12:18:19.579171+00:00",
+  "revision": "4d2e8996457dbd9bc274b4ffe64b156a2a7fb07c",
+  "tiny_reference_output_bytes": 0,
+  "control_background_bases": 65536,
+  "synthetic": {
+    "processed": 16000,
+    "mapped": 14000,
+    "decoy_fragments": 2000,
+    "counts": {
+      "unique1": 12000.0,
+      "copy1": 1000.0,
+      "copy2": 1000.0,
+      "similar1": 0.0
+    }
+  },
+  "checkpoints": {
+    "chr22_001": {
+      "sha256": "7c8172a5c7722b6bf980d3f3438357bc5cea33c6e44c0067c548bc05344baff8",
+      "revision": "4d2e8996457dbd9bc274b4ffe64b156a2a7fb07c",
+      "reused": false,
+      "records": 68741
+    }
+  },
+  "verified_queries": 16384,
+  "finished": "2026-12-26T12:35:38.805544+00:00"
+}
