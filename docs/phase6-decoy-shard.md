@@ -16,6 +16,19 @@ Run `python3 tests/test_audit_chr22.py` and `python3 scripts/audit_chr22.py` fro
 
 For each of 16,384 transcripts, ask whether any retained candidate segment shares an exact string on either strand. Count each transcript at most once per length. Use 23 bases for the proposed [Salmon seed length](https://salmon.readthedocs.io/en/stable/salmon.html) and 50 bases for the library read length. The second test is stricter. Neither test runs Salmon. This measures sequence sharing, including repeats, within the pooled candidate regions. The merged checkpoint lacks individual query-to-region associations, so this cannot verify individual MashMap hits, estimate false positives or predict study read assignment.
 
+### Observed sequence sharing, 26 December 2026
+
+The [WSL audit](../metadata/reference/chr22_overlap.json) took 37.66 seconds at `ec9a839`. The 9,506 merged spans contained 10,298 usable pieces totalling 6,504,809 bases after splitting at ambiguous or masked bases and removing pieces shorter than 23 bases.
+
+| Exact sequence shared anywhere in these pieces | Transcripts out of 16,384 | Fraction |
+|---|---:|---:|
+| At least 23 consecutive bases | 6,518 | 39.78% |
+| At least 50 consecutive bases | 2,897 | 17.68% |
+
+The second set is a subset of the first. The [MashMap](https://github.com/marbl/MashMap) candidate search estimates similarity over longer regions and can tolerate differences throughout an alignment. Even a high-identity alignment can lack an uninterrupted 50-base match. Conversely, a repeated 23-base sequence can occur outside a transcript's own reported alignment. These fractions do not measure error rates.
+
+Keep the 36-batch search paused. The [paired pilot](phase6-alignment-comparison.md) tests whether explicit alignments are practical on the same inputs.
+
 ## Reproduction
 
 These commands reproduce or resume the calibration in WSL with the verified GENCODE reference and Docker available.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record exact sequence sharing within the first batch and add a reference-only minimap2 comparison with alignment validation.
+
 - Add a study workflow diagram and a common visual style for the lane QC and simulated decoy figures.
 - Archive the first chromosome 22 batch measurements and pause scaling for runtime and specificity review.
 

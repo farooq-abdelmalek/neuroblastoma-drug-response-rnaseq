@@ -1,0 +1,23 @@
+{
+  "checkpoint": "7c8172a5c7722b6bf980d3f3438357bc5cea33c6e44c0067c548bc05344baff8",
+  "transcripts": 16384,
+  "merged_spans": 9506,
+  "span_bases": 6722754,
+  "usable_parts": 10298,
+  "usable_bases": 6504809,
+  "overlap": [
+    {
+      "length": 23,
+      "distinct_forward_words": 5508236,
+      "transcripts_with_match": 6518,
+      "transcripts_without_match": 9866
+    },
+    {
+      "length": 50,
+      "distinct_forward_words": 5916067,
+      "transcripts_with_match": 2897,
+      "transcripts_without_match": 13487
+    }
+  ],
+  "seconds": 37.66
+}
