@@ -39,7 +39,7 @@ Run at 80% identity and a 500-base segment length. Validate target intervals in 
 
 ![The synthetic read matches the genomic decoy at all 50 bases. The similar transcript differs at base 25.](figures/decoy-control.png)
 
-The example shows bases 19–31 of a 50-base window starting at zero-based offset 4,000 in the [synthetic reference](../scripts/index_pilot.py). The match totals illustrate the sequence difference. They are not Salmon alignment scores. The bar uses the archived pilot totals. Rebuild with `python3 scripts/plot_decoy_control.py` from the repository root using Python, Pillow (tested with 13.0.0) and Segoe UI or DejaVu Sans. These plotting dependencies are optional for the analysis.
+The example shows bases 19–31 of a 50-base window starting at zero-based offset 4,000 in the [synthetic reference](../scripts/index_pilot.py). The match totals count identical bases. Salmon uses its own alignment scores. The bar uses the archived pilot totals. See the [figure guide](figures/README.md) for reproduction instructions.
 
 The [complete report](../metadata/reference/pilot_result.json) from Ubuntu at `92bd89a` records successful versions, locale probe, synthetic index and quantification, and chr22 mapping. Of 16,000 simulated reads, 14,000 mapped to transcripts and 2,000 were classified as decoys. The estimates were 12,000 for the unique transcript, 1,000 each for the identical pair and zero for the similar transcript. The equal split is an observed property of this fixture and is no guarantee of gene identifiability in biological data.
 

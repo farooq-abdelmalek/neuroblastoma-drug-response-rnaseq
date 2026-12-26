@@ -1,0 +1,20 @@
+# Scientific figures
+
+Run these commands from the repository root. The published PNGs are checked in, so viewing them requires no plotting software. Regeneration uses archived data only.
+
+| Figure | Source | Build |
+|---|---|---|
+| [01 / Workflow](workflow.png) | [Design](../../metadata/GSE104526_design.tsv), [lane assignments](../../metadata/qc/lane_counts.tsv), [reference](../../metadata/reference/primary_report.json), [analysis plan](../statistical-analysis-plan.md) | `python3 scripts/plot_workflow.py` |
+| [02 / Sequencing quality](lane-qc.png) | [FastQC metrics](../../metadata/qc/raw_metrics.tsv), design and lane assignments | `Rscript --vanilla scripts/plot_qc.R` |
+| [03 / Synthetic control](decoy-control.png) | [Pilot sequences](../../scripts/index_pilot.py) and [observed totals](../../metadata/reference/pilot_result.json) | `python3 scripts/plot_decoy_control.py` |
+
+Use Python with Pillow (tested with 13.0.0) for figures 01 and 03, and base R with grid (tested with 4.6.1) for figure 02. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
+
+## Conventions for future figures
+
+- Start with a scientific question or measurement. State the denominator, units and whether data are observed, simulated or planned. Update the workflow labels when milestones change.
+- Use a 2,160 px canvas width, 96 px margins, an asymmetric grid and thin divider rules. Keep the series name, section, accession and figure number in the running header.
+- Use a classical bold serif for titles and key numbers, a sans serif for labels such as A / and B /, and tabular monospace figures for aligned measurements.
+- Use alabaster `#F4F2ED`, charcoal `#1A1A1A` and neutral grays. Reserve forest sage `#2D6A4F` for the winning performance value in a defined model comparison. Without a winner, stay monochrome. Preserve an explicit text label or shape distinction.
+- Use filled circles for lane 1 and open circles for lane 2. Keep the same encoding across figures. Avoid relying on color to show significance, treatment or completion.
+- Reuse [the Python layout](../../scripts/figure_style.py) or [the R template](../../scripts/plot_qc.R). Check the rendered result at README width and retain a reproducible script with each figure.

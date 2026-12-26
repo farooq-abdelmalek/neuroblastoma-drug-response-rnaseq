@@ -8,7 +8,9 @@ Which protein-coding genes exhibit different drug-versus-vehicle expression rati
 
 The design includes 16 reported biological samples, four in each time-by-treatment group. The primary estimand is the log2 drug-by-time interaction. The approved [statistical analysis plan](docs/statistical-analysis-plan.md) defines the tests, sensitivity analyses and interpretation limits. Its crossed-block rule applies. The [Phase 5 review](docs/phase5-review.md) records the verified sequencing lanes and the planned model `~ lane + time * drug`.
 
-## Development status
+## Study workflow
+
+![Four groups of four libraries, each split evenly across two lanes. The study reads and a reference index feed the planned quantification, interaction test and pathway analysis.](docs/figures/workflow.png)
 
 Phase 5 approved. The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. Phase 6 reference preparation is in progress. No expression or treatment results are claimed.
 
@@ -24,7 +26,7 @@ The [GENCODE v50 preparation](docs/phase6-reference.md) passed on Ubuntu and Win
 
 ![In a synthetic test, a genomic read matches the decoy at 50 of 50 bases and the transcript at 49. Salmon classified 2,000 of 16,000 simulated reads as decoys.](docs/figures/decoy-control.png)
 
-The [chromosome 22 calibration](docs/phase6-decoy-shard.md) tests the cost of finding these genomic regions before full indexing.
+The [chromosome 22 calibration](docs/phase6-decoy-shard.md) is paused after one of 36 batches for a runtime review. The [figure guide](docs/figures/README.md) lists the evidence, plotting commands and conventions for all three figures.
 
 ## Verify the design
 

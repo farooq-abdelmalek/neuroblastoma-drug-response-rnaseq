@@ -12,64 +12,79 @@ stopifnot(all(q$group==d$geo_title), all(q$first_lane==l$lane),
           all(l$reads==as.numeric(d$spots)), all(table(d$hours,d$drug,l$lane)==2),
           all(q$duplication_pct>=38 & q$duplication_pct<=54), all(abs(q$worst_delta_q)<=20))
 dir.create("docs/figures",showWarnings=FALSE)
-png("docs/figures/lane-qc.png",width=2160,height=1512,res=144,bg="white")
-pushViewport(viewport(xscale=c(0,1080),yscale=c(756,0)))
-u <- function(x) unit(x,"native")
-ink <- "#132D40"; muted <- "#445C70"
-palette <- c("#126699","#B64A16")
-label <- function(x,y,value,size=11,col=ink,bold=FALSE,just="left") {
-    grid.text(value,u(x),u(y),just=just,
-              gp=gpar(fontsize=size,col=col,fontfamily="sans",fontface=if(bold) "bold" else "plain"))
+paper <- "#F4F2ED"
+ink <- "#1A1A1A"
+muted <- "#555555"
+rule <- "#B4B4B4"
+title_font <- "serif"
+body_font <- "sans"
+number_font <- "mono"
+if (.Platform$OS.type=="windows") {
+    windowsFonts(Title=windowsFont("Georgia"), Body=windowsFont("Arial"),
+                 Number=windowsFont("Consolas"))
+    title_font <- "Title"
+    body_font <- "Body"
+    number_font <- "Number"
 }
-line <- function(a,b,c,d,col="#CFDCE4",style=1) {
-    grid.lines(u(c(a,c)),u(c(b,d)),gp=gpar(col=col,lty=style,lwd=1.1))
+png("docs/figures/lane-qc.png",width=2160,height=1740,res=144,bg=paper)
+pushViewport(viewport(xscale=c(0,2160),yscale=c(1740,0)))
+u <- function(x) unit(x,"native")
+label <- function(x,y,value,size=34,family=body_font,bold=FALSE,col=ink,just="left") {
+    grid.text(value,u(x),u(y),just=just,
+              gp=gpar(fontsize=size/2,col=col,fontfamily=family,fontface=if(bold) "bold" else "plain"))
+}
+line <- function(a,b,c,d,col=rule,style=1,width=1.1) {
+    grid.lines(u(c(a,c)),u(c(b,d)),gp=gpar(col=col,lty=style,lwd=width))
 }
 dot <- function(x,y,lane) {
-    grid.points(u(x),u(y),pch=c(16,17)[lane],size=unit(4,"mm"),gp=gpar(col=palette[lane]))
+    grid.circle(u(x),u(y),r=unit(10,"native"),
+                gp=gpar(fill=c(ink,paper)[lane],col=ink,lwd=2))
 }
-label(32,32,"Sequencing quality across lanes",21,bold=TRUE)
-label(32,63,"GSE104526    /    16 single-end RNA-seq libraries    /    50 bp",12,muted)
-for (j in 1:2) {
-    x <- 840+110*(j-1)
-    dot(x,40,j)
-    label(x+12,40,paste("Lane",j),12,palette[j],TRUE)
+label(96,74,"NGP    /    BULK RNA-SEQ",28,bold=TRUE)
+label(808,74,"RAW READ QUALITY",28,bold=TRUE)
+label(2064,74,"GSE104526     /     FIG. 02",29,number_font,just="right")
+line(96,118,2064,118,ink,width=2)
+label(90,215,"Sequencing quality across lanes",96,title_font,TRUE)
+label(96,313,"Lane 1 has larger tile quality deficits. Two treated libraries on lane 2 exceed 50% estimated duplication.",38,col=muted)
+line(96,384,2064,384,ink)
+label(96,452,"A /   LIBRARIES",29,bold=TRUE)
+label(662,452,"B /   WORST TILE DEFICIT",29,bold=TRUE)
+label(1430,452,"C /   DUPLICATION",29,bold=TRUE)
+for (i in 1:2) {
+    x <- 108+210*(i-1)
+    dot(x,524,i)
+    label(x+28,524,paste("Lane",i),31)
 }
-label(32,110,"Treatment",12,bold=TRUE)
-label(175,110,"Library",12,bold=TRUE)
-label(318,110,"Worst tile quality deficit (Phred)",12,bold=TRUE)
-label(720,110,"Estimated duplication (%)",12,bold=TRUE)
-left <- function(v) 318+v*15.3
-right <- function(v) 720+(v-38)*19
+left <- function(v) 662+v*24
+right <- function(v) 1430+(v-38)*29
+for (j in seq(0,20,5)) {
+    line(left(j),575,left(j),1590,if(j==10) muted else rule,if(j==10) 2 else 1)
+    label(left(j),524,j,29,number_font,col=muted,just="centre")
+}
+for (j in c(40,45,50)) {
+    line(right(j),575,right(j),1590,if(j==50) muted else rule,if(j==50) 2 else 1)
+    label(right(j),524,j,29,number_font,col=muted,just="centre")
+}
+label(1320,524,"Phred",29,number_font,col=muted,just="right")
+label(2064,524,"%",29,number_font,col=muted,just="right")
 for (j in 0:3) {
-    y <- 163+133*j
-    if (j%%2==0) grid.rect(u(540),u(y+52),width=u(1040),height=u(126),gp=gpar(fill="#F2F6F9",col=NA))
-    label(32,y+35,c("DMSO","HCI-2509")[1+j%%2],12,bold=TRUE)
-    label(32,y+63,if(j<2) "4 hours" else "24 hours",11,muted)
+    y <- 575+j*254
+    line(96,y,2064,y)
+    label(96,y+95,c("DMSO","HCI-2509")[1+j%%2],35,bold=TRUE)
+    label(96,y+151,if(j<2) "4 hours" else "24 hours",32,col=muted)
 }
-for (i in seq(0,20,5)) {
-    line(left(i),151,left(i),678)
-    label(left(i),136,i,10,muted,just="centre")
-}
-for (i in c(40,45,50)) {
-    line(right(i),151,right(i),678)
-    label(right(i),136,i,10,muted,just="centre")
-}
-for (x in c(left(10),right(50))) line(x,151,x,678,"#586D7E",2)
 for (i in 1:16) {
-    y <- 169+133*((i-1)%/%4)+30*((i-1)%%4)
+    y <- 617+254*((i-1)%/%4)+56*((i-1)%%4)
     lane <- l$lane[i]
-    label(175,y,d$run[i],11)
+    label(345,y,d$run[i],33,number_font)
     vals <- c(-q$worst_delta_q[i],q$duplication_pct[i])
-    xs <- c(left(vals[1]),right(vals[2]))
-    for (j in 1:2) {
-        dot(xs[j],y,lane)
-        before <- (j==1 && vals[j]<10) || (j==2 && vals[j]>47.5 && vals[j]<50)
-        label(xs[j]+if(before) -10 else 10,y,sprintf("%.2f",vals[j]),10,palette[lane],TRUE,
-              if(before) "right" else "left")
-    }
+    dot(left(vals[1]),y,lane)
+    dot(right(vals[2]),y,lane)
+    label(1320,y,sprintf("%.2f",vals[1]),33,number_font,just="right")
+    label(2064,y,sprintf("%.2f",vals[2]),33,number_font,just="right")
 }
-line(26,688,1054,688)
-label(32,709,"Each row represents one library. Dashed lines mark FastQC 0.12.1 failure thresholds.",11,muted)
-label(32,733,"Tile deficit is the largest drop from the cycle average. High duplication alone cannot identify PCR artifacts.",11,muted)
+line(96,1591,2064,1591,ink)
+label(96,1641,"Dashed lines mark FastQC failure thresholds. Tile deficit is the largest drop from the cycle average.",32,col=muted)
+label(96,1693,"Each row represents one library. High duplication alone cannot identify PCR artifacts.",32,col=muted)
 popViewport()
 invisible(dev.off())

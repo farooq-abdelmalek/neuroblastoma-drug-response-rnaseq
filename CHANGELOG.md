@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a study workflow diagram and a common visual style for the lane QC and simulated decoy figures.
+- Archive the first chromosome 22 batch measurements and pause scaling for runtime and specificity review.
+
 - Add a sequence diagram and measured read totals from the Phase 6B synthetic pilot.
 - Checkpoint whole-transcript searches on chromosome 22 within a 20-minute search budget per launch. Document the control result, timeout and restart procedure.
 
