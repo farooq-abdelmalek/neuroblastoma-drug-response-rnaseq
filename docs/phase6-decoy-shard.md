@@ -6,10 +6,11 @@ Run the new script in WSL with the verified GENCODE reference and Docker availab
 
 ```bash
 python3 tests/test_decoy_shard.py
+python3 tests/test_decoy_batches.py
 python3 scripts/decoy_shard.py
 ```
 
-The digest-pinned MashMap 2.0 BioContainer uses no networking, four CPUs and at most 8 GiB of RAM, with no additional swap. Its map output is bounded by the shell file-size limit. Each mapping command has a 20-minute initial calibration budget and prints progress every minute. A timeout is a resource result and triggers review. It does not imply a failed biological reference. All steps run sequentially. The Windows backing volume must retain at least 30 GiB free with the existing 6 GiB working allowance. Do not start another heavy job concurrently.
+The digest-pinned MashMap 2.0 BioContainer uses no networking, four CPUs and at most 8 GiB of RAM, with no additional swap. Its map output is bounded by the shell file-size limit. Each launch allows 20 minutes for the chromosome search, excluding initial verification, controls, reuse of earlier batches and final processing. All steps run sequentially. The Windows backing volume must retain at least 30 GiB free with the existing 6 GiB working allowance. Do not start another heavy job concurrently.
 
 First repeat the small synthetic search as a diagnostic, then run the positive control with an additional independent 65,536-base synthetic background contig (seed 2509). Both use 80% identity, segment length 500 and map filtering. The pinned Salmon 1.12.0 image, locale setup, seed length 23 and duplicate handling are unchanged. Require successful synthetic assignment before using the candidate on the human reference.
 
@@ -21,7 +22,27 @@ The four query sequences and the original 8,000-base positive target remain unch
 
 ### Chromosome 22
 
-Then search all eligible primary transcripts against the exon-masked chr22. The complete compressed primary transcript FASTA is mounted read-only. MashMap ignores queries below its segment length. The complete expression target set remains intact, including short targets. This search includes transcripts on other chromosomes. No study FASTQ is opened.
+At `c93a542` the diagnostic selected a 500-k-mer window and mapped 0/4 queries. Adding the synthetic background reduced the window to 10 and recovered the one expected match. Salmon passed the control. The subsequent chr22 run reached 1,200 seconds with 6.6 MiB of mappings. The wrapper requested [Docker stop](https://docs.docker.com/reference/cli/docker/container/stop/) with a ten-second grace period and recorded exit 137 after 1,210.38 seconds. Peak memory and the number of completed queries are unknown. Partial mapping bytes cannot establish progress through the transcript list.
+
+The retry reads the verified FASTA in the order of the transcript-to-gene table and checks every identifier and length. Of 646,577 models, 582,422 contain at least 500 bases (1,423,014,122 eligible bases). Keep all models for later expression analysis. Search complete eligible transcripts from all chromosomes against the same masked chr22 in 36 sequential batches of up to 16,384. Only the query list changes between searches. The [map filter](https://github.com/marbl/MashMap/blob/v2.0/src/map/include/computeMap.hpp) operates on individual queries. No study FASTQ is opened.
+
+```mermaid
+flowchart TD
+    A["Verify genome, transcripts and controls"] --> B["Mask annotated exons on chromosome 22"]
+    B --> C{"Saved batch?"}
+    C -->|Yes| D["Check input hashes, settings and intervals"]
+    C -->|No| E{"Time left for another batch?"}
+    E -->|No| F["Pause and keep verified batches"]
+    E -->|Yes| G["Map whole transcripts to masked chr22"]
+    G --> H["Check counts and coordinates, then save"]
+    D --> I{"All 582,422 queries checked?"}
+    H --> I
+    I -->|No| C
+    I -->|Yes| J["Merge spans and split at masked bases"]
+    J --> K["Publish chr22 candidates for review"]
+```
+
+Checkpoints in `../references/gencode_v50/compact_decoy_v2/chr22_checkpoints/` contain merged intervals and run evidence. Each checksum covers the recipe, source hashes, mask, query batch, measurements and intervals. An inconsistent checkpoint stops the run. Only a completed and validated batch is saved. The script reserves at least 90 seconds or 1.5 times the longest new batch duration before starting another batch. A `PAUSED` message means repeat the same command. An unexpected timeout can lose the current batch. Earlier checkpoints survive. Repeated launches increase cumulative runtime. Review the final report before extrapolating beyond this chromosome.
 
 The pinned [MashMap 2.0 code](https://github.com/marbl/MashMap/blob/v2.0/src/map/include/computeMap.hpp) outputs a ten-column format with zero-based inclusive target endpoints. Convert the target end to an exclusive end before taking sequences. Merge overlapping or adjacent spans using a coverage bitmap. Split those intervals at masked or ambiguous bases and retain contiguous ACGT regions at least as long as k=23. This prevents artificial junctions and random nucleotide substitution in the extracted decoys. Record each region's original coordinates and extract each separately. These are candidate decoys from only one chromosome. Independent chromosome searches can retain matches that a global best-mapping filter would discard, and the 500-base approximate search may miss short homologous genomic regions. Full-genome decoys would be more comprehensive.
 

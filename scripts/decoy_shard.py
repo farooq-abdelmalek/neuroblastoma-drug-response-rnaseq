@@ -2,6 +2,7 @@
 """Build the chr22 compact-decoy shard against the entire verified transcriptome."""
 import csv
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -20,7 +21,8 @@ IMAGE = (pilot.META/'mashmap2.image').read_text().strip()
 SOURCE = pilot.REF/'primary/primary.fa.gz'
 RECIPE = dict(image=IMAGE, version_tag='2.0--h9dd4a16_2',
               chromosome='chr22', segment=500, identity=80, filter='map',
-              k=pilot.K, threads=4, memory_gib=8, search_budget_seconds=1200)
+              k=pilot.K, threads=4, memory_gib=8, search_budget_seconds=1200,
+              batch_size=16384, batch_format=1)
 MATCH = re.compile(b'\x01+')
 ACGT = re.compile(rb'[ACGT]+')
 BACKGROUND_SIZE = 65536
@@ -37,10 +39,11 @@ def query_lengths(path):
     return sizes
 
 
-def legacy_regions(path, target, size, queries):
+def legacy_regions(path, target, size, queries, *, expected_mapped=None):
     """Translate MashMap 2 zero-based inclusive target endpoints to half-open spans."""
     covered = bytearray(size)
     hits = 0
+    names = set()
     with path.open() as f:
         for line in f:
             a = line.split()
@@ -55,6 +58,9 @@ def legacy_regions(path, target, size, queries):
                     'Invalid MashMap 2 coordinates or identity')
             covered[start:end+1] = b'\x01'*(end-start+1)
             hits += 1
+            names.add(a[0])
+    require(expected_mapped is None or len(names)==expected_mapped,
+            'Mapped transcript count differs from the output')
     return hits, [m.span() for m in MATCH.finditer(covered)]
 
 
@@ -91,18 +97,20 @@ def sketch_stats(log):
     return settings
 
 
-def map2(folder, step, evidence, *, source=None, logdir=None):
+def map2(folder, step, evidence, *, source=None, logdir=None, deadline=None):
     name=f'ngp-decoy-{os.getpid()}-{time.time_ns()}'
     cmd=map_command(folder,source,name=name)
     log=(logdir if logdir else folder)/(step+'.log')
-    print(f'{step}: MashMap 2 (up to 8 GiB, 4 CPUs, 20-minute budget)',flush=True)
     start=time.monotonic()
+    if deadline is None:
+        deadline=start+RECIPE['search_budget_seconds']
+    print(f'{step}: MashMap 2 (8 GiB, 4 CPUs, {deadline-start:.0f} s remaining)',flush=True)
     expired=False
     with log.open('wb') as out:
         child=subprocess.Popen(cmd,stdout=out,stderr=subprocess.STDOUT)
         try:
             while True:
-                remaining=RECIPE['search_budget_seconds']-(time.monotonic()-start)
+                remaining=deadline-time.monotonic()
                 if remaining<=0:
                     expired=True
                     break
@@ -135,7 +143,7 @@ def map2(folder, step, evidence, *, source=None, logdir=None):
     if expired or child.returncode:
         raise RuntimeError(f'{step}: exit {child.returncode} after {record["seconds"]} s; budget exceeded={expired}. Log: {log}\n{tail}')
     print(json.dumps(record),flush=True)
-    if source is None or 'total' not in record['sketch']:
+    if not step.startswith('chr22_') or 'total' not in record['sketch']:
         print(tail,flush=True)
     return record['sketch']
 
@@ -147,6 +155,92 @@ def check_sketch(stats, expected_total, expected_eligible):
             'MashMap 2 window does not fit in a query segment')
     require(stats.get('total')==expected_total and stats.get('eligible')==expected_eligible,
             'Unexpected MashMap 2 input counts. Inspect the log.')
+
+
+def query_batches(source, lengths, limit):
+    """Consume FASTA and tx2gene in lockstep. Never split a transcript."""
+    batch = []
+    for (header,seq),(name,size) in zip(pilot.fasta(source),lengths.items(),strict=True):
+        require(header==[name] and len(seq)==size, 'FASTA and tx2gene disagree')
+        if size>=RECIPE['segment']:
+            batch.append((name,seq))
+            if len(batch)==limit:
+                yield batch
+                batch=[]
+    if batch:
+        yield batch
+
+
+def checksum(data):
+    return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
+def batch_map(work, cache, source, lengths, size, evidence, logdir):
+    """Return a union of completed batches or None at a safe stopping point."""
+    cache.mkdir(exist_ok=True)
+    require(cache.resolve()==cache,'Unexpected checkpoint directory')
+    limit=RECIPE['batch_size']
+    total=sum(n>=RECIPE['segment'] for n in lengths.values())
+    batches=math.ceil(total/limit)
+    mask=core.hash_file(work/'masked.fa','sha256')
+    covered=bytearray(size)
+    done=hits=0
+    deadline=None
+    margin=90
+    evidence['checkpoints']={}
+    for i,records in enumerate(query_batches(source,lengths,limit),1):
+        step=f'chr22_{i:03d}'
+        path=cache/(step+'.json')
+        query=work/'query.fa'
+        pilot.write_fasta(query,records)
+        sizes={name:len(seq) for name,seq in records}
+        key=dict(recipe=RECIPE,reference=evidence['reference'],masked_sha256=mask,
+                 query_sha256=core.hash_file(query,'sha256'),batch=i)
+        cached=path.exists()
+        if cached:
+            require(path.resolve()==path,'Unexpected checkpoint path')
+            entry=json.loads(path.read_text())
+            digest=entry.pop('sha256')
+            require(digest==checksum(entry) and entry['key']==key,
+                    f'Changed checkpoint or different inputs: {path}')
+        else:
+            if deadline is None:
+                deadline=time.monotonic()+RECIPE['search_budget_seconds']
+            elif deadline-time.monotonic()<margin:
+                return None
+            paf=work/'hits.paf'
+            paf.unlink(missing_ok=True)
+            stats=map2(work,step,evidence,logdir=logdir,deadline=deadline)
+            check_sketch(stats,len(records),len(records))
+            count,spans=legacy_regions(paf,'chr22',size,sizes,expected_mapped=stats['mapped'])
+            entry=dict(key=key,run=evidence['steps'][step],revision=evidence['revision'],
+                       records=count,spans=spans)
+            digest=checksum(entry)
+        run=entry['run']
+        stats=run['sketch']
+        check_sketch(stats,len(records),len(records))
+        require(run['exit_code']==0 and not run['time_budget_exceeded'] and stats['window']==10
+                and 0<=stats['mapped']<=min(len(records),entry['records'])
+                and bool(entry['spans'])==bool(entry['records'])==bool(stats['mapped']),
+                f'Invalid mapping evidence for {step}')
+        previous=-1
+        for left,right in entry['spans']:
+            require(previous<left<right<=size,'Invalid checkpoint interval')
+            covered[left:right]=b'\x01'*(right-left)
+            previous=right
+        if not cached:
+            core.atomic_json(path,dict(entry,sha256=digest))
+            margin=max(margin,run['seconds']*1.5)
+        evidence['steps'][step]=run
+        evidence['checkpoints'][step]=dict(sha256=digest,revision=entry['revision'],
+                                            reused=cached,records=entry['records'])
+        hits+=entry['records']
+        done+=len(records)
+        evidence['verified_queries']=done
+        action='reused' if cached else 'saved'
+        print(f'[{i}/{batches}] {action} | {done:,}/{total:,} transcripts checked',flush=True)
+    require(done==total and hits>0,'Incomplete query set or no chr22 hits')
+    return hits,[m.span() for m in MATCH.finditer(covered)]
 
 
 def synthetic_control(folder, evidence, logdir):
@@ -270,10 +364,14 @@ def main():
                 work.mkdir()
                 pilot.write_fasta(work/'masked.fa',[('chr22',bases.decode())])
                 print(f'Query set: {len(elig):,} eligible transcripts ({sum(elig.values()):,} bases)',flush=True)
-                stats=map2(work,'chr22_all_queries',evidence,source=SOURCE,logdir=logdir)
-                check_sketch(stats,len(lengths),len(elig))
-                hits,spans=legacy_regions(work/'hits.paf','chr22',len(bases),elig)
-                require(0<stats['mapped']<=hits,'Unexpected chr22 mapping count')
+                require((len(elig),sum(elig.values()))==(582422,1423014122),'Eligible set changed')
+                result=batch_map(work,base/'chr22_checkpoints',SOURCE,lengths,len(bases),evidence,logdir)
+                if result is None:
+                    evidence.update(status='paused',finished=core.utc())
+                    core.atomic_json(logdir/'paused.json',evidence)
+                    print('PAUSED: verified batches saved. Run the same command to continue.')
+                    return
+                hits,spans=result
                 product=stage/'result'
                 product.mkdir()
                 evidence['chr22']=dict(eligible_transcripts=len(elig),eligible_bases=sum(elig.values()),
@@ -289,7 +387,7 @@ def main():
             evidence.update(status='stopped',error=str(exc),finished=core.utc())
             core.atomic_json(logdir/'failure.json',evidence)
             raise
-        print(json.dumps(evidence,indent=2))
+        print(json.dumps(evidence['chr22'],indent=2))
         print('PASS: chr22 candidate decoy shard. No human index or sample quantification yet.')
 
 
