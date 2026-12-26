@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a paired simulation comparing transcript-only, MashMap, minimap2 and combined reference indexes on the first chromosome 22 batch.
+
 - Archive the paired chromosome 22 pilot and plot mapper runtime, peak memory and directional region overlap in Figure 04.
 
 - Record exact sequence sharing within the first batch and add a reference-only minimap2 comparison with alignment validation.

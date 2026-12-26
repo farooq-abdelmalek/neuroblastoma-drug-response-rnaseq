@@ -1,0 +1,44 @@
+# Phase 6C | Known-origin read validation
+
+The [timing comparison](phase6-alignment-comparison.md) identified different candidate regions on masked chromosome 22. The question here is whether the choice changes how often Salmon maps a simulated genomic read to a transcript or fails to retain a simulated transcript read.
+
+## Run
+
+Use the WSL checkout, the saved first MashMap batch, verified references and locally cached minimap2 and Salmon images. The pilot opens no study FASTQs. It verifies the first batch and repeats the short minimap2 call because that comparison saved summary metrics only. Require agreement with the archived input hashes and alignment counts, spans and overlap before proceeding.
+
+```bash
+python3 tests/test_validate_decoys.py
+python3 -u scripts/validate_decoys.py
+```
+
+The script requires at least 36 GiB free on the Windows backing drive and WSL volume. Containers run sequentially without network access. The minimap2 repeat has 4 CPUs, 8 GiB and a 300-second timeout. Each Salmon container has 2 CPUs and 4 GiB. Temporary indexes, simulated reads and alignments are removed after use. Summary JSON files stay under `../work/decoy_validation/`.
+
+## Prespecified comparison
+
+All four indexes use the same 16,384 eligible transcripts from the first batch. Use the same Salmon version, seed length 23, duplicate retention, single-end unstranded mode and fragment length assumptions (150 bp mean and 20 bp SD). No gene-level inference is made here.
+
+| Arm | Additional decoys |
+|---|---|
+| baseline | None |
+| mashmap | Usable MashMap 2 intervals |
+| minimap | Passing minimap2 intervals with an exact 23-base run |
+| union | Contiguous coverage of either set on the same chromosome |
+
+Split regions at ambiguous or masked bases and exclude pieces shorter than 23 bases. Never join distinct genomic positions. Report the input and indexed decoy counts separately.
+
+## Test panel
+
+- Fix seed 104526. Sample up to 4,096 distinct 50-base start positions without replacement in each of four genomic strata. Every window must lie entirely in a MashMap-only region, a minimap2-only region, the intersection, or unmasked sequence outside both sets. This last stratum provides a background check.
+- Include one randomly positioned 50-base window per transcript with a valid window. Exclude windows containing ambiguous bases. Choose a strand at random. Pair each template with a version carrying one random base substitution. Use identical high quality scores for both. The substitution is a stress test, not an estimated sequencing error rate.
+- Mark an original template ambiguous if either orientation occurs exactly in the opposite source class, using all pilot transcripts and the full masked chromosome. Keep that label for its altered partner. Analyze those templates separately. Other transcripts or genomic loci outside this pilot can still contain the sequence.
+- Use identical shuffled FASTQ bytes in every arm. Store hashes of the panel, sampling provenance and reference inputs. The simulated reads were never used to choose alignments. Their source regions were deliberately stratified by the candidate sets, so this is a targeted comparison on the same reference, not independent genome-wide validation.
+
+## Scoring and decision
+
+Use [Salmon single-end unmapped names](https://salmon.readthedocs.io/en/stable/salmon.html#writeunmappednames) to distinguish decoy assignments (`d`) from unmapped reads (`u`). Infer transcript mappings (`t`) only after checking unique read IDs, total reads, transcript mappings and decoy counts against Salmon metadata. Require the exact transcript ID set in every quantification file.
+
+For each source, substitution and ambiguity class, the JSON counts paired outcomes in the recorded arm order. For example, `tdtd` means a transcript mapping in baseline and minimap, and a decoy assignment in mashmap and union.
+
+For distinct genomic templates, report the fraction mapped to any transcript, lower preferred. For distinct transcript templates, report the fraction retained on any transcript, higher preferred. This does not establish assignment to the correct isoform or gene. Examine paired gains and losses against baseline and between candidates, keeping clean and altered reads separate. Avoid pooling strata into a single accuracy measure. Overlapping windows and related isoforms are dependent.
+
+Prioritize lower genomic leakage without sacrificing transcript retention. If methods trade off across strata, record that uncertainty and examine the union and its resource cost before selecting a production recipe. A successful script run only confirms accounting. It cannot certify full-genome sensitivity or biological results.
