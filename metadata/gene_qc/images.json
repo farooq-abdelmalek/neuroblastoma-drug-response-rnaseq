@@ -1,0 +1,12 @@
+{
+  "tximport": {
+    "tag": "1.38.2--r45hdfd78af_0",
+    "image": "quay.io/biocontainers/bioconductor-tximport@sha256:b81a6536a594d5d730a43015a44e28ccdf5047d43e35ac4198bdfe2aa17207c6",
+    "compressed_bytes": 479195152
+  },
+  "deseq2": {
+    "tag": "1.50.2--r45ha27e39d_0",
+    "image": "quay.io/biocontainers/bioconductor-deseq2@sha256:de4543b77eba3d5b4b774a50bf2539b9adb0ba7451c9d909bf8def4a1b1dd56d",
+    "compressed_bytes": 554711206
+  }
+}

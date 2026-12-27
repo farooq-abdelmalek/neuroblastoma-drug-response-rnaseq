@@ -20,6 +20,10 @@ Salmon mapped 92.93% of reads to transcripts. The top 100 transcripts in each li
 
 ![Per-library mapping, decoy and forward orientation percentages alongside raw duplication and transcript concentration.](docs/figures/quantification-qc.png)
 
+## Gene-level sample QC
+
+The [Phase 8 workflow](docs/phase8-gene-qc.md) imports the verified Salmon estimates with tximport, applies length-aware normalization and compares the 16 libraries by PCA, correlation and distance. Sample review precedes differential testing.
+
 ## What the raw reads show
 
 ![QC of all 16 libraries. Each group includes two libraries on each lane. Tile quality deficits are larger on lane 1, while two treated 24-hour libraries on lane 2 exceed 50% estimated duplication.](docs/figures/lane-qc.png)

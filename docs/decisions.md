@@ -56,10 +56,14 @@ Freeze the verified [index receipt](../metadata/reference/salmon_index.json) fro
 
 The [final overlap audit](phase6-index.md#exact-matches-in-the-final-reference) at `c45b0be` verified the 12 installed files. All 1,688 genomic probes mapped to transcripts had exact matches in the transcript reference. Keep the verified index for a proposed single-library pilot. The synthetic controls cannot predict mapping accuracy in study samples. Await explicit Phase 7 approval before quantifying any library.
 
-## Phase 7 - primary quantification complete, awaiting owner approval
+## Phase 7 - primary quantification approved
 
 The owner confirmed GitHub main at `2276a63` and approved Phase 6. Begin the [quantification pilot](phase7-pilot.md) with SRR6127388, the same library used to test acquisition and raw QC. Review resource use, mapping, compatibility and inferred strand before scaling. Use the prespecified single-end fragment prior. No library-specific insert measurements have been supplied.
 
 The [pilot evidence](../metadata/quantification/pilot.json) at `53ea962` supports proceeding with [serial primary quantification](phase7-batch.md). Reuse the verified pilot. Preserve automatic inference per sample and pause for review if any format differs from U. The deepest library would need about 19.2 minutes if time scaled with reads. Allow up to 30 minutes per new library with the same CPU, memory and storage protections. No threshold on mapping or expression is used for automatic exclusion.
 
-The [primary review](phase7-review.md) reconciled all 340,194,313 reads. Keep all 16 unstranded libraries, the original lane adjustment and the prespecified sensitivity checks. Inspect the expression concentration of the four treated 24 h libraries during gene-level QC. Await approval before import.
+The [primary review](phase7-review.md) reconciled all 340,194,313 reads. Keep all 16 unstranded libraries, the original lane adjustment and the prespecified sensitivity checks. Inspect the expression concentration of the four treated 24 h libraries during gene-level QC.
+
+## Phase 8 - gene-level import and sample QC
+
+On 27 December 2026 the owner approved Phase 7 at `4726c20` and authorized [Phase 8](phase8-gene-qc.md). Compare blind PCA on the 500 most variable coding genes with PCA on all retained coding genes. Resolve sample-level QC before testing treatment effects.
