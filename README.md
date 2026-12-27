@@ -32,6 +32,8 @@ The [expanded screen](docs/phase6-scale.md) found 219 fewer genomic misassignmen
 
 The [genome search](docs/phase6-genome.md) screened 194 contigs and found 90,834 candidate intervals spanning 103.17 million bases. [Figure 07](docs/figures/genome-candidates.png) shows their distribution and mapper memory. Salmon retained 90,085 decoys after 749 exact duplicates were reconciled. The synthetic load test returned all 646,577 transcript IDs. Run `python3 scripts/audit_index.py` to verify the [build report](metadata/reference/salmon_index.json) without the large reference files.
 
+All 1,688 genomic probes that mapped to a transcript also had an exact 50-base match somewhere in the transcript reference. [Figure 08](docs/figures/probe-overlap.png) shows how the remaining probes were classified. This selected simulation cannot estimate the error rate in the study libraries.
+
 ## Verify the design
 
 From the repository root, using R 4.6.1 (base R only):

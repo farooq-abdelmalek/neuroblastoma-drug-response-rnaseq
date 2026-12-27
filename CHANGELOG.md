@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reconcile the final reference audit against all 9,084 genomic probe outcomes and document sequence ambiguity in Figure 08.
+
 - Archive the verified Salmon index report, update Figure 01 and add offline and local checks for index integrity and probe ambiguity.
 
 - Record the 194-contig candidate assembly and Figure 07. Add a bounded Salmon index build with duplicate reconciliation, synthetic probes and artifact hashes.

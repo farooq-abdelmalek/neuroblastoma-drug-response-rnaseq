@@ -1,0 +1,13 @@
+PASS: chromosome 22 screen and chromosome 1 evidence {'mapper_seconds': 141.51, 'peak_container_bytes': 3222806528}
+PASS: 646,577 transcript IDs, 90,085 indexed decoys, 749 duplicates, 25,468 probe outcomes
+PASS: all 12 index files, transcript IDs and saved probe outcomes verified
+Checking genomic probes for exact 50-base transcript matches on either strand
+Checked 100,000 transcript records
+Checked 200,000 transcript records
+Checked 300,000 transcript records
+Checked 400,000 transcript records
+Checked 500,000 transcript records
+Checked 600,000 transcript records
+Genomic probes by exact transcript match (t transcript, d decoy, u unmapped)
+{"exact_transcript_match": {"t": 1688, "u": 1074}, "no_exact_transcript_match": {"d": 4908, "u": 1414}}
+PASS: reference-only overlap audit. No study reads processed.

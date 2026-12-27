@@ -15,6 +15,16 @@ The transcript mapping total matches the capacity run. Mapping to any transcript
 
 Run `python3 scripts/audit_index.py` for the offline evidence checks or add `--local` for the saved files and per-read outcomes. The `--overlap` option includes those checks and scans both orientations of the genomic probes against the original transcript sequences. It counts probes with and without exact matches separately for each outcome. An exact match establishes sequence sharing. Absence of an exact match leaves possible approximate alignments. Neither category measures expression. The audit never rebuilds the index.
 
+## Exact matches in the final reference
+
+The [WSL audit](../metadata/reference/salmon_overlap.txt) at `c45b0be` verified all 12 installed files and compared both orientations of each genomic probe with the primary transcript sequences. Each observation is one probe, so identical sequences may contribute more than once.
+
+![Of 2,762 genomic probes with an exact transcript match, 1,688 mapped to transcripts and 1,074 remained unmapped. Of 6,322 without a match, 4,908 were classified as decoys and 1,414 remained unmapped.](figures/probe-overlap.png)
+
+Every genomic probe mapped to a transcript had an exact match somewhere in the transcript reference. Those 50 bases alone cannot establish the source. The scan does not identify which transcript Salmon chose or explain why 1,074 shared probes remained unmapped. None of the 6,322 probes without an exact match mapped to a transcript in this panel.
+
+Run `python3 scripts/overlap_results.py` to check the archived report hashes and reconcile all three outcome totals without rebuilding or accessing study reads. Keep the verified index for the proposed pilot, subject to Phase 7 approval.
+
 ## Inputs and choice
 
 Use the [audited extended candidates](phase6-genome.md) with all 646,577 primary transcript IDs. Extended minimap2 is the feasible partial-decoy method chosen for this build. The [chromosome 22 comparison](phase6-scale.md) found more genomic errors than the combined pilot on its selected simulation panel. Retain this limitation. No study read entered the comparison.

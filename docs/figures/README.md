@@ -11,8 +11,9 @@ Run these commands from the repository root. The published PNGs are checked in, 
 | [05 / Known-origin reads](decoy-validation.png) | [Paired read outcomes](../../metadata/reference/chr22_challenge.json) and the first batch reports | `python3 scripts/plot_decoy_validation.py` |
 | [06 / Expanded search](decoy-screen.png) | [Screen](../../metadata/reference/chr22_scale.json) and [original controls](../../metadata/reference/chr22_challenge.json) | `python3 scripts/plot_scale.py` |
 | [07 / Genomic candidates](genome-candidates.png) | [Assembled intervals and mapper metrics](../../metadata/reference/genome_candidates.json) | `python3 scripts/plot_genome.py` |
+| [08 / Probe ambiguity](probe-overlap.png) | [Exact matches](../../metadata/reference/salmon_overlap.txt) and [build report](../../metadata/reference/salmon_index.json) | `python3 scripts/plot_overlap.py` |
 
-Use Python with Pillow (tested with 13.0.0) for figures 01 and 03–07, and base R with grid (tested with 4.6.1) for figure 02. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
+Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-08, and base R with grid (tested with 4.6.1) for figure 02. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
 
 ## Conventions for future figures
 
