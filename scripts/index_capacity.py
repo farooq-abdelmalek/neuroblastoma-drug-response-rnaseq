@@ -63,20 +63,26 @@ def prepare(work, report):
                   decoys=len(both),probe_reads=len(reads),probe_sha256=core.hash_file(work/'probe.fq','sha256'))
 
 
-def create_command(work,args):
+def create_command(work,args,readonly=()):
+    mounts=[]
+    for source,target in readonly:
+        require(source.is_absolute() and source.resolve(strict=True)==source and ',' not in str(source)
+                and re.fullmatch(r'/inputs/[A-Za-z0-9._-]+',target) and target.rsplit('/',1)[1] not in ('.','..'),
+                'Unsafe input mount')
+        mounts.extend(['--mount',f'type=bind,src={source},dst={target},readonly'])
     setup = pilot.SALMON_RUNTIME.read_text(encoding='ascii')
     shell = (setup+'\nstatus=0\n"$@" || status=$?\n'
              'if test -r /sys/fs/cgroup/memory.peak; then echo PEAK=$(cat /sys/fs/cgroup/memory.peak); fi\n'
              'exit "$status"')
     return ['docker','create','--pull=never','--network','none','--cpus=4','--memory=8g',
             '--memory-swap=8g','--user',f'{os.getuid()}:{os.getgid()}','-e','HOME=/tmp',
-            '-v',f'{work}:/pilot','-w','/pilot',pilot.IMAGES['salmon']['image'],
+            *mounts,'-v',f'{work}:/pilot','-w','/pilot',pilot.IMAGES['salmon']['image'],
             'sh','-ec',shell,'runner','salmon',*args]
 
 
-def bounded(work,step,args,report,deadline):
+def bounded(work,step,args,report,deadline,*,readonly=(),scratch=SCRATCH):
     require(space(work)>32*GIB and time.monotonic()<deadline,'Insufficient remaining budget')
-    cid=subprocess.check_output(create_command(work,args),text=True,timeout=45).strip()
+    cid=subprocess.check_output(create_command(work,args,readonly),text=True,timeout=45).strip()
     require(re.fullmatch('[a-f0-9]{64}',cid),'Unexpected container ID')
     record=dict(command=['salmon',*args],max_observed_scratch=0)
     report['steps'][step]=record
@@ -92,7 +98,7 @@ def bounded(work,step,args,report,deadline):
                 now=time.monotonic()
                 used=size(work)
                 record['max_observed_scratch']=max(record['max_observed_scratch'],used)
-                if now>=deadline or used>=SCRATCH or space(work)<=32*GIB:
+                if now>=deadline or used>=scratch or space(work)<=32*GIB:
                     record['stop']='time' if now>=deadline else 'space'
                     subprocess.run(['docker','stop','--time','5',cid],check=True,timeout=30)
                     child.wait(timeout=30)

@@ -30,7 +30,7 @@ Superseding implementation decision (24 December 2026): direct ENA data transfer
 
 Retain all 16 single-end libraries untrimmed, without deduplication. Revisit SRR6127402 and SRR6127403 during mapping and expression diagnostics. The [full-header lane counts](../metadata/qc/lane_counts.tsv) establish two lanes crossed with treatment and time. Apply the predeclared rule for crossed blocks using `~ lane + time * drug`. See [the dated review](phase5-review.md) for contrast order, limitations and the completed smoke rerun. No gene statistics were inspected. GitHub synchronization at 2774679 was confirmed by the owner.
 
-## Phase 6 - reference checks complete, awaiting owner approval
+## Phase 6 - approved and completed, 27 December 2026
 
 Start with a [release-specific reference check](phase6-reference.md). Review primary transcript coverage, identical sequences, short records and storage use before fixing the compact decoy recipe. Preserve all original read files.
 
@@ -55,3 +55,7 @@ On 27 December 2026 the full search returned 90,834 intervals across the 194-con
 Freeze the verified [index receipt](../metadata/reference/salmon_index.json) from 5c99726 for subsequent checks. The index returned every transcript ID and all duplicate decoys were reconciled. Assess exact sequence sharing for the selected genomic probes separately from the chromosome 22 pilot. No study quantification or phase transition is authorized by the build result alone.
 
 The [final overlap audit](phase6-index.md#exact-matches-in-the-final-reference) at `c45b0be` verified the 12 installed files. All 1,688 genomic probes mapped to transcripts had exact matches in the transcript reference. Keep the verified index for a proposed single-library pilot. The synthetic controls cannot predict mapping accuracy in study samples. Await explicit Phase 7 approval before quantifying any library.
+
+## Phase 7 - authorized, 27 December 2026
+
+The owner confirmed GitHub main at `2276a63` and approved Phase 6. Begin the [quantification pilot](phase7-pilot.md) with SRR6127388, the same library used to test acquisition and raw QC. Review resource use, mapping, compatibility and inferred strand before scaling. Use the prespecified single-end fragment prior. No library-specific insert measurements have been supplied.

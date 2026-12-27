@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Start Phase 7 with a single-library Salmon workflow, read-only inputs, automatic library type inference and offline checks on the pilot outputs.
+
 - Reconcile the final reference audit against all 9,084 genomic probe outcomes and document sequence ambiguity in Figure 08.
 
 - Archive the verified Salmon index report, update Figure 01 and add offline and local checks for index integrity and probe ambiguity.
