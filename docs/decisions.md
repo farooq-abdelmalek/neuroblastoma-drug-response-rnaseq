@@ -30,7 +30,7 @@ Superseding implementation decision (24 December 2026): direct ENA data transfer
 
 Retain all 16 single-end libraries untrimmed, without deduplication. Revisit SRR6127402 and SRR6127403 during mapping and expression diagnostics. The [full-header lane counts](../metadata/qc/lane_counts.tsv) establish two lanes crossed with treatment and time. Apply the predeclared rule for crossed blocks using `~ lane + time * drug`. See [the dated review](phase5-review.md) for contrast order, limitations and the completed smoke rerun. No gene statistics were inspected. GitHub synchronization at 2774679 was confirmed by the owner.
 
-## Phase 6 - authorized, reference preparation in progress
+## Phase 6 - reference built, awaiting review
 
 Start with a [release-specific reference check](phase6-reference.md). Review primary transcript coverage, identical sequences, short records and storage use before fixing the compact decoy recipe. Preserve all original read files.
 
@@ -51,3 +51,5 @@ The [expanded search](phase6-scale.md) accounted for every duplicate. Extended m
 Chromosome 1 completed all ten batches with 3.00 GiB peak mapper memory. Assemble [extended candidate sequences](phase6-genome.md) under the same per-container limits before deciding how to index. Preserve separate pilot controls and the 30 GiB storage reserve. The 102 short transcripts excluded from genomic search remain in the transcript target list.
 
 On 27 December 2026 the full search returned 90,834 intervals across the 194-contig assembly. Use this compact reference for a [bounded index build](phase6-index.md) at k = 23 with all primary IDs and the verified Salmon image. Keep the pilot comparison as a limitation. Require reconciliation of duplicate decoys and synthetic outcomes before considering study quantification.
+
+Freeze the verified [index receipt](../metadata/reference/salmon_index.json) from 5c99726 for subsequent checks. The index returned every transcript ID and all duplicate decoys were reconciled. Assess exact sequence sharing for the selected genomic probes separately from the chromosome 22 pilot. No study quantification or phase transition is authorized by the build result alone.

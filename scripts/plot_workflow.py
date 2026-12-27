@@ -32,6 +32,9 @@ def design():
 def main():
     groups, reads = design()
     report = json.loads((ROOT/'metadata/reference/primary_report.json').read_text())
+    index = json.loads((ROOT/'metadata/reference/salmon_index.json').read_text())
+    if index['status']!='index_verified' or index['targets']['reported']!=report['metrics']['primary_transcripts']:
+        raise ValueError('Check the Salmon reference before rendering')
     p = Plate(1, 'Study workflow', 'From reads to drug response',
               'Does the effect of HCI-2509 on gene expression in NGP neuroblastoma cells change between 4 and 24 hours?', 1512)
     t = p.text
@@ -67,7 +70,8 @@ def main():
     t(1474, 454, 'C /   REFERENCE', 29, 'bold')
     for x, state, title, first, second in [
             (808, 'COMPLETE', 'Raw read QC', f'{reads:,} reads', 'FastQC + MultiQC'),
-            (1474, 'IN PROGRESS', 'Index preparation', f"GENCODE v{report['release']}  /  GRCh38", 'Decoy search on chr22')]:
+            (1474, 'VERIFIED', 'Salmon index', f"GENCODE v{report['release']}  /  GRCh38",
+             f"{index['targets']['reported']:,} targets + {index['targets']['indexed_decoys']:,} decoys")]:
         t(x, 532, state, 29, 'mono', GRAY)
         t(x, 607, title, 46, 'title', maxw=584)
         t(x, 683, first, 33, 'mono', maxw=584)

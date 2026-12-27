@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Archive the verified Salmon index report, update Figure 01 and add offline and local checks for index integrity and probe ambiguity.
+
 - Record the 194-contig candidate assembly and Figure 07. Add a bounded Salmon index build with duplicate reconciliation, synthetic probes and artifact hashes.
 
 - Record chromosome 1 results and add resumable extended candidate assembly across 194 primary contigs, reusing verified chromosome 1 and 22 searches.

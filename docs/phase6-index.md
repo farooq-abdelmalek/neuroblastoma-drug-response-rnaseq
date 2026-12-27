@@ -1,5 +1,20 @@
 # Phase 6 | Build and verify the Salmon reference
 
+## Verified build, 27 December 2026
+
+The [WSL report](../metadata/reference/salmon_index.json) at `5c99726` records a 1.87 GiB index with 12 hashed files. The build took 1,008.50 s, reached the 8 GiB container ceiling and used up to 7.68 GiB of observed scratch space. Docker recorded no memory kill. Loading and testing took 10.68 s at a 3.37 GiB peak. Real library resource needs remain unmeasured.
+
+All 646,577 transcript IDs appeared in the output. The 27 targets shorter than k = 23 still require caution. Of 90,834 input genomic intervals, 731 matched earlier decoys and 18 matched transcripts exactly. Salmon retained 90,085 decoys. The indexer reconciled every omitted ID with the duplicate table and log.
+
+| Synthetic 50-base probes | Total | Mapped to a transcript | Classified as decoy | Unmapped |
+|---|---:|---:|---:|---:|
+| Transcript source | 16,384 | 16,327 | 0 | 57 |
+| Genomic candidate source | 9,084 | 1,688 | 4,908 | 2,488 |
+
+The transcript mapping total matches the capacity run. Mapping to any transcript does not identify the correct source transcript. The genomic probes deliberately sample regions selected for similarity to transcripts. Some 50-base segments can be shared even when the complete sequences differ. The 18.58% transcript mapping fraction in this selected panel cannot estimate a study error rate.
+
+Run `python3 scripts/audit_index.py` for the offline evidence checks or add `--local` for the saved files and per-read outcomes. The `--overlap` option includes those checks and scans both orientations of the genomic probes against the original transcript sequences. It counts probes with and without exact matches separately for each outcome. An exact match establishes sequence sharing. Absence of an exact match leaves possible approximate alignments. Neither category measures expression. The audit never rebuilds the index.
+
 ## Inputs and choice
 
 Use the [audited extended candidates](phase6-genome.md) with all 646,577 primary transcript IDs. Extended minimap2 is the feasible partial-decoy method chosen for this build. The [chromosome 22 comparison](phase6-scale.md) found more genomic errors than the combined pilot on its selected simulation panel. Retain this limitation. No study read entered the comparison.

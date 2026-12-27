@@ -12,7 +12,7 @@ The design includes 16 reported biological samples, four in each time-by-treatme
 
 ![Four groups of four libraries, each split evenly across two lanes. The study reads and a reference index feed the planned quantification, interaction test and pathway analysis.](docs/figures/workflow.png)
 
-Phase 5 approved. The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. Phase 6 reference preparation is in progress. No expression or treatment results are claimed.
+The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. Study quantification and treatment comparisons remain planned.
 
 ## What the raw reads show
 
@@ -26,11 +26,11 @@ The [GENCODE v50 preparation](docs/phase6-reference.md) passed on Ubuntu and Win
 
 ![In a synthetic test, a genomic read matches the decoy at 50 of 50 bases and the transcript at 49. Salmon classified 2,000 of 16,000 simulated reads as decoys.](docs/figures/decoy-control.png)
 
-The [chromosome 22 comparison](docs/phase6-alignment-comparison.md) found a large runtime difference and limited overlap between sets of candidate regions. The [paired simulation](docs/phase6-decoy-validation.md) found that each method prevented errors the other missed. The [capacity test](docs/phase6-capacity.md) returned all transcript IDs with a limited decoy set and reached the 8 GiB container limit. A [chromosome 22 screen](docs/phase6-scale.md) evaluates a less expensive way to find candidate regions. The production index remains open. See the [timing figure](docs/figures/reference-benchmark.png), [validation figure](docs/figures/decoy-validation.png) and [figure guide](docs/figures/README.md).
+The [chromosome 22 comparison](docs/phase6-alignment-comparison.md) found a large runtime difference and limited overlap between sets of candidate regions. The [paired simulation](docs/phase6-decoy-validation.md) found that each method prevented errors the other missed. The [capacity test](docs/phase6-capacity.md) returned all transcript IDs with a limited decoy set and reached the 8 GiB container limit. See the [timing figure](docs/figures/reference-benchmark.png), [validation figure](docs/figures/decoy-validation.png) and [figure guide](docs/figures/README.md).
 
 The [expanded screen](docs/phase6-scale.md) found 219 fewer genomic misassignments with the extended minimap2 filter than with the strict filter. The combined pilot still prevented more errors on this selected simulation panel. [Figure 06](docs/figures/decoy-screen.png) compares genomic errors and transcript retention.
 
-The [genome search](docs/phase6-genome.md) screened 194 contigs and found 90,834 candidate intervals spanning 103.17 million bases. [Figure 07](docs/figures/genome-candidates.png) shows their distribution and mapper memory. The [Salmon build and checks](docs/phase6-index.md) are pending.
+The [genome search](docs/phase6-genome.md) screened 194 contigs and found 90,834 candidate intervals spanning 103.17 million bases. [Figure 07](docs/figures/genome-candidates.png) shows their distribution and mapper memory. Salmon retained 90,085 decoys after 749 exact duplicates were reconciled. The synthetic load test returned all 646,577 transcript IDs. Run `python3 scripts/audit_index.py` to verify the [build report](metadata/reference/salmon_index.json) without the large reference files.
 
 ## Verify the design
 

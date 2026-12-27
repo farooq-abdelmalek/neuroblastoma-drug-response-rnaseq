@@ -18,3 +18,4 @@ metadata/reference/chr22_scale_stop.json -text
 metadata/reference/chr22_scale.json -text
 metadata/reference/chr1_candidates.json -text
 metadata/reference/genome_candidates.json -text
+metadata/reference/salmon_index.json -text

@@ -1,0 +1,157 @@
+{
+  "status": "index_verified",
+  "steps": {
+    "index": {
+      "command": [
+        "salmon",
+        "index",
+        "-t",
+        "combined.fa",
+        "-i",
+        "idx",
+        "-p",
+        "4",
+        "-k",
+        "23",
+        "--keepDuplicates",
+        "--decoys",
+        "decoys.txt"
+      ],
+      "max_observed_scratch": 8248267856,
+      "seconds": 1008.5,
+      "exit_code": 0,
+      "oom_killed": false,
+      "peak_bytes": 8589934592
+    },
+    "load": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "idx",
+        "-l",
+        "U",
+        "-r",
+        "probe.fq",
+        "-o",
+        "load_1798384523970644207",
+        "-p",
+        "4",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings",
+        "--writeUnmappedNames"
+      ],
+      "max_observed_scratch": 2047997108,
+      "seconds": 10.68,
+      "exit_code": 0,
+      "oom_killed": false,
+      "peak_bytes": 3621990400
+    }
+  },
+  "started": "2026-12-27T14:58:22.247422+00:00",
+  "revision": "5c99726abfc4b1c4a1f3dcf912c40c12d02e0574",
+  "recipe": {
+    "reference": "1a10c63c53c3714638a6162a922a26c661bb7a37952a8cccd3593d6561f89bd4",
+    "decoys": {
+      "count": 90834,
+      "bases": 103166089,
+      "sha256": "c7a63646d810d1257be7f3a73e093ff052b673f3fb119d3ba8bc2fdc52e82da2",
+      "bytes": 107296697
+    },
+    "salmon": {
+      "tag": "1.12.0--h017bda4_1",
+      "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+    },
+    "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+    "index": [
+      "index",
+      "-t",
+      "combined.fa",
+      "-i",
+      "idx",
+      "-p",
+      "4",
+      "-k",
+      "23",
+      "--keepDuplicates",
+      "--decoys",
+      "decoys.txt"
+    ],
+    "load": [
+      "quant",
+      "-i",
+      "idx",
+      "-l",
+      "U",
+      "-r",
+      "probe.fq",
+      "-o",
+      "out",
+      "-p",
+      "4",
+      "--fldMean",
+      "150",
+      "--fldSD",
+      "20",
+      "--validateMappings",
+      "--writeUnmappedNames"
+    ],
+    "probe_version": 1
+  },
+  "probes": {
+    "transcript": 16384,
+    "genomic": 9084,
+    "sha256": "99a7e6eea3aecd6b7eaa6338cd546101ca4176efceed486db48b89d32107a5e3"
+  },
+  "probe_reads": 25468,
+  "decoys": 90834,
+  "duplicates": {
+    "total": 749,
+    "matching_transcripts": 18,
+    "pairs_sha256": "94735711078cb612f891c66c48bc29e99bfd0734b7e2c7f6520e2daf5ff35b37"
+  },
+  "combined_sha256": "7743c1159d5309558f8d46a5d1114ab8fa75666a34917a12c3070e7b219a1242",
+  "decoy_names_sha256": "54fbdeb1e24af40323340ce4e378a562b0ff98110c7152d4631a202f2e46ad97",
+  "index_bytes": 2009848554,
+  "files": {
+    "complete_ref_lens.bin": "6017117709a2365a87fe7b54e6f58f07ea33a4b7608c4a39f4785c9190640c11",
+    "ctable.bin": "fca6198edf6d2ba869fc8091c76472f8c4d0cd40815c9dd66fcfdb22a1d44b74",
+    "ctg_offsets.bin": "29a708cee8d8ab97ec331c4090c6c9affe21a001c5d5de02b8737f841c10ab8a",
+    "duplicate_clusters.tsv": "b578b3c3a11bbb8c347506a5fbcd23dc642114ba6a280a277c63b720aa5c5b03",
+    "info.json": "01aa710a8464c50fbeb6e8db192315a4a0cf60b5ae111323ff5afd1d7fee9bf2",
+    "pre_indexing.log": "ee26e19cbcad281c0164c8e2ead40a2e015e37e88d77d05eb521aa40d3bf3748",
+    "refAccumLengths.bin": "612727699e0e2dacded5fe52af0aa8106aa15f0d08fcdd29d374c522ee1e2551",
+    "ref_indexing.log": "882d9ce03c8108999027cafd56f72b84cfce267550a58f51165878dc45467e01",
+    "reflengths.bin": "63002ed77dd834e345972ce9f8ce298d4c456193f2b7d280846632aa709ab1de",
+    "refseq.bin": "069936989dcc9de429ea1cdcd1f32a6743b88c2de5c61efc53532bb01e7deff4",
+    "sshash.bin": "0d52a642b2fca8e6231b9a4a9302ad0958e030f4a85924c11f801a47bf5cb916",
+    "versionInfo.json": "b3dcd18b30d35e5fbc912689fbbb462c87da3fb9bcbd864a9d498b4199bebcdc"
+  },
+  "log_sha256": "37e47d4c0fd2eda477360893054407fad1ef873dd5dea564faabaed96ebe8e39",
+  "built": "2026-12-27T15:15:23.969829+00:00",
+  "targets": {
+    "expected": 646577,
+    "reported": 646577,
+    "missing_count": 0,
+    "first_missing": [],
+    "under_k": 27,
+    "mapped_probes": 18015,
+    "indexed_decoys": 90085
+  },
+  "probe_outcomes": {
+    "transcript": {
+      "t": 16327,
+      "u": 57
+    },
+    "genomic": {
+      "t": 1688,
+      "d": 4908,
+      "u": 2488
+    }
+  },
+  "finished": "2026-12-27T15:15:37.762358+00:00",
+  "recorded": "2026-12-27T15:15:37.808057+00:00"
+}
