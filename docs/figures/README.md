@@ -13,8 +13,11 @@ Run these commands from the repository root. The published PNGs are checked in, 
 | [07 / Genomic candidates](genome-candidates.png) | [Assembled intervals and mapper metrics](../../metadata/reference/genome_candidates.json) | `python3 scripts/plot_genome.py` |
 | [08 / Probe ambiguity](probe-overlap.png) | [Exact matches](../../metadata/reference/salmon_overlap.txt) and [build report](../../metadata/reference/salmon_index.json) | `python3 scripts/plot_overlap.py` |
 | [09 / Quantification QC](quantification-qc.png) | [Primary results](../../metadata/quantification/primary.json), [raw QC](../../metadata/qc/raw_metrics.tsv), lane assignments and design | `python3 scripts/plot_quant.py` |
+| [10 / Sample PCA](sample-pca.png) | [Blind PCA scores and variances](../../metadata/gene_qc/review.json) | `python3 scripts/plot_gene_qc.py` |
+| [11 / Sample correlation](sample-correlation.png) | [Pearson matrix](../../metadata/gene_qc/review.json) | Same command as 10 |
+| [12 / Gene composition](gene-composition.png) | [Sample summaries](../../metadata/gene_qc/review.json) | Same command as 10 |
 
-Use Python with Pillow (tested with 13.0.0) for figures 01 and 03–09, and base R with grid (tested with 4.6.1) for figure 02. Figures 01 and 09 use the primary results and require a Git checkout. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
+Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-12, and base R with grid (tested with 4.6.1) for figure 02. Figures 01 and 09-12 use the primary results and require a Git checkout. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
 
 ## Conventions for future figures
 
@@ -22,5 +25,5 @@ Use Python with Pillow (tested with 13.0.0) for figures 01 and 03–09, and base
 - Use a 2,160 px canvas width, 96 px margins, an asymmetric grid and thin divider rules. Keep the series name, section, accession and figure number in the running header.
 - Use a classical bold serif for titles and key numbers, a sans serif for labels such as A / and B /, and tabular monospace figures for aligned measurements.
 - Use alabaster `#F4F2ED`, charcoal `#1A1A1A` and neutral grays. Reserve forest sage `#2D6A4F` for the winning performance value in a defined model comparison. Without a winner, stay monochrome. Preserve an explicit text label or shape distinction.
-- Use filled circles for lane 1 and open circles for lane 2. Keep the same encoding across figures. Avoid relying on color to show significance, treatment or completion.
+- Use filled markers for lane 1 and open markers for lane 2. In Figure 10, circles indicate 4 h and squares indicate 24 h. Avoid relying on color to show significance, treatment or completion.
 - Reuse [the Python layout](../../scripts/figure_style.py) or [the R template](../../scripts/plot_qc.R). Check the rendered result at README width and retain a reproducible script with each figure.

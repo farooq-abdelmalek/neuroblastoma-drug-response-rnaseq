@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Audit gene-level sample profiles and retain all 16 libraries. Add Figures 10–12 and update the workflow.
+
 - Add a two-step Nextflow workflow for gene-level import and blind sample QC. Verify all 16 Salmon estimates and preserve the complete gene summaries.
 
 - Reconcile all 16 primary quantifications, add Figure 09 and update the workflow. Preserve the full cohort for gene-level QC.

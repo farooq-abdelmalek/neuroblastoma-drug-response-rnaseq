@@ -10,7 +10,7 @@ The design includes 16 reported biological samples, four in each time-by-treatme
 
 ## Study workflow
 
-![Four groups of four libraries, each split evenly across two lanes. Salmon quantification is complete. Gene summaries, interaction tests and pathway analysis are planned.](docs/figures/workflow.png)
+![Four groups of four libraries, each split evenly across two lanes. Quantification and gene-level QC are complete. Interaction tests and pathway analysis are planned.](docs/figures/workflow.png)
 
 The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. The [pilot](docs/phase7-pilot.md) and [batch](docs/phase7-batch.md) quantified all 16 libraries. Treatment comparisons remain planned.
 
@@ -22,7 +22,11 @@ Salmon mapped 92.93% of reads to transcripts. The top 100 transcripts in each li
 
 ## Gene-level sample QC
 
-The [Phase 8 workflow](docs/phase8-gene-qc.md) imports the verified Salmon estimates with tximport, applies length-aware normalization and compares the 16 libraries by PCA, correlation and distance. Sample review precedes differential testing.
+The [gene-level workflow](docs/phase8-gene-qc.md) retained 17,845 protein-coding genes with positive counts in at least one library. All 16 libraries remain in the analysis. The treated libraries separate by time in PCA, while controls overlap. Testing the drug-by-time interaction remains a separate step.
+
+![PCA of 16 libraries with time, treatment and lane indicated.](docs/figures/sample-pca.png)
+
+The [sample review](docs/phase8-review.md) examines [replicate correlations](docs/figures/sample-correlation.png), [expression concentration](docs/figures/gene-composition.png) and the evidence for retaining the lane adjustment.
 
 ## What the raw reads show
 

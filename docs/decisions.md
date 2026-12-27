@@ -67,3 +67,5 @@ The [primary review](phase7-review.md) reconciled all 340,194,313 reads. Keep al
 ## Phase 8 - gene-level import and sample QC
 
 On 27 December 2026 the owner approved Phase 7 at `4726c20` and authorized [Phase 8](phase8-gene-qc.md). Compare blind PCA on the 500 most variable coding genes with PCA on all retained coding genes. Resolve sample-level QC before testing treatment effects.
+
+The [sample review](phase8-review.md) retains all libraries, 17,845 expressed coding genes and the lane term. Track the 24 h treated group’s concentration during model diagnostics. Await Phase 8 approval before differential testing.
