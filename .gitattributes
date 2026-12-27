@@ -20,3 +20,4 @@ metadata/reference/chr1_candidates.json -text
 metadata/reference/genome_candidates.json -text
 metadata/reference/salmon_index.json -text
 metadata/reference/salmon_overlap.txt -text
+metadata/quantification/pilot.json -text

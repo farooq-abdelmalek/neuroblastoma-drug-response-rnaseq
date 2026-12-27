@@ -59,3 +59,5 @@ The [final overlap audit](phase6-index.md#exact-matches-in-the-final-reference) 
 ## Phase 7 - authorized, 27 December 2026
 
 The owner confirmed GitHub main at `2276a63` and approved Phase 6. Begin the [quantification pilot](phase7-pilot.md) with SRR6127388, the same library used to test acquisition and raw QC. Review resource use, mapping, compatibility and inferred strand before scaling. Use the prespecified single-end fragment prior. No library-specific insert measurements have been supplied.
+
+The [pilot evidence](../metadata/quantification/pilot.json) at `53ea962` supports proceeding with [serial primary quantification](phase7-batch.md). Reuse the verified pilot. Preserve automatic inference per sample and pause for review if any format differs from U. The deepest library would need about 19.2 minutes if time scaled with reads. Allow up to 30 minutes per new library with the same CPU, memory and storage protections. No threshold on mapping or expression is used for automatic exclusion.

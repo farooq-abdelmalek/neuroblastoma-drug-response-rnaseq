@@ -1,0 +1,129 @@
+{
+  "recipe": {
+    "run": "SRR6127388",
+    "gsm": "GSM2802847",
+    "lane": "1",
+    "hours": "4",
+    "drug": "HCI2509",
+    "reads": 19652946,
+    "fastq_sha256": "0572c8be0c50491fc7eebc7b4146ad603dd66fce6edd592a633776ea243ac843",
+    "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+    "salmon": {
+      "tag": "1.12.0--h017bda4_1",
+      "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+    },
+    "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+    "args": [
+      "quant",
+      "-i",
+      "/inputs/idx",
+      "-l",
+      "A",
+      "-r",
+      "/inputs/SRR6127388.fastq.gz",
+      "-o",
+      "out",
+      "-p",
+      "4",
+      "--fldMean",
+      "150",
+      "--fldSD",
+      "20",
+      "--validateMappings"
+    ],
+    "nextflow": "26.04.9",
+    "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+    "revision": "53ea96206f517b18615115045e6a2bb04992808f"
+  },
+  "started": "2026-12-27T16:06:50.435269+00:00",
+  "steps": {
+    "quant": {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "/inputs/idx",
+        "-l",
+        "A",
+        "-r",
+        "/inputs/SRR6127388.fastq.gz",
+        "-o",
+        "out",
+        "-p",
+        "4",
+        "--fldMean",
+        "150",
+        "--fldSD",
+        "20",
+        "--validateMappings"
+      ],
+      "max_observed_scratch": 33477914,
+      "seconds": 841.43,
+      "exit_code": 0,
+      "oom_killed": false,
+      "peak_bytes": 3753644032
+    }
+  },
+  "status": "pilot_verified_pending_review",
+  "files": {
+    "quant.sf": "a7e567fc3ed7c56a8d4c34a9b5f97437d3825839429a593873d2bf6c8cd7cb6e",
+    "aux_info/meta_info.json": "22cd33fbbb0a29a774c0c909f27e39848ba5635c811d1966560d8fe8f428c650",
+    "lib_format_counts.json": "4abb41ac8c894adfe17fd6bdc0bbe7bbc3245fef6e3dfce812b92b869a80a293",
+    "cmd_info.json": "1d54264409da942db256f6914124053f8a072a5c084a72ac3cca617a3f6fd84b"
+  },
+  "finished": "2026-12-27T16:20:52.113686+00:00",
+  "metadata": {
+    "salmon_version": "1.12.0",
+    "library_types": [
+      "U"
+    ],
+    "num_processed": 19652946,
+    "num_mapped": 18257485,
+    "num_decoy_fragments": 44073,
+    "num_decoy_targets": 90085,
+    "percent_mapped": 92.89948183849891
+  },
+  "format": {
+    "read_files": "[ /inputs/SRR6127388.fastq.gz ]",
+    "expected_format": "U",
+    "compatible_fragment_ratio": 1.0,
+    "num_compatible_fragments": 18257485,
+    "num_assigned_fragments": 18257485,
+    "num_frags_with_concordant_consistent_mappings": 19659142,
+    "num_frags_with_inconsistent_or_orphan_mappings": 0,
+    "strand_mapping_bias": 0.5027545963094422,
+    "MSF": 0,
+    "OSF": 0,
+    "ISF": 0,
+    "MSR": 0,
+    "OSR": 0,
+    "ISR": 0,
+    "SF": 9883724,
+    "SR": 9775418,
+    "MU": 0,
+    "OU": 0,
+    "IU": 0,
+    "U": 0
+  },
+  "mapping": {
+    "processed": 19652946,
+    "mapped": 18257485,
+    "mapped_percent": 92.8995,
+    "decoy": 44073,
+    "remaining": 1351388,
+    "inferred": "U",
+    "compatible": 18257485,
+    "compatible_percent": 100.0,
+    "strand_mapping_bias": 0.5027545963094422,
+    "format_counts": {
+      "SF": 9883724,
+      "SR": 9775418
+    }
+  },
+  "estimates": {
+    "targets": 646577,
+    "positive_estimates": 101989,
+    "sum_TPM": 1000000.00011,
+    "sum_NumReads": 18257484.997
+  }
+}

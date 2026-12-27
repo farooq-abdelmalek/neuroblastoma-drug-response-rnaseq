@@ -1,4 +1,4 @@
-"""Verify, quantify and audit only the previously selected GSE104526 pilot."""
+"""Single-library Salmon checks and pilot entry point for GSE104526."""
 import csv
 import hashlib
 import json
@@ -27,25 +27,34 @@ FILES = ('quant.sf', 'aux_info/meta_info.json', 'lib_format_counts.json', 'cmd_i
 CAP = 2 * GIB
 
 
-def record(path):
-    rows = [r for r in core.parse_tsv(path.read_text(encoding='utf8')) if r['run'] == RUN]
-    require(len(rows) == 1, 'Expected one pilot row')
+def record(path, run=RUN):
+    rows = [r for r in core.parse_tsv(path.read_text(encoding='utf8')) if r['run'] == run]
+    require(len(rows) == 1, 'Expected one sample row')
     return rows[0]
 
 
-def recipe():
-    design = record(core.DESIGN)
-    lane = record(ROOT / 'metadata/qc/lane_counts.tsv')
-    fq = qc_check.records()[RUN]['fastq']
-    require(int(design['spots']) == int(lane['reads']) == fq['reads'] == 19652946
-            and fq['read_length'] == 50 and design['gsm'] == 'GSM2802847'
-            and (design['drug'], design['hours'], lane['lane']) == ('HCI2509', '4', '1'),
-            'Pilot identity mismatch')
-    return dict(run=RUN, gsm=design['gsm'], lane=lane['lane'], hours=design['hours'],
+def mounts(run):
+    require(run in qc_check.records(), 'Run outside acquisition manifest')
+    return (MOUNTS[0], (READS.with_name(run + '.fastq.gz'), f'/inputs/{run}.fastq.gz'))
+
+
+def recipe(run=RUN):
+    design = record(core.DESIGN, run)
+    lane = record(ROOT / 'metadata/qc/lane_counts.tsv', run)
+    fq = qc_check.records()[run]['fastq']
+    require(int(design['spots']) == int(lane['reads']) == fq['reads']
+            and fq['read_length'] == 50 and lane['lane'] in ('1', '2'), 'Library identity mismatch')
+    if run == RUN:
+        require(fq['reads'] == 19652946 and design['gsm'] == 'GSM2802847'
+                and (design['drug'], design['hours'], lane['lane']) == ('HCI2509', '4', '1'),
+                'Pilot identity mismatch')
+    args = ARGS.copy()
+    args[args.index('-r') + 1] = mounts(run)[1][1]
+    return dict(run=run, gsm=design['gsm'], lane=lane['lane'], hours=design['hours'],
                 drug=design['drug'], reads=fq['reads'], fastq_sha256=fq['sha256'],
                 index_report_sha256=audit.PIN, salmon=b.pilot.IMAGES['salmon'],
                 map_sha256=audit.g.load('primary_report')['products']['tx2gene.tsv'],
-                args=ARGS, nextflow='26.04.9', runtime_sha256=b.digest(b.pilot.SALMON_RUNTIME),
+                args=args, nextflow='26.04.9', runtime_sha256=b.digest(b.pilot.SALMON_RUNTIME),
                 revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip())
 
 
@@ -56,14 +65,16 @@ def fingerprint(data):
 def verify_inputs(data):
     require(cap.HOST.is_mount() and cap.space(ROOT) >= 36 * GIB,
             'Need 36 GiB free on Ubuntu and the mounted C: volume')
-    require(all(p.resolve() == p for p in (INDEX, MAP, READS)), 'Redirected input')
+    run = data['run']
+    reads = mounts(run)[1][0]
+    require(all(p.resolve() == p for p in (INDEX, MAP, reads)), 'Redirected input')
     require(b.digest(b.pilot.META / 'salmon_index.json') == audit.PIN, 'Index report changed')
     report = audit.g.load('salmon_index')
     audit.check(report)
     require(b.inventory(INDEX) == report['files'] and b.digest(MAP) == data['map_sha256'],
             'Index or transcript map changed')
-    check_fastq(READS, qc_check.records()[RUN])
-    print(f"PASS: {RUN}, {data['reads']:,} reads, map and all 12 index files", flush=True)
+    check_fastq(reads, qc_check.records()[run])
+    print(f"PASS: {run}, {data['reads']:,} reads, map and all 12 index files", flush=True)
 
 
 def metrics(meta, lib, reads, decoys):
@@ -112,10 +123,11 @@ def estimates(path, sizes):
 def review(folder, data):
     report = json.loads((folder / 'run.json').read_text())
     step = report['steps']['quant']
-    require(report['status'] == 'quantified' and report['recipe'] == data and step['command'] == ['salmon', *ARGS]
+    require(report['status'] == 'quantified' and report['recipe'] == data
+            and step['command'] == ['salmon', *data.get('args', ARGS)]
             and step['exit_code'] == 0 and not step['oom_killed'] and 'stop' not in step
             and 0 < (step['peak_bytes'] or 0) <= 8 * GIB and step['max_observed_scratch'] < CAP,
-            'Pilot recipe or resource mismatch')
+            'Quantification recipe or resource mismatch')
     out = folder / 'out'
     require(report['files'] == {key: b.digest(out / key) for key in FILES}, 'Output checksum mismatch')
     meta = json.loads((out / FILES[1]).read_text())
@@ -137,12 +149,12 @@ def review(folder, data):
     return report
 
 
-def run(folder, data):
+def run(folder, data, budget=cap.BUDGET):
     folder.mkdir()
     report = dict(recipe=data, started=core.utc(), steps={}, status='incomplete')
     try:
-        cap.bounded(folder, 'quant', ARGS, report, time.monotonic() + cap.BUDGET,
-                    readonly=MOUNTS, scratch=CAP)
+        cap.bounded(folder, 'quant', data.get('args', ARGS), report, time.monotonic() + budget,
+                    readonly=mounts(data.get('run', RUN)), scratch=CAP)
         report['files'] = {key: b.digest(folder / 'out' / key) for key in FILES}
         report['status'] = 'quantified'
     finally:

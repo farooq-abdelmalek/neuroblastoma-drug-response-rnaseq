@@ -12,7 +12,7 @@ The design includes 16 reported biological samples, four in each time-by-treatme
 
 ![Four groups of four libraries, each split evenly across two lanes. The study reads and a reference index feed the planned quantification, interaction test and pathway analysis.](docs/figures/workflow.png)
 
-The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. Phase 7 starts with a [single-library quantification pilot](docs/phase7-pilot.md). Treatment comparisons remain planned.
+The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. The [quantification pilot](docs/phase7-pilot.md) mapped 92.90% of reads in SRR6127388. [Primary quantification](docs/phase7-batch.md) checks each remaining library independently. Treatment comparisons remain planned.
 
 ## What the raw reads show
 

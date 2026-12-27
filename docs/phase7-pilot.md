@@ -4,6 +4,16 @@
 
 Check whether the verified index loads and produces complete, interpretable measurements under the laptop budget. The [design](../metadata/GSE104526_design.tsv) and [lane audit](../metadata/qc/lane_counts.tsv) identify SRR6127388 as GSM2802847, HCI-2509 at 4 h, lane 1. This was the acquisition and QC pilot. Its 19,652,946 untrimmed single-end reads are each 50 bases long. One treated library cannot establish a treatment effect, represent both lanes or settle strandedness for the cohort.
 
+## Pilot result, 27 December 2026
+
+The [verified report](../metadata/quantification/pilot.json) records the first study library at revision `53ea962`. Salmon assigned 18,257,485 of 19,652,946 reads to transcripts (92.90%), classified 44,073 as decoys (0.22%) and left 1,351,388 in neither category (6.88%). The 100% compatibility figure applies to the assigned fragments. It is expected for an unstranded call and cannot establish assignment accuracy.
+
+Salmon inferred U. Forward mappings accounted for 9,883,724 of 19,659,142 orientation counts (50.28%). This balance supports using the result and checking the other libraries independently. The [16-library comparison](phase7-batch.md) will include both lanes.
+
+All 646,577 targets were present, of which 101,989 had nonzero estimated counts. A positive estimate alone cannot establish that an isoform was uniquely identifiable. The estimated counts summed to 18,257,484.997, within rounding of the mapped total. TPM summed to 1,000,000.00011.
+
+The container took 841.43 seconds, peaked at 3.50 GiB and used 31.93 MiB of observed task storage. The Nextflow trace measures the Python supervisor separately. Use the container measurement for memory planning.
+
 ## Run from the Ubuntu checkout
 
 Start Docker Desktop with the same local image and the existing [Phase 6 index](phase6-index.md). Use a clean checkout.

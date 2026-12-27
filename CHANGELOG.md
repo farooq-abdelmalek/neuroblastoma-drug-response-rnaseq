@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Archive the first study quantification and add serial Nextflow tasks with independently verified checkpoints for the remaining libraries.
+
 - Start Phase 7 with a single-library Salmon workflow, read-only inputs, automatic library type inference and offline checks on the pilot outputs.
 
 - Reconcile the final reference audit against all 9,084 genomic probe outcomes and document sequence ambiguity in Figure 08.
