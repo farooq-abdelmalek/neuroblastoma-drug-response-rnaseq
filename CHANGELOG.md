@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reconcile all 16 primary quantifications, add Figure 09 and update the workflow. Preserve the full cohort for gene-level QC.
+
 - Archive the first study quantification and add serial Nextflow tasks with independently verified checkpoints for the remaining libraries.
 
 - Start Phase 7 with a single-library Salmon workflow, read-only inputs, automatic library type inference and offline checks on the pilot outputs.

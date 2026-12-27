@@ -10,9 +10,15 @@ The design includes 16 reported biological samples, four in each time-by-treatme
 
 ## Study workflow
 
-![Four groups of four libraries, each split evenly across two lanes. The study reads and a reference index feed the planned quantification, interaction test and pathway analysis.](docs/figures/workflow.png)
+![Four groups of four libraries, each split evenly across two lanes. Salmon quantification is complete. Gene summaries, interaction tests and pathway analysis are planned.](docs/figures/workflow.png)
 
-The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. The [quantification pilot](docs/phase7-pilot.md) mapped 92.90% of reads in SRR6127388. [Primary quantification](docs/phase7-batch.md) checks each remaining library independently. Treatment comparisons remain planned.
+The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. The [pilot](docs/phase7-pilot.md) and [batch](docs/phase7-batch.md) quantified all 16 libraries. Treatment comparisons remain planned.
+
+## Primary quantification
+
+Salmon mapped 92.93% of reads to transcripts. The top 100 transcripts in each library accounted for 18.82–19.96% of estimated counts in the four 24 h HCI-2509 libraries and 15.10–16.54% in the other 12. This pattern spans both sequencing lanes. The [quantification review](docs/phase7-review.md) explains why all samples were retained for gene-level QC.
+
+![Per-library mapping, decoy and forward orientation percentages alongside raw duplication and transcript concentration.](docs/figures/quantification-qc.png)
 
 ## What the raw reads show
 

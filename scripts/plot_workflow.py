@@ -4,6 +4,7 @@ import csv
 import json
 
 from figure_style import Plate, GRAY, INK, PAPER, ROOT
+import review_quant
 
 
 def rows(name):
@@ -31,6 +32,9 @@ def design():
 
 def main():
     groups, reads = design()
+    primary = review_quant.check(review_quant.load())
+    if sum(row['reads'] for row in primary) != reads:
+        raise ValueError('Primary results and study design differ')
     report = json.loads((ROOT/'metadata/reference/primary_report.json').read_text())
     index = json.loads((ROOT/'metadata/reference/salmon_index.json').read_text())
     if index['status']!='index_verified' or index['targets']['reported']!=report['metrics']['primary_transcripts']:
@@ -83,9 +87,9 @@ def main():
     p.draw.polygon([(1423,877),(1447,877),(1435,896)],fill=INK)
     p.line(808,923,2064,923)
     t(808, 981, 'D /   DOWNSTREAM ANALYSIS', 29, 'bold')
-    t(2064, 981, 'PLANNED', 29, 'mono', GRAY, 'r')
+    t(2064, 981, '01 COMPLETE   /   02–04 PLANNED', 29, 'mono', GRAY, 'r')
     for i, (tool, action) in enumerate([
-            ('Salmon', 'Estimate transcript abundance'),
+            ('Salmon', f'Quantified all {len(primary)} libraries'),
             ('tximport', 'Summarize estimates by gene'),
             ('DESeq2', 'Test the drug × time interaction'),
             ('fgsea', 'Explore pathways using ranked genes')]):
