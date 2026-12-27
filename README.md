@@ -30,7 +30,7 @@ The [chromosome 22 comparison](docs/phase6-alignment-comparison.md) found a larg
 
 The [expanded screen](docs/phase6-scale.md) found 219 fewer genomic misassignments with the extended minimap2 filter than with the strict filter. The combined pilot still prevented more errors on this selected simulation panel. [Figure 06](docs/figures/decoy-screen.png) compares genomic errors and transcript retention.
 
-The [chromosome 1 run](docs/phase6-genome.md) retained 6,183 extended intervals at a peak of 3.00 GiB. The next step assembles genomic candidates across the primary assembly, with checkpointed searches and verified FASTA files.
+The [genome search](docs/phase6-genome.md) screened 194 contigs and found 90,834 candidate intervals spanning 103.17 million bases. [Figure 07](docs/figures/genome-candidates.png) shows their distribution and mapper memory. The [Salmon build and checks](docs/phase6-index.md) are pending.
 
 ## Verify the design
 

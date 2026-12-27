@@ -1,5 +1,13 @@
 # Phase 6 | Compact genomic candidates
 
+## Completed assembly, 27 December 2026
+
+The [final search report](../metadata/reference/genome_candidates.json) at `3613eba` covers 194 contigs across 25 groups. The extended filter retained 90,834 merged intervals spanning 103,166,089 bases. The FASTA occupies 107,296,697 bytes. Repeated sequences may reduce the final indexed decoy count.
+
+![Candidate sequence in millions of bases and peak mapper memory by chromosome group](figures/genome-candidates.png)
+
+The sum of mapper times across the 250 batches was 3,151.91 seconds, including the two earlier searches reused here. This excludes validation and setup. Peak mapper memory was 3.05 GiB on chromosome 2. The [Salmon index build](phase6-index.md) has a separate memory profile. No biological sample was quantified.
+
 ## Chromosome 1 result
 
 The [archived run](../metadata/reference/chr1_candidates.json) at `2a8b760` covered 646,475 transcripts at least 50 bases long in ten batches. The mapper ran for 141.51 seconds in total. The report spans 204.61 seconds including masking and validation. Peak container usage was 3,222,806,528 bytes (3.00 GiB) under a 6 GiB limit. The strict filter retained 4,140 intervals (5,931,380 bases). Extended retained 6,183 intervals (6,742,886 bases). These measurements concern candidate discovery only. The earlier [Salmon build](phase6-capacity.md) reached the full 8 GiB limit.
