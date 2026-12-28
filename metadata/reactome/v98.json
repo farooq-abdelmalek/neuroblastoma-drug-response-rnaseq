@@ -1,0 +1,16 @@
+{
+  "release": 98,
+  "release_month": "2026-10",
+  "frozen": "2026-12-28",
+  "doi": "10.5281/zenodo.24067822",
+  "source": "https://download.reactome.org/98/Ensembl2Reactome_All_Levels.txt",
+  "source_sha256": "3f6ed306adf9e87716644b12d2dfbf425b79d2e7ea3d8749181214930b132616",
+  "tsv_sha256": "1b7d08b2432ee603880a1a88d7e615182264d5c5fa3a7b8d67fe969f4830d01c",
+  "genes": 13193,
+  "pathways": 2843,
+  "pairs": 160436,
+  "focus_before_intersection": {
+    "R-HSA-3700989": 424,
+    "R-HSA-69481": 171
+  }
+}
