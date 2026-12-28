@@ -81,3 +81,5 @@ Retain all 16 libraries and the original 6,294 interaction discoveries after the
 ## Phase 10 | Sensitivity analysis
 
 Freeze the original Phase 9 decisions and unshrunken effects. Compare shared informative estimates even if independent filtering changes. Report an opposite sign only for two nonzero effects with different signs. Record an unavailable estimate separately when a whole time point has no counts. The [sensitivity protocol](phase10-sensitivity.md) documents the two checks and the limits of interpretation.
+
+Keep the four threads and 8 GiB limit used in Phase 7. The [timing trial](phase10-sensitivity.md#thread-comparison) found a small, variable speed benefit from eight threads at higher CPU cost. Requantify sequentially under both planned means. Each completed library is checked separately and can be reused on restart.

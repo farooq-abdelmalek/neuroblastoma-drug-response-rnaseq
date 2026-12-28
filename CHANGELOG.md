@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record four Salmon timing trials and add resumable, serial quantification for both alternative fragment lengths. The primary 150 bp results remain unchanged.
+
 - Archive the 16 omission checks and illustrate KLF5 sensitivity in Figure 18. Add an isolated Salmon timing comparison at four and eight threads.
 
 - Add a Phase 10 full-model reproduction check, 16 sequential library omissions and an audit of sign changes, shifts, rank correlations and unavailable estimates.

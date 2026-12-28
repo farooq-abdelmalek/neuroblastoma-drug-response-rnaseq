@@ -1,0 +1,261 @@
+{
+  "status": "timing_only",
+  "source": {
+    "run": "SRR6127388",
+    "gsm": "GSM2802847",
+    "lane": "1",
+    "hours": "4",
+    "drug": "HCI2509",
+    "reads": 19652946,
+    "fastq_sha256": "0572c8be0c50491fc7eebc7b4146ad603dd66fce6edd592a633776ea243ac843",
+    "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+    "salmon": {
+      "tag": "1.12.0--h017bda4_1",
+      "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+    },
+    "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+    "args": [
+      "quant",
+      "-i",
+      "/inputs/idx",
+      "-l",
+      "A",
+      "-r",
+      "/inputs/SRR6127388.fastq.gz",
+      "-o",
+      "out",
+      "-p",
+      "4",
+      "--fldMean",
+      "150",
+      "--fldSD",
+      "20",
+      "--validateMappings"
+    ],
+    "nextflow": "26.04.9",
+    "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+    "revision": "0995e59af7e8bce073360bbd42bf36b3db421c1b"
+  },
+  "prefix_reads": 2000000,
+  "prefix_sha256": "264f9e702cfa2be4c7aac597bb98536b7e489e0b977d3d37098e4570108139c4",
+  "wsl_cpus": 12,
+  "docker_cpus": 12,
+  "started": "2026-12-28T14:41:47.421182+00:00",
+  "trials": [
+    {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "/inputs/idx",
+        "-l",
+        "A",
+        "-r",
+        "/inputs/SRR6127388.fastq.gz",
+        "-o",
+        "out",
+        "-p",
+        "4",
+        "--fldMean",
+        "140",
+        "--fldSD",
+        "20",
+        "--validateMappings"
+      ],
+      "max_observed_scratch": 32950331,
+      "seconds": 111.21,
+      "exit_code": 0,
+      "oom_killed": false,
+      "peak_bytes": 3135320064,
+      "cpu_quota": 4,
+      "cpu_usec": 386500813,
+      "mapping": {
+        "processed": 2000000,
+        "mapped": 1863641,
+        "mapped_percent": 93.1821,
+        "decoy": 4510,
+        "remaining": 131849,
+        "inferred": "U",
+        "compatible": 1863641,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5019128421869058,
+        "format_counts": {
+          "SF": 1006926,
+          "SR": 999251
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 42618,
+        "sum_TPM": 1000000.00004,
+        "sum_NumReads": 1863640.915
+      }
+    },
+    {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "/inputs/idx",
+        "-l",
+        "A",
+        "-r",
+        "/inputs/SRR6127388.fastq.gz",
+        "-o",
+        "out",
+        "-p",
+        "8",
+        "--fldMean",
+        "140",
+        "--fldSD",
+        "20",
+        "--validateMappings"
+      ],
+      "max_observed_scratch": 32948390,
+      "seconds": 97.22,
+      "exit_code": 0,
+      "oom_killed": false,
+      "peak_bytes": 3254005760,
+      "cpu_quota": 8,
+      "cpu_usec": 604308201,
+      "mapping": {
+        "processed": 2000000,
+        "mapped": 1863641,
+        "mapped_percent": 93.1821,
+        "decoy": 4510,
+        "remaining": 131849,
+        "inferred": "U",
+        "compatible": 1863641,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5019128421869058,
+        "format_counts": {
+          "SF": 1006926,
+          "SR": 999251
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 42623,
+        "sum_TPM": 999999.99997,
+        "sum_NumReads": 1863640.934
+      }
+    },
+    {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "/inputs/idx",
+        "-l",
+        "A",
+        "-r",
+        "/inputs/SRR6127388.fastq.gz",
+        "-o",
+        "out",
+        "-p",
+        "8",
+        "--fldMean",
+        "140",
+        "--fldSD",
+        "20",
+        "--validateMappings"
+      ],
+      "max_observed_scratch": 32949159,
+      "seconds": 138.82,
+      "exit_code": 0,
+      "oom_killed": false,
+      "peak_bytes": 3248844800,
+      "cpu_quota": 8,
+      "cpu_usec": 679602709,
+      "mapping": {
+        "processed": 2000000,
+        "mapped": 1863641,
+        "mapped_percent": 93.1821,
+        "decoy": 4510,
+        "remaining": 131849,
+        "inferred": "U",
+        "compatible": 1863641,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5019128421869058,
+        "format_counts": {
+          "SF": 1006926,
+          "SR": 999251
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 42616,
+        "sum_TPM": 999999.99995,
+        "sum_NumReads": 1863640.928
+      }
+    },
+    {
+      "command": [
+        "salmon",
+        "quant",
+        "-i",
+        "/inputs/idx",
+        "-l",
+        "A",
+        "-r",
+        "/inputs/SRR6127388.fastq.gz",
+        "-o",
+        "out",
+        "-p",
+        "4",
+        "--fldMean",
+        "140",
+        "--fldSD",
+        "20",
+        "--validateMappings"
+      ],
+      "max_observed_scratch": 32951197,
+      "seconds": 142.65,
+      "exit_code": 0,
+      "oom_killed": false,
+      "peak_bytes": 3108888576,
+      "cpu_quota": 4,
+      "cpu_usec": 496825992,
+      "mapping": {
+        "processed": 2000000,
+        "mapped": 1863641,
+        "mapped_percent": 93.1821,
+        "decoy": 4510,
+        "remaining": 131849,
+        "inferred": "U",
+        "compatible": 1863641,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5019128421869058,
+        "format_counts": {
+          "SF": 1006926,
+          "SR": 999251
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 42606,
+        "sum_TPM": 999999.99995,
+        "sum_NumReads": 1863640.93
+      }
+    }
+  ],
+  "summary": {
+    "speedup_4_over_8": 1.0754956786985257,
+    "paired_ratios": [
+      1.1439004320098745,
+      1.027589684483504
+    ],
+    "mean_cpus_by_trial": [
+      3.4754141983634566,
+      6.21588357333882,
+      4.895567706382366,
+      3.482832050473186
+    ],
+    "peak_gib": 3.030529022216797,
+    "mapped_count_range": [
+      1863641,
+      1863641
+    ]
+  },
+  "finished": "2026-12-28T14:50:01.804500+00:00"
+}

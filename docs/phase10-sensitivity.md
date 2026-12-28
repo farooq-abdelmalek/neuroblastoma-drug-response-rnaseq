@@ -55,3 +55,29 @@ The primary Salmon tasks took 11,794.94 seconds in total. At that rate the 32 al
 Run `python3 scripts/benchmark_threads.py /path/to/new-report.json` in Ubuntu with the Phase 7 environment. The trial verifies the source FASTQ, transcript map and index, then compresses the first 2,000,000 reads of SRR6127388 once. It uses this same subset with a 140 bp mean and 20 bp SD in four sequential containers. Both the [Docker CPU quota](https://docs.docker.com/engine/containers/resource_constraints/#cpu) and [Salmon thread count](https://salmon.readthedocs.io/en/stable/salmon.html#using-salmon) follow the order 4, 8, 8, 4. Each trial has an 8 GiB limit and 360 seconds. Input mounts are read-only. Temporary outputs are discarded after checking read accounting, library type and transcript estimates.
 
 Compare both pairs and divide total four-thread seconds by total eight-thread seconds for the speedup. CPU usage divided by elapsed time estimates the mean number of logical CPUs used. Inspect read totals, peak memory and whether both pairs agree. Index loading and output writing take a larger share of a short trial. Confirm throughput on the first complete alternative library before extrapolating. The prefix is for timing only. Production defaults stay unchanged.
+
+### Thread comparison
+
+The [timing report](../metadata/quantification/threads.json) records the first two million reads of SRR6127388 at 140 bp. Both Docker and Ubuntu exposed 12 logical CPUs.
+
+| Threads | Trial times (s) | Mean elapsed (s) | Mean CPU time (s) | Peak (GiB) |
+|---|---|---|---|---|
+| 4 | 111.21, 142.65 | 126.93 | 441.66 | 2.92 |
+| 8 | 97.22, 138.82 | 118.02 | 641.96 | 3.03 |
+
+Eight threads reduced elapsed time by 7.02% while using 45.35% more CPU time. The adjacent pairs saved 12.58% and 2.68%. Both configurations slowed during the trial. A short subset cannot establish the sustained speedup or the reason for the slowdown. All trials mapped 1,863,641 reads, with 42,606 to 42,623 positive transcript estimates. Timing runs cannot establish transcript-level equivalence.
+
+### Quantify the alternative means
+
+Use the [Phase 7 environment](phase7-batch.md) and a clean checkout. Each invocation accepts a mean and optionally a maximum number of new libraries (1–16). The following commands run each condition separately.
+
+```bash
+bash scripts/fragment_quant.sh 140
+bash scripts/fragment_quant.sh 190
+```
+
+For a shorter session, append a limit such as `140 2` in place of `140`. Rerun at the same revision to resume. The [workflow](../fragment_quant.nf) runs one container at a time with four threads, 8 GiB, no extra swap and a 30-minute cap per library. Each new job requires at least 36 GiB available in Ubuntu and on the backing Windows drive. The two sets of outputs should occupy roughly 1 GiB combined based on the primary run, excluding temporary files and virtual disk overhead.
+
+The [controller](../scripts/fragment_quant.py) compares each recipe against its Phase 7 equivalent and changes only the fragment mean in the Salmon command. It verifies source hashes, the index, the transcript map, the [recorded Salmon options](https://salmon.readthedocs.io/en/stable/file_formats.html#command-information-file), strand, transcript IDs and read totals. It installs verified folders under `../results/GSE104526/quant_fld140/` or `quant_fld190/` on the same filesystem. An interrupted library starts again. Reuse requires matching output hashes and verification of the full checkpoint. Keep the primary results and all inputs intact.
+
+Each summary records cumulative Salmon runtime and mapping differences against the primary. Review each set of 16 outputs before gene-level import and refitting. These commands produce no new gene-level tests.
