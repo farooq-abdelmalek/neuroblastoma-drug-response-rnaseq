@@ -50,6 +50,8 @@ The MA plots show that the direction varies with mean expression. Across all fit
 
 Figures 14 and 15 show genes with adjusted values for each comparison. Estimates beyond ±4 are placed on the edges. Figure 15 compresses the vertical spacing using log(1 + y), where y is −log10 adjusted p. Values above 200 appear at the top. Numerical zeros arise from finite precision.
 
+The rings in Figure 15 identify the largest absolute Wald statistic among discoveries in each direction per panel. Versioned gene IDs break ties. The numbers next to the selected genes report unshrunken log2 effects. This rule uses the original statistics even where the plotted points reach the upper edge.
+
 ## Model checks and limits
 
 The [workflow](phase9-differential.md) fit a lane-adjusted model with five coefficients and 11 residual degrees of freedom. The dispersion trend was parametric. All fits converged without retry. All apeglm summaries were usable. An independent Python audit reconstructed the design and contrast weights, checked the Wald tests and intervals, recalculated both BH corrections and matched the normalized profiles to Phase 8. This verifies the reported calculations without fitting a second model.

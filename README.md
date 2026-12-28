@@ -14,6 +14,8 @@ The HCI-2509 to DMSO expression ratio changed between 4 and 24 hours for **6,294
 
 ![Six examples of time-specific effects and interaction estimates with pointwise confidence intervals.](docs/figures/interaction-effects.png)
 
+Explore the [MA plots](docs/figures/de-ma.png), [volcano plots](docs/figures/de-volcano.png) and [gene expression heatmap](docs/figures/de-heatmap.png). The [figure guide](docs/figures/README.md) explains the scales, colors and commands for all 17 figures.
+
 The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple testing, influence checks and [full tables](metadata/de/). These estimates measure relative expression in NGP cells. Sensitivity checks remain pending, especially for KLF5. The [Reactome mapping](metadata/reactome/README.md) was frozen before the [gene tests](docs/phase9-differential.md). No pathways have been tested.
 
 ## Study workflow

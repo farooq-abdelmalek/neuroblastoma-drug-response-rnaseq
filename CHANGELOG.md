@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refine ten QC and expression figures, document the analytical palette and label reproducibly selected genes on the volcano plots. The underlying estimates and tests are unchanged.
+
 - Archive and verify 17,845 gene results, report 6,294 interactions, flag KLF5 for sensitivity checks and add Figures 13-17.
 
 - Freeze Reactome 98 and add the lane-adjusted DESeq2 interaction workflow, pooled secondary tests and separate apeglm display estimates.

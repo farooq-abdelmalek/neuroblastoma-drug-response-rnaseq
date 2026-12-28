@@ -16,7 +16,7 @@ Run these commands from the repository root. The published PNGs are checked in, 
 | [10 / Sample PCA](sample-pca.png) | [Blind PCA scores and variances](../../metadata/gene_qc/review.json) | `python3 scripts/plot_gene_qc.py` |
 | [11 / Sample correlation](sample-correlation.png) | [Pearson matrix](../../metadata/gene_qc/review.json) | Same command as 10 |
 | [12 / Gene composition](gene-composition.png) | [Sample summaries](../../metadata/gene_qc/review.json) | Same command as 10 |
-| [13 / Time-specific effects](interaction-effects.png) | [Audited gene estimates](../../metadata/de/), [selection and interpretation](../phase9-review.md) | `python3 scripts/plot_de.py`
+| [13 / Time-specific effects](interaction-effects.png) | [Audited gene estimates](../../metadata/de/), [selection and interpretation](../phase9-review.md) | `python3 scripts/plot_de.py` |
 | [14 / Mean abundance](de-ma.png) | Three Wald tables | Same command as 13 |
 | [15 / Effect and evidence](de-volcano.png) | Three Wald tables | Same command as 13 |
 | [16 / Dispersion and influence](de-diagnostics.png) | Diagnostics, normalized counts and design | Same command as 13 |
@@ -24,11 +24,23 @@ Run these commands from the repository root. The published PNGs are checked in, 
 
 Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-17, and base R with grid (tested with 4.6.1) for figure 02. Figures 01 and 09-17 use the primary results and require a Git checkout. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
 
+## Reading the analytical figures
+
+| Figures | Encoding |
+|---|---|
+| 02, 09, 10, 12 | Petrol blue marks HCI-2509 and charcoal marks DMSO. Filled symbols indicate lane 1 and open symbols indicate lane 2. In the PCA, circles indicate 4 h and squares indicate 24 h. |
+| 11 | A continuous pale-to-dark blue scale covers Pearson correlations from 0.970 to 0.996. Slashes mark the diagonal. |
+| 13 | Open charcoal circles show the effect at 4 h and filled blue squares show the effect at 24 h. Read the interaction and its interval on the right. |
+| 14, 15 | Among discoveries, blue indicates a negative estimate and terracotta a positive estimate. Gray marks adjusted p > 0.05. The interaction describes how the drug-to-control ratio changed. The other panels compare treatment with control at each time. |
+| 16 | Terracotta rings flag genes above the Cook’s distance threshold. The asterisk marks the most influential KLF5 observation. |
+| 17 | Blue and terracotta indicate lower and higher expression relative to the gene’s own mean on the log scale. Ivory marks zero. The scale saturates at ±2 standard deviations. |
+
 ## Conventions for future figures
 
 - Start with a scientific question or measurement. State the denominator, units and whether data are observed, simulated or planned. Update the workflow labels when milestones change.
 - Use a 2,160 px canvas width, 96 px margins, an asymmetric grid and thin divider rules. Keep the series name, section, accession and figure number in the running header.
 - Use a classical bold serif for titles and key numbers, a sans serif for labels such as A / and B /, and tabular monospace figures for aligned measurements.
-- Use alabaster `#F4F2ED`, charcoal `#1A1A1A` and neutral grays. Reserve forest sage `#2D6A4F` for the winning performance value in a defined model comparison. Without a winner, stay monochrome. Preserve an explicit text label or shape distinction.
+- Use alabaster `#F4F2ED`, charcoal `#1A1A1A` and neutral grays. Keep workflow diagrams monochrome and reserve forest sage `#2D6A4F` for the best performance value in a defined model comparison.
+- Use petrol blue `#326681`, terracotta `#B85C43`, ivory `#FAF8F3` and neutral gray `#B8B8B2` for analytical plots. Give each color one meaning within a figure and label it explicitly. Use an 82 px maximum title size on dense figures.
 - Use filled markers for lane 1 and open markers for lane 2. In Figure 10, circles indicate 4 h and squares indicate 24 h. Avoid relying on color to show significance, treatment or completion.
 - Reuse [the Python layout](../../scripts/figure_style.py) or [the R template](../../scripts/plot_qc.R). Check the rendered result at README width and retain a reproducible script with each figure.
