@@ -26,3 +26,4 @@ metadata/gene_qc/review.json -text
 metadata/reactome/v98_human.tsv.gz -text
 metadata/de/*.xz -text
 metadata/de/receipt.json -text
+metadata/omission/* -text

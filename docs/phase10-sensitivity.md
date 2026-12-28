@@ -32,8 +32,26 @@ Of 17,845 retained genes, 635 have positive counts in only one library. None is 
 
 The wrapper creates a fresh directory under `../results/GSE104526/omissions/`. Each run folder names the omitted sample. The three stability TSVs, per-fit results, normalization records, software versions, trace and summary are included in `review.zip`. Only a reconciled run produces that archive. Use the per-fit status and empty-group columns to distinguish a failed fit, an all-zero gene, an uninformative comparison and a filtered decision. The aggregated unavailable count includes the first three cases. Original effect availability is shown in the baseline column.
 
-## B / How much does assumed fragment length matter?
+### Phase 10A results
+
+The full model reproduced Phase 9. The 16 refits had no unresolved convergence failures. Among the 6,294 original interaction discoveries, 6,292 (99.97%) kept the same sign in all 16 fits. A smaller group of 5,272 (83.76%) met the adjusted P threshold of 0.05 in every fit. Losing a discovery call can reflect lower precision, renewed filtering or a change in the estimate. These overlapping fits cannot serve as independent replication or define a new discovery list.
+
+![Omission checks and KLF5](figures/omission-stability.png)
+
+- **KLF5** stayed negative. Removing SRR6127400 moved the log2 interaction from −2.296 to −0.372 (adjusted P = 0.542 in that refit). Treat the magnitude as sensitive to one observation. Retain the library.
+- **ENSG00000196826.7** reversed from −21.136 to +0.090 without SRR6127399. Both treated groups then had zero counts and the standard error was 6.04. A weak estimate near zero gives little support for a positive interaction.
+- **H3C15** lacked a comparable interaction without SRR6127397 because both 4 h groups then had zero counts.
+
+The [archive](../metadata/omission/) contains one compressed stability table per contrast, the original receipt and the number of genes called in 0 through 16 refits. The [review script](../scripts/review_omission.py) checks the original export with `python3 scripts/review_omission.py /path/to/review.zip`. Rebuilding from a new workflow execution creates a new receipt with its own timestamps and hashes.
+
+## B and C / How much does assumed fragment length matter?
 
 All 16 primary runs used the [Salmon single-end prior](https://salmon.readthedocs.io/en/stable/salmon.html#fldmean) with mean 150 bp and SD 20 bp. The planned alternatives are 140 and 190 bp, both at SD 20 bp. Keep the same FASTQs, index, image, mapping options, annotation and processing order. Reimport the two sets of estimates, recalculate effective lengths and fit the same model. Keep the original gene IDs for comparison, reporting gains, losses and unavailable estimates explicitly.
 
 The primary Salmon tasks took 11,794.94 seconds in total. At that rate the 32 alternative quantifications would take about 6 h 33 min before validation, import and fitting. This is a projection. The omission command does not start those jobs. Keep the raw reads, reference index and primary results.
+
+### Optional timing trial before full runs
+
+Run `python3 scripts/benchmark_threads.py /path/to/new-report.json` in Ubuntu with the Phase 7 environment. The trial verifies the source FASTQ, transcript map and index, then compresses the first 2,000,000 reads of SRR6127388 once. It uses this same subset with a 140 bp mean and 20 bp SD in four sequential containers. Both the [Docker CPU quota](https://docs.docker.com/engine/containers/resource_constraints/#cpu) and [Salmon thread count](https://salmon.readthedocs.io/en/stable/salmon.html#using-salmon) follow the order 4, 8, 8, 4. Each trial has an 8 GiB limit and 360 seconds. Input mounts are read-only. Temporary outputs are discarded after checking read accounting, library type and transcript estimates.
+
+Compare both pairs and divide total four-thread seconds by total eight-thread seconds for the speedup. CPU usage divided by elapsed time estimates the mean number of logical CPUs used. Inspect read totals, peak memory and whether both pairs agree. Index loading and output writing take a larger share of a short trial. Confirm throughput on the first complete alternative library before extrapolating. The prefix is for timing only. Production defaults stay unchanged.

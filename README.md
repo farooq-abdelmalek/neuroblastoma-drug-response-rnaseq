@@ -16,11 +16,13 @@ The HCI-2509 to DMSO expression ratio changed between 4 and 24 hours for **6,294
 
 Explore the [MA plots](docs/figures/de-ma.png), [volcano plots](docs/figures/de-volcano.png) and [gene expression heatmap](docs/figures/de-heatmap.png). The [figure guide](docs/figures/README.md) explains the scales, colors and commands for all 17 figures.
 
-The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple testing, influence checks and [full tables](metadata/de/). These estimates measure relative expression in NGP cells. Sensitivity checks remain pending, especially for KLF5. The [Reactome mapping](metadata/reactome/README.md) was frozen before the [gene tests](docs/phase9-differential.md). No pathways have been tested.
+The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple testing, influence checks and [full tables](metadata/de/). These estimates measure relative expression in NGP cells. The [Reactome mapping](metadata/reactome/README.md) was frozen before the [gene tests](docs/phase9-differential.md). No pathways have been tested.
 
 ## Sensitivity analysis
 
-The [leave-one-out workflow](docs/phase10-sensitivity.md) checks the fitted response after omitting each library in turn. It first requires the full model to reproduce the Phase 9 estimates. The two alternative single-end fragment lengths are a separate analysis. Results are pending.
+In [16 leave-one-out fits](docs/phase10-sensitivity.md), 6,292 of the 6,294 original interaction discoveries retained their sign in every fit. Only 5,272 met the adjusted P threshold in every fit. The magnitude of the KLF5 interaction depended strongly on one library. All libraries remain in the primary analysis. Fragment-length sensitivity remains open.
+
+![Interaction stability and KLF5 estimates after each library omission](docs/figures/omission-stability.png)
 
 ## Study workflow
 

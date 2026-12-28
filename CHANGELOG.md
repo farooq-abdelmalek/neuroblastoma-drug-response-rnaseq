@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Archive the 16 omission checks and illustrate KLF5 sensitivity in Figure 18. Add an isolated Salmon timing comparison at four and eight threads.
+
 - Add a Phase 10 full-model reproduction check, 16 sequential library omissions and an audit of sign changes, shifts, rank correlations and unavailable estimates.
 
 - Refine ten QC and expression figures, document the analytical palette and label reproducibly selected genes on the volcano plots. The underlying estimates and tests are unchanged.

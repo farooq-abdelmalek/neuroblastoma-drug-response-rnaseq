@@ -27,7 +27,7 @@ class FigureIdentity(unittest.TestCase):
         from figure_style import ROOT, BLUE, RUST, PAPER, INK
         for name in ['lane-qc','quantification-qc','sample-pca','sample-correlation',
                      'gene-composition','interaction-effects','de-ma','de-volcano',
-                     'de-diagnostics','de-heatmap']:
+                     'de-diagnostics','de-heatmap','omission-stability']:
             with self.subTest(name=name), Image.open(ROOT/'docs/figures'/(name+'.png')) as im:
                 self.assertEqual(im.width,2160)
                 self.assertEqual(im.convert('RGB').getpixel((0,0)),ImageColor.getrgb(PAPER))

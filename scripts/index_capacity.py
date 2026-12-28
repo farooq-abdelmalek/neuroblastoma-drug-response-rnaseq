@@ -63,7 +63,7 @@ def prepare(work, report):
                   decoys=len(both),probe_reads=len(reads),probe_sha256=core.hash_file(work/'probe.fq','sha256'))
 
 
-def create_command(work,args,readonly=()):
+def create_command(work,args,readonly=(),*,benchmark_threads=None):
     mounts=[]
     for source,target in readonly:
         require(source.is_absolute() and source.resolve(strict=True)==source and ',' not in str(source)
@@ -72,24 +72,29 @@ def create_command(work,args,readonly=()):
         mounts.extend(['--mount',f'type=bind,src={source},dst={target},readonly'])
     setup = pilot.SALMON_RUNTIME.read_text(encoding='ascii')
     shell = (setup+'\nstatus=0\n"$@" || status=$?\n'
-             'if test -r /sys/fs/cgroup/memory.peak; then echo PEAK=$(cat /sys/fs/cgroup/memory.peak); fi\n'
-             'exit "$status"')
-    return ['docker','create','--pull=never','--network','none','--cpus=4','--memory=8g',
+             'if test -r /sys/fs/cgroup/memory.peak; then echo PEAK=$(cat /sys/fs/cgroup/memory.peak); fi\n')
+    if benchmark_threads is not None:
+        require(benchmark_threads in (4,8) and args[0]=='quant' and args.count('-p')==1
+                and args[args.index('-p')+1]==str(benchmark_threads), 'Mismatched benchmark threads')
+        shell += 'cat /sys/fs/cgroup/cpu.stat\n'
+    shell += 'exit "$status"'
+    return ['docker','create','--pull=never','--network','none',f'--cpus={benchmark_threads or 4}','--memory=8g',
             '--memory-swap=8g','--user',f'{os.getuid()}:{os.getgid()}','-e','HOME=/tmp',
             *mounts,'-v',f'{work}:/pilot','-w','/pilot',pilot.IMAGES['salmon']['image'],
             'sh','-ec',shell,'runner','salmon',*args]
 
 
-def bounded(work,step,args,report,deadline,*,readonly=(),scratch=SCRATCH):
+def bounded(work,step,args,report,deadline,*,readonly=(),scratch=SCRATCH,benchmark_threads=None):
     require(space(work)>32*GIB and time.monotonic()<deadline,'Insufficient remaining budget')
-    cid=subprocess.check_output(create_command(work,args,readonly),text=True,timeout=45).strip()
+    cmd=create_command(work,args,readonly,benchmark_threads=benchmark_threads)
+    cid=subprocess.check_output(cmd,text=True,timeout=45).strip()
     require(re.fullmatch('[a-f0-9]{64}',cid),'Unexpected container ID')
     record=dict(command=['salmon',*args],max_observed_scratch=0)
     report['steps'][step]=record
     log=work/(step+'.log')
     start=time.monotonic()
     child=None
-    print(f'{step}: up to 4 CPUs and 8 GiB. {max(0,deadline-start):.0f} seconds left.',flush=True)
+    print(f'{step}: up to {benchmark_threads or 4} CPUs and 8 GiB. {max(0,deadline-start):.0f} seconds left.',flush=True)
     try:
         with log.open('wb') as stream:
             child=subprocess.Popen(['docker','start','-a',cid],stdout=stream,stderr=subprocess.STDOUT)
@@ -119,6 +124,9 @@ def bounded(work,step,args,report,deadline,*,readonly=(),scratch=SCRATCH):
         record.update(seconds=round(time.monotonic()-start,2),exit_code=state['ExitCode'],
                       oom_killed=state['OOMKilled'],peak_bytes=int(peak[1]) if peak else None,
                       max_observed_scratch=max(record['max_observed_scratch'],size(work)))
+        if benchmark_threads is not None:
+            usage=re.search(r'(?m)^usage_usec (\d+)',tail)
+            record.update(cpu_quota=benchmark_threads, cpu_usec=int(usage[1]) if usage else None)
         print(json.dumps(record),flush=True)
         if ('stop' in record or child.returncode or state['ExitCode'] or
                 state['Status']!='exited' or state['OOMKilled']):

@@ -21,6 +21,7 @@ Run these commands from the repository root. The published PNGs are checked in, 
 | [15 / Effect and evidence](de-volcano.png) | Three Wald tables | Same command as 13 |
 | [16 / Dispersion and influence](de-diagnostics.png) | Diagnostics, normalized counts and design | Same command as 13 |
 | [17 / Gene profiles](de-heatmap.png) | Normalized counts, interaction estimates, apeglm results and lanes | Same command as 13 |
+| [18 / Library omissions](omission-stability.png) | [Omission statistics and retention counts](../../metadata/omission/) | `python3 scripts/plot_omission.py` |
 
 Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-17, and base R with grid (tested with 4.6.1) for figure 02. Figures 01 and 09-17 use the primary results and require a Git checkout. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
 
