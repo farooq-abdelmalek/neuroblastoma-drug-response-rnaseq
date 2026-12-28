@@ -28,6 +28,10 @@ The [gene-level workflow](docs/phase8-gene-qc.md) retained 17,845 protein-coding
 
 The [sample review](docs/phase8-review.md) examines [replicate correlations](docs/figures/sample-correlation.png), [expression concentration](docs/figures/gene-composition.png) and the evidence for retaining the lane adjustment.
 
+## Differential expression
+
+The [Phase 9 workflow](docs/phase9-differential.md) tests the change in the drug-to-vehicle ratio between 4 h and 24 h. The two time-specific tests share a separate correction. The [Reactome mapping](metadata/reactome/README.md) was frozen before gene testing. Study results await execution and review.
+
 ## What the raw reads show
 
 ![QC of all 16 libraries. Each group includes two libraries on each lane. Tile quality deficits are larger on lane 1, while two treated 24-hour libraries on lane 2 exceed 50% estimated duplication.](docs/figures/lane-qc.png)

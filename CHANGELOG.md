@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Freeze Reactome 98 and add the lane-adjusted DESeq2 interaction workflow, pooled secondary tests and separate apeglm display estimates.
+
 - Audit gene-level sample profiles and retain all 16 libraries. Add Figures 10–12 and update the workflow.
 
 - Add a two-step Nextflow workflow for gene-level import and blind sample QC. Verify all 16 Salmon estimates and preserve the complete gene summaries.
