@@ -77,3 +77,7 @@ On 28 December 2026 the owner approved Phase 8 at `1c15ae4` and authorized Phase
 Each lane-by-time-by-treatment cell has two observations. DESeq2 requires at least three identical design rows for automatic Cook's screening. Leave the native rule enabled, disable count replacement and report an additional diagnostic across all 16 columns at the conventional 99th percentile of F(5,11). This flag changes neither p-values nor membership of the testing families. Preserve the planned one-library omissions. Withhold biological interpretation of any interaction with both arms zero at either time.
 
 Retain all 16 libraries and the original 6,294 interaction discoveries after the [Phase 9 review](phase9-review.md). Flag KLF5 for the planned omission analysis. Keep filtered decisions missing and use the shrunken effects only for display and ranking. Sensitivity and pathway analyses remain pending.
+
+## Phase 10 | Sensitivity analysis
+
+Freeze the original Phase 9 decisions and unshrunken effects. Compare shared informative estimates even if independent filtering changes. Report an opposite sign only for two nonzero effects with different signs. Record an unavailable estimate separately when a whole time point has no counts. The [sensitivity protocol](phase10-sensitivity.md) documents the two checks and the limits of interpretation.

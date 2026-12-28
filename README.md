@@ -18,6 +18,10 @@ Explore the [MA plots](docs/figures/de-ma.png), [volcano plots](docs/figures/de-
 
 The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple testing, influence checks and [full tables](metadata/de/). These estimates measure relative expression in NGP cells. Sensitivity checks remain pending, especially for KLF5. The [Reactome mapping](metadata/reactome/README.md) was frozen before the [gene tests](docs/phase9-differential.md). No pathways have been tested.
 
+## Sensitivity analysis
+
+The [leave-one-out workflow](docs/phase10-sensitivity.md) checks the fitted response after omitting each library in turn. It first requires the full model to reproduce the Phase 9 estimates. The two alternative single-end fragment lengths are a separate analysis. Results are pending.
+
 ## Study workflow
 
 ![Four groups of four libraries, each split evenly across two lanes. Quantification and gene-level QC are complete. Interaction tests are complete. Pathway analysis is planned.](docs/figures/workflow.png)
