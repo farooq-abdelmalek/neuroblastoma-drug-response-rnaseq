@@ -87,11 +87,11 @@ def main():
     p.draw.polygon([(1423,877),(1447,877),(1435,896)],fill=INK)
     p.line(808,923,2064,923)
     t(808, 981, 'D /   DOWNSTREAM ANALYSIS', 29, 'bold')
-    t(2064, 981, '01-02 COMPLETE   /   03-04 PLANNED', 29, 'mono', GRAY, 'r')
+    t(2064, 981, '01-03 COMPLETE   /   04 PLANNED', 29, 'mono', GRAY, 'r')
     for i, (tool, action) in enumerate([
             ('Salmon', f'Quantified all {len(primary)} libraries'),
             ('tximport', 'Imported genes for DESeq2 sample QC'),
-            ('DESeq2', 'Test the drug × time interaction'),
+            ('DESeq2', 'Tested the drug × time interaction'),
             ('fgsea', 'Explore pathways using ranked genes')]):
         y=1066+84*i
         t(808, y, f'{i+1:02}', 30, 'mono', GRAY)

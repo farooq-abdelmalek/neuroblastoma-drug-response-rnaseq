@@ -16,8 +16,13 @@ Run these commands from the repository root. The published PNGs are checked in, 
 | [10 / Sample PCA](sample-pca.png) | [Blind PCA scores and variances](../../metadata/gene_qc/review.json) | `python3 scripts/plot_gene_qc.py` |
 | [11 / Sample correlation](sample-correlation.png) | [Pearson matrix](../../metadata/gene_qc/review.json) | Same command as 10 |
 | [12 / Gene composition](gene-composition.png) | [Sample summaries](../../metadata/gene_qc/review.json) | Same command as 10 |
+| [13 / Time-specific effects](interaction-effects.png) | [Audited gene estimates](../../metadata/de/), [selection and interpretation](../phase9-review.md) | `python3 scripts/plot_de.py`
+| [14 / Mean abundance](de-ma.png) | Three Wald tables | Same command as 13 |
+| [15 / Effect and evidence](de-volcano.png) | Three Wald tables | Same command as 13 |
+| [16 / Dispersion and influence](de-diagnostics.png) | Diagnostics, normalized counts and design | Same command as 13 |
+| [17 / Gene profiles](de-heatmap.png) | Normalized counts, interaction estimates, apeglm results and lanes | Same command as 13 |
 
-Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-12, and base R with grid (tested with 4.6.1) for figure 02. Figures 01 and 09-12 use the primary results and require a Git checkout. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
+Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-17, and base R with grid (tested with 4.6.1) for figure 02. Figures 01 and 09-17 use the primary results and require a Git checkout. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
 
 ## Conventions for future figures
 

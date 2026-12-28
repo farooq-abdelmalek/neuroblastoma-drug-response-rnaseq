@@ -6,13 +6,21 @@ An incremental, reproducible bulk RNA-seq project using public data from [GSE104
 
 Which protein-coding genes exhibit different drug-versus-vehicle expression ratios after 4 and 24 hours of exposure to HCI-2509 in MYCN-amplified NGP neuroblastoma cells?
 
-The design includes 16 reported biological samples, four in each time-by-treatment group. The primary estimand is the log2 drug-by-time interaction. The approved [statistical analysis plan](docs/statistical-analysis-plan.md) defines the tests, sensitivity analyses and interpretation limits. Its crossed-block rule applies. The [Phase 5 review](docs/phase5-review.md) records the verified sequencing lanes and the planned model `~ lane + time * drug`.
+The design includes 16 reported biological samples, four in each time-by-treatment group. The primary estimand is the log2 drug-by-time interaction. The approved [statistical analysis plan](docs/statistical-analysis-plan.md) defines the tests, sensitivity analyses and interpretation limits. Its crossed-block rule applies. The [Phase 5 review](docs/phase5-review.md) records the verified sequencing lanes and the fitted model `~ lane + time * drug`.
+
+## Differential expression
+
+The HCI-2509 to DMSO expression ratio changed between 4 and 24 hours for **6,294 genes** at a 5% false discovery rate. After adjustment for sequencing lane, the estimated ratio increased for 3,153 genes and decreased for 3,141. For example, MYCN expression in treated cells was 81% of control at 4 h and 59% at 24 h.
+
+![Six examples of time-specific effects and interaction estimates with pointwise confidence intervals.](docs/figures/interaction-effects.png)
+
+The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple testing, influence checks and [full tables](metadata/de/). These estimates measure relative expression in NGP cells. Sensitivity checks remain pending, especially for KLF5. The [Reactome mapping](metadata/reactome/README.md) was frozen before the [gene tests](docs/phase9-differential.md). No pathways have been tested.
 
 ## Study workflow
 
-![Four groups of four libraries, each split evenly across two lanes. Quantification and gene-level QC are complete. Interaction tests and pathway analysis are planned.](docs/figures/workflow.png)
+![Four groups of four libraries, each split evenly across two lanes. Quantification and gene-level QC are complete. Interaction tests are complete. Pathway analysis is planned.](docs/figures/workflow.png)
 
-The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. The [pilot](docs/phase7-pilot.md) and [batch](docs/phase7-batch.md) quantified all 16 libraries. Treatment comparisons remain planned.
+The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. The [pilot](docs/phase7-pilot.md) and [batch](docs/phase7-batch.md) quantified all 16 libraries.
 
 ## Primary quantification
 
@@ -22,15 +30,11 @@ Salmon mapped 92.93% of reads to transcripts. The top 100 transcripts in each li
 
 ## Gene-level sample QC
 
-The [gene-level workflow](docs/phase8-gene-qc.md) retained 17,845 protein-coding genes with positive counts in at least one library. All 16 libraries remain in the analysis. The treated libraries separate by time in PCA, while controls overlap. Testing the drug-by-time interaction remains a separate step.
+The [gene-level workflow](docs/phase8-gene-qc.md) retained 17,845 protein-coding genes with positive counts in at least one library. All 16 libraries remain in the analysis. The treated libraries separate by time in PCA, while controls overlap.
 
 ![PCA of 16 libraries with time, treatment and lane indicated.](docs/figures/sample-pca.png)
 
 The [sample review](docs/phase8-review.md) examines [replicate correlations](docs/figures/sample-correlation.png), [expression concentration](docs/figures/gene-composition.png) and the evidence for retaining the lane adjustment.
-
-## Differential expression
-
-The [Phase 9 workflow](docs/phase9-differential.md) tests the change in the drug-to-vehicle ratio between 4 h and 24 h. The two time-specific tests share a separate correction. The [Reactome mapping](metadata/reactome/README.md) was frozen before gene testing. Study results await execution and review.
 
 ## What the raw reads show
 

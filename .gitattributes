@@ -24,3 +24,5 @@ metadata/quantification/pilot.json -text
 metadata/quantification/primary.json -text
 metadata/gene_qc/review.json -text
 metadata/reactome/v98_human.tsv.gz -text
+metadata/de/*.xz -text
+metadata/de/receipt.json -text
