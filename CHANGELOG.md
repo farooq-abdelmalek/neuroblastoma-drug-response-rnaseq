@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verify both alternate Salmon cohorts. Add gene-level refits on the original gene set, with checks of effect direction, rank, missing estimates and adjusted decisions.
+
 - Record four Salmon timing trials and add resumable, serial quantification for both alternative fragment lengths. The primary 150 bp results remain unchanged.
 
 - Archive the 16 omission checks and illustrate KLF5 sensitivity in Figure 18. Add an isolated Salmon timing comparison at four and eight threads.

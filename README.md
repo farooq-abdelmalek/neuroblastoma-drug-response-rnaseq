@@ -20,7 +20,9 @@ The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple te
 
 ## Sensitivity analysis
 
-In [16 leave-one-out fits](docs/phase10-sensitivity.md), 6,292 of the 6,294 original interaction discoveries retained their sign in every fit. Only 5,272 met the adjusted P threshold in every fit. The magnitude of the KLF5 interaction depended strongly on one library. All libraries remain in the primary analysis. Fragment-length sensitivity remains open.
+In [16 leave-one-out fits](docs/phase10-sensitivity.md), 6,292 of the 6,294 original interaction discoveries retained their sign in every fit. Only 5,272 met the adjusted P threshold in every fit. The magnitude of the KLF5 interaction depended strongly on one library. All libraries remain in the primary analysis.
+
+All 16 libraries had identical mapping totals at assumed mean fragment lengths of 140, 150 and 190 bp. Transcript abundance estimates changed. The [gene-level sensitivity comparison](docs/phase10-sensitivity.md#compare-gene-level-effects) is pending.
 
 ![Interaction stability and KLF5 estimates after each library omission](docs/figures/omission-stability.png)
 

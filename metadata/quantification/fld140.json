@@ -1,0 +1,2114 @@
+{
+  "status": "quantified_pending_review",
+  "plan": {
+    "mean": 140,
+    "existing": [],
+    "jobs": [
+      "SRR6127388",
+      "SRR6127389",
+      "SRR6127390",
+      "SRR6127391",
+      "SRR6127392",
+      "SRR6127393",
+      "SRR6127394",
+      "SRR6127395",
+      "SRR6127396",
+      "SRR6127397",
+      "SRR6127398",
+      "SRR6127399",
+      "SRR6127400",
+      "SRR6127401",
+      "SRR6127402",
+      "SRR6127403"
+    ],
+    "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+  },
+  "primary_sha256": "0f6a2403964c280c1c105abfecaec5a3678edc984ca918fe41dc5aea3b961590",
+  "timing_sha256": "923e09da304ab64fe67d2798cb6e00499f091c1730986fa2c0b5ea0715d60dc4",
+  "reads": 340194313,
+  "seconds": 11996.49,
+  "mapped_delta_vs_primary": {
+    "SRR6127388": 0,
+    "SRR6127389": 0,
+    "SRR6127390": 0,
+    "SRR6127391": 0,
+    "SRR6127392": 0,
+    "SRR6127393": 0,
+    "SRR6127394": 0,
+    "SRR6127395": 0,
+    "SRR6127396": 0,
+    "SRR6127397": 0,
+    "SRR6127398": 0,
+    "SRR6127399": 0,
+    "SRR6127400": 0,
+    "SRR6127401": 0,
+    "SRR6127402": 0,
+    "SRR6127403": 0
+  },
+  "reports": {
+    "SRR6127388": {
+      "recipe": {
+        "run": "SRR6127388",
+        "gsm": "GSM2802847",
+        "lane": "1",
+        "hours": "4",
+        "drug": "HCI2509",
+        "reads": 19652946,
+        "fastq_sha256": "0572c8be0c50491fc7eebc7b4146ad603dd66fce6edd592a633776ea243ac843",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127388.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T16:14:13.270428+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127388.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33476645,
+          "seconds": 677.62,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3700690944
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "5efbab643cccfc04f202ef7173ddbc4fdd4922dca470668eb4818cad069272c6",
+        "aux_info/meta_info.json": "65742cf861f4421985237f6a3ee7a265144cdaebe5071d2ca8451f3b7d8bf6ce",
+        "lib_format_counts.json": "4abb41ac8c894adfe17fd6bdc0bbe7bbc3245fef6e3dfce812b92b869a80a293",
+        "cmd_info.json": "cf423f47d9b91fbf87845f04e79210496fb299eb0d25439872c2ff083cfc2d70"
+      },
+      "finished": "2026-12-28T16:25:31.174530+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 19652946,
+        "num_mapped": 18257485,
+        "num_decoy_fragments": 44073,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 92.89948183849891
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127388.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 18257485,
+        "num_assigned_fragments": 18257485,
+        "num_frags_with_concordant_consistent_mappings": 19659142,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5027545963094422,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 9883724,
+        "SR": 9775418,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 19652946,
+        "mapped": 18257485,
+        "mapped_percent": 92.8995,
+        "decoy": 44073,
+        "remaining": 1351388,
+        "inferred": "U",
+        "compatible": 18257485,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5027545963094422,
+        "format_counts": {
+          "SF": 9883724,
+          "SR": 9775418
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 101833,
+        "sum_TPM": 999999.99974,
+        "sum_NumReads": 18257485.039
+      }
+    },
+    "SRR6127389": {
+      "recipe": {
+        "run": "SRR6127389",
+        "gsm": "GSM2802848",
+        "lane": "1",
+        "hours": "24",
+        "drug": "HCI2509",
+        "reads": 19493936,
+        "fastq_sha256": "9887f9e55cba7bf258aa866ebc1035013e4d3f59cb6fc4016ac13064ee9bc0c3",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127389.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T16:25:36.057433+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127389.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33445494,
+          "seconds": 669.36,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3721265152
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "08919a6e28869e4c1dbbd83b6645f3573a721327c0bf052f3c7c2f8c7479cc55",
+        "aux_info/meta_info.json": "5fdb7c95f5faacc219b1f96373a2d4d000b8dca75e7d6e36cab0117893d64fe6",
+        "lib_format_counts.json": "60433f639c68fb268607de5c1ccb5ecfa416f16037bced4dc3a0e44318f515a8",
+        "cmd_info.json": "7d7be443618276cf8e10d0cc4480956d2281a1b3112ea55bd9f60cf6d4f15f33"
+      },
+      "finished": "2026-12-28T16:36:45.642658+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 19493936,
+        "num_mapped": 18108270,
+        "num_decoy_fragments": 35089,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 92.89181004800673
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127389.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 18108270,
+        "num_assigned_fragments": 18108270,
+        "num_frags_with_concordant_consistent_mappings": 19517018,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5030221317621371,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 9817492,
+        "SR": 9699526,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 19493936,
+        "mapped": 18108270,
+        "mapped_percent": 92.8918,
+        "decoy": 35089,
+        "remaining": 1350577,
+        "inferred": "U",
+        "compatible": 18108270,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5030221317621371,
+        "format_counts": {
+          "SF": 9817492,
+          "SR": 9699526
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 91576,
+        "sum_TPM": 999999.99997,
+        "sum_NumReads": 18108269.914
+      }
+    },
+    "SRR6127390": {
+      "recipe": {
+        "run": "SRR6127390",
+        "gsm": "GSM2802849",
+        "lane": "1",
+        "hours": "24",
+        "drug": "DMSO",
+        "reads": 25967903,
+        "fastq_sha256": "dfeb78ae58460a163aa2bad488008f7469fb7d88cb841fb3ee35491041a3322e",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127390.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T16:36:50.795719+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127390.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33559149,
+          "seconds": 858.51,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3741999104
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "916234be2ac30ed2e241ec2f95f7b6882f047241260e9e42582784bbbc3429ec",
+        "aux_info/meta_info.json": "9e0175a611d3d4dfae0a63c1c5fc454527cf4d8d3d90e54cc3af223c627bb6b0",
+        "lib_format_counts.json": "144b84fdfe98b410aa49c664021cb8016d9aef61a0f9d528b0f6a766cdf8b308",
+        "cmd_info.json": "1be8779a6611bd18d310bfea0b5fe17bf19415286913a1ab081c30de3163af12"
+      },
+      "finished": "2026-12-28T20:28:18.998714+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 25967903,
+        "num_mapped": 24163978,
+        "num_decoy_fragments": 56596,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 93.05325116163597
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127390.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 24163978,
+        "num_assigned_fragments": 24163978,
+        "num_frags_with_concordant_consistent_mappings": 26045497,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5041325953580382,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 13130384,
+        "SR": 12915113,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 25967903,
+        "mapped": 24163978,
+        "mapped_percent": 93.0533,
+        "decoy": 56596,
+        "remaining": 1747329,
+        "inferred": "U",
+        "compatible": 24163978,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5041325953580382,
+        "format_counts": {
+          "SF": 13130384,
+          "SR": 12915113
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 110910,
+        "sum_TPM": 1000000.00008,
+        "sum_NumReads": 24163977.968
+      }
+    },
+    "SRR6127391": {
+      "recipe": {
+        "run": "SRR6127391",
+        "gsm": "GSM2802850",
+        "lane": "1",
+        "hours": "24",
+        "drug": "DMSO",
+        "reads": 22162999,
+        "fastq_sha256": "7798b85b89c66d3ab941bcff7f98c1f5979db05d96fd64e9bdf05dd843a0a0ce",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127391.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T15:23:32.132979+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127391.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33515949,
+          "seconds": 743.71,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3737808896
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "7798ec468cc3df4c13efa76a872a8db9814207642e660657fdf1fcf96565a6e6",
+        "aux_info/meta_info.json": "2b0c8251dbb0ba0ffcfe196fc7f53834fa32fab1b8ef88dbfa5829785ec80e4c",
+        "lib_format_counts.json": "01e1c39e2989b0eb84dc44588b90c1f195f1a07ac0969809da4b8bff934227ad",
+        "cmd_info.json": "4aff11486d8cc79880bcefbe05a0fc8c0fead4d3c2bedab5b9e930e93ad459e8"
+      },
+      "finished": "2026-12-28T15:35:56.081472+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 22162999,
+        "num_mapped": 20505199,
+        "num_decoy_fragments": 49630,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 92.51996537111246
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127391.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 20505199,
+        "num_assigned_fragments": 20505199,
+        "num_frags_with_concordant_consistent_mappings": 22123941,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.503246731674072,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 11133801,
+        "SR": 10990140,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 22162999,
+        "mapped": 20505199,
+        "mapped_percent": 92.52,
+        "decoy": 49630,
+        "remaining": 1608170,
+        "inferred": "U",
+        "compatible": 20505199,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.503246731674072,
+        "format_counts": {
+          "SF": 11133801,
+          "SR": 10990140
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 106116,
+        "sum_TPM": 1000000.00013,
+        "sum_NumReads": 20505198.896
+      }
+    },
+    "SRR6127392": {
+      "recipe": {
+        "run": "SRR6127392",
+        "gsm": "GSM2802851",
+        "lane": "1",
+        "hours": "24",
+        "drug": "HCI2509",
+        "reads": 20436958,
+        "fastq_sha256": "4882c6a3c894b8243432c2a05f8b2930b5a84866950a1447f994417662bb3d7f",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127392.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T16:00:41.474516+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127392.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33461120,
+          "seconds": 802.95,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3718410240
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "b9f26180000cf4740217f4fd8685e1c1bb50bb90494fccff0600826e7bb770f8",
+        "aux_info/meta_info.json": "efbc296d9431fd1c544f0a850db175664698de038df2ccd4074141786950f55f",
+        "lib_format_counts.json": "7cc3810145c8f0885a38a2b1ae7153de2e394252d88f605490a1eb4f9a5e96da",
+        "cmd_info.json": "2bf8598faa45070362096b4e5e7c8bea25283cf6a22ab82981b1c04d3af895a8"
+      },
+      "finished": "2026-12-28T16:14:04.672234+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 20436958,
+        "num_mapped": 18701629,
+        "num_decoy_fragments": 51882,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 91.50886839421014
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127392.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 18701629,
+        "num_assigned_fragments": 18701629,
+        "num_frags_with_concordant_consistent_mappings": 20191066,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5031713531123122,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 10159566,
+        "SR": 10031500,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 20436958,
+        "mapped": 18701629,
+        "mapped_percent": 91.5089,
+        "decoy": 51882,
+        "remaining": 1683447,
+        "inferred": "U",
+        "compatible": 18701629,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5031713531123122,
+        "format_counts": {
+          "SF": 10159566,
+          "SR": 10031500
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 92086,
+        "sum_TPM": 1000000.00004,
+        "sum_NumReads": 18701628.943
+      }
+    },
+    "SRR6127393": {
+      "recipe": {
+        "run": "SRR6127393",
+        "gsm": "GSM2802852",
+        "lane": "1",
+        "hours": "4",
+        "drug": "DMSO",
+        "reads": 19200429,
+        "fastq_sha256": "1665e4da9599b5116c9c7cf3d32a5e49eb30cc6894d534a3a8cdc34ac788dbdd",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127393.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T15:48:30.980489+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127393.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33462201,
+          "seconds": 724.38,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3698425856
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "b1fcea01d99d0ec4df42e10aa2f9050190dd4b46d35849ac35d62051733fbc66",
+        "aux_info/meta_info.json": "3f1e7e464344f35eb95da442e118a51ba324014c4bff9bca4ce79571c4e5400f",
+        "lib_format_counts.json": "20706d92ac345f4dcc6e063a1bc76db2e7d6f919cbe225fa2ec621205418bbd6",
+        "cmd_info.json": "86077304a76ef32333b3cf2ed40379784fef27ff52686b4405bd497dcedb2e54"
+      },
+      "finished": "2026-12-28T16:00:35.567895+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 19200429,
+        "num_mapped": 17656047,
+        "num_decoy_fragments": 53854,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 91.95652347142868
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127393.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 17656047,
+        "num_assigned_fragments": 17656047,
+        "num_frags_with_concordant_consistent_mappings": 19042787,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5029001269614579,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 9576620,
+        "SR": 9466167,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 19200429,
+        "mapped": 17656047,
+        "mapped_percent": 91.9565,
+        "decoy": 53854,
+        "remaining": 1490528,
+        "inferred": "U",
+        "compatible": 17656047,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5029001269614579,
+        "format_counts": {
+          "SF": 9576620,
+          "SR": 9466167
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 100776,
+        "sum_TPM": 999999.99991,
+        "sum_NumReads": 17656046.76
+      }
+    },
+    "SRR6127394": {
+      "recipe": {
+        "run": "SRR6127394",
+        "gsm": "GSM2802853",
+        "lane": "1",
+        "hours": "4",
+        "drug": "DMSO",
+        "reads": 25446491,
+        "fastq_sha256": "75959edaddc3f20f795f19acb6a9b22d6cd03caa5a8a68347736031770ba369a",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127394.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T20:28:26.335746+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127394.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33567646,
+          "seconds": 909.79,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3770179584
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "c5b55a2679d90a3d98ed44f994a76f2a6f270329101857a9e885c9532b479b2e",
+        "aux_info/meta_info.json": "267182b27d75663c3089daf789d7b5122b1199d94526ddbb3e76851afe9e7620",
+        "lib_format_counts.json": "c3ed1969e47a75e949882568d2be7ac1b92cf779310d9e77cf3963d27113fc32",
+        "cmd_info.json": "72883da8397842624daa5da098e9e257662b03ceb7e882be29461746c626ac52"
+      },
+      "finished": "2026-12-28T20:43:36.415419+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 25446491,
+        "num_mapped": 23527220,
+        "num_decoy_fragments": 63107,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 92.45762018818233
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127394.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 23527220,
+        "num_assigned_fragments": 23527220,
+        "num_frags_with_concordant_consistent_mappings": 25398585,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5033173304733315,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 12783548,
+        "SR": 12615037,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 25446491,
+        "mapped": 23527220,
+        "mapped_percent": 92.4576,
+        "decoy": 63107,
+        "remaining": 1856164,
+        "inferred": "U",
+        "compatible": 23527220,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5033173304733315,
+        "format_counts": {
+          "SF": 12783548,
+          "SR": 12615037
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 111568,
+        "sum_TPM": 999999.99986,
+        "sum_NumReads": 23527220.08
+      }
+    },
+    "SRR6127395": {
+      "recipe": {
+        "run": "SRR6127395",
+        "gsm": "GSM2802854",
+        "lane": "1",
+        "hours": "4",
+        "drug": "HCI2509",
+        "reads": 24223015,
+        "fastq_sha256": "7b853cf0c7a0b89f17a1e095337ca9cfbcb2c19ace3a47f018446d0c2f4491c3",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127395.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T15:36:00.880725+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127395.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33539890,
+          "seconds": 745.45,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3758133248
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "376c1498746cd0fc9f6b11c42a07791740280ed31cb9a38a4805eacba7852c55",
+        "aux_info/meta_info.json": "1e2d2f593fe2a5cf2c1185eed47622a80ce52775d65c32a495fd8584b676132f",
+        "lib_format_counts.json": "ee6bfe4ecd2351534aa2e48df94d6dbb9aff601e66e88ffe3a1b9f9b9af8883f",
+        "cmd_info.json": "dc8ee1a80e8dfa19de030e7449331c34f1d12bd1958d81f2184b09df29037c09"
+      },
+      "finished": "2026-12-28T15:48:26.542984+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 24223015,
+        "num_mapped": 22508037,
+        "num_decoy_fragments": 51439,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 92.92004731863479
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127395.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 22508037,
+        "num_assigned_fragments": 22508037,
+        "num_frags_with_concordant_consistent_mappings": 24247733,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5028831767489357,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 12193777,
+        "SR": 12053956,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 24223015,
+        "mapped": 22508037,
+        "mapped_percent": 92.92,
+        "decoy": 51439,
+        "remaining": 1663539,
+        "inferred": "U",
+        "compatible": 22508037,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5028831767489357,
+        "format_counts": {
+          "SF": 12193777,
+          "SR": 12053956
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 110305,
+        "sum_TPM": 1000000.00003,
+        "sum_NumReads": 22508036.949
+      }
+    },
+    "SRR6127396": {
+      "recipe": {
+        "run": "SRR6127396",
+        "gsm": "GSM2802855",
+        "lane": "2",
+        "hours": "4",
+        "drug": "DMSO",
+        "reads": 16972886,
+        "fastq_sha256": "043b7053fa90200e0ff2ecef7d55c31c53ac0c20513d88a5af8b8106a0e31714",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127396.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T20:58:54.794405+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127396.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33430136,
+          "seconds": 629.45,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3666075648
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "4e888b13a4734ebb4b6479be21ce2a2b1f03aff240a884a916a7ee597af00997",
+        "aux_info/meta_info.json": "6238547b122401e2360efb4e0f3a7752ac2a4b73a083ff852668fea7f151bd5f",
+        "lib_format_counts.json": "974363bbe83c9139840c3fa9abfc9ba904e4202316ebf4eefe098afdba95a217",
+        "cmd_info.json": "dbb638e1641c746429d8676ddb8b9cb71825ac4e969ef82033fac5dca0208a98"
+      },
+      "finished": "2026-12-28T21:09:24.452472+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 16972886,
+        "num_mapped": 15784503,
+        "num_decoy_fragments": 43616,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 92.99834453610305
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127396.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 15784503,
+        "num_assigned_fragments": 15784503,
+        "num_frags_with_concordant_consistent_mappings": 16977355,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.500553060238182,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 8498067,
+        "SR": 8479288,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 16972886,
+        "mapped": 15784503,
+        "mapped_percent": 92.9983,
+        "decoy": 43616,
+        "remaining": 1144767,
+        "inferred": "U",
+        "compatible": 15784503,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.500553060238182,
+        "format_counts": {
+          "SF": 8498067,
+          "SR": 8479288
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 97953,
+        "sum_TPM": 1000000.0,
+        "sum_NumReads": 15784502.919
+      }
+    },
+    "SRR6127397": {
+      "recipe": {
+        "run": "SRR6127397",
+        "gsm": "GSM2802856",
+        "lane": "2",
+        "hours": "4",
+        "drug": "DMSO",
+        "reads": 19017786,
+        "fastq_sha256": "700d9144e0c972503727091dc62e2b3d16c11968efb49bad71a5adbcc846092e",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127397.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T15:11:05.549168+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127397.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33471740,
+          "seconds": 739.8,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3695575040
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "259d8dbeca0453a868d63a3ef5c1bb2d1911e1f49a61e4bf73ea364862e30292",
+        "aux_info/meta_info.json": "e4934c1edb9507f2b8a2145227a674fa09a6f641373271d28e972f9a4f876a6c",
+        "lib_format_counts.json": "93f81ea2587fe35d97456684f6eabcb138168e5e9067746b8c07d5bc0cb7b0e6",
+        "cmd_info.json": "a7c7d03ab2ca3f73e93fa3853ae0a1d4665b1d25268a873c3df5678c413d6496"
+      },
+      "finished": "2026-12-28T15:23:25.564349+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 19017786,
+        "num_mapped": 17712656,
+        "num_decoy_fragments": 49887,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 93.1373189287123
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127397.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 17712656,
+        "num_assigned_fragments": 17712656,
+        "num_frags_with_concordant_consistent_mappings": 19070354,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5010664720749285,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 9555515,
+        "SR": 9514839,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 19017786,
+        "mapped": 17712656,
+        "mapped_percent": 93.1373,
+        "decoy": 49887,
+        "remaining": 1255243,
+        "inferred": "U",
+        "compatible": 17712656,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5010664720749285,
+        "format_counts": {
+          "SF": 9555515,
+          "SR": 9514839
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 101576,
+        "sum_TPM": 1000000.0,
+        "sum_NumReads": 17712656.061
+      }
+    },
+    "SRR6127398": {
+      "recipe": {
+        "run": "SRR6127398",
+        "gsm": "GSM2802857",
+        "lane": "2",
+        "hours": "4",
+        "drug": "HCI2509",
+        "reads": 17383802,
+        "fastq_sha256": "8c3543ceb73ecc9e3c0e7ea2bff089ff17d4236ddab348a947a6deb4d8e7e5b0",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127398.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T15:00:31.945107+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127398.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33441747,
+          "seconds": 628.49,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3719307264
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "97b93139ed61abbc2c3d80df643e7118e1779b4dab56bacf78f930bcb5084a84",
+        "aux_info/meta_info.json": "61e77d86457d4f61e74cb27f7d5afbbb3f8206a01a6affdea51cb8b6321986e0",
+        "lib_format_counts.json": "ffcfe4df5d7f6c89d8395846ba519767ba5c3c09c525b89f45c0bb0abd7fbc88",
+        "cmd_info.json": "88c7ded9d86b2cb2e094f67f183529b1b4c8a0be94ac42abd05a032802645a50"
+      },
+      "finished": "2026-12-28T15:11:00.715864+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 17383802,
+        "num_mapped": 16135868,
+        "num_decoy_fragments": 54741,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 92.82128270904144
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127398.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 16135868,
+        "num_assigned_fragments": 16135868,
+        "num_frags_with_concordant_consistent_mappings": 17373576,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5000916909679389,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 8688381,
+        "SR": 8685195,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 17383802,
+        "mapped": 16135868,
+        "mapped_percent": 92.8213,
+        "decoy": 54741,
+        "remaining": 1193193,
+        "inferred": "U",
+        "compatible": 16135868,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5000916909679389,
+        "format_counts": {
+          "SF": 8688381,
+          "SR": 8685195
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 100270,
+        "sum_TPM": 999999.99984,
+        "sum_NumReads": 16135867.984
+      }
+    },
+    "SRR6127399": {
+      "recipe": {
+        "run": "SRR6127399",
+        "gsm": "GSM2802858",
+        "lane": "2",
+        "hours": "4",
+        "drug": "HCI2509",
+        "reads": 26902069,
+        "fastq_sha256": "f6050e7abf1af1103c7e2c8ea557a02c9137165f68dcd31c65b176660cfef864",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127399.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T20:43:43.113815+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127399.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33586338,
+          "seconds": 905.66,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3753000960
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "3b9df83cabcc4cde2548ae88f06d8b52d782a5e0b9991719e66855504c4f0ccb",
+        "aux_info/meta_info.json": "ae5a1f26556f6d6839321a8a326dc273b3588d5fa61f4c10c174a803dbeb387b",
+        "lib_format_counts.json": "64c969d6b290f4583dfd68bc81d1cdb204fbd9317c80b58acce2997729ad073a",
+        "cmd_info.json": "44e7df1a25fddbbc672b601e89ab9ecdb63ee25d9f8bcd1577c6d67224049545"
+      },
+      "finished": "2026-12-28T20:58:48.963325+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 26902069,
+        "num_mapped": 25193617,
+        "num_decoy_fragments": 66383,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 93.64936577926403
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127399.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 25193617,
+        "num_assigned_fragments": 25193617,
+        "num_frags_with_concordant_consistent_mappings": 27103692,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5011184085179244,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 13582159,
+        "SR": 13521533,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 26902069,
+        "mapped": 25193617,
+        "mapped_percent": 93.6494,
+        "decoy": 66383,
+        "remaining": 1642069,
+        "inferred": "U",
+        "compatible": 25193617,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5011184085179244,
+        "format_counts": {
+          "SF": 13582159,
+          "SR": 13521533
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 115587,
+        "sum_TPM": 1000000.00002,
+        "sum_NumReads": 25193616.99
+      }
+    },
+    "SRR6127400": {
+      "recipe": {
+        "run": "SRR6127400",
+        "gsm": "GSM2802859",
+        "lane": "2",
+        "hours": "24",
+        "drug": "DMSO",
+        "reads": 21203366,
+        "fastq_sha256": "3afa2a110069af56782640c478079f4c9fce60cea62f13029408e41cf4b92850",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127400.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T21:09:30.062082+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127400.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33500233,
+          "seconds": 735.39,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3719651328
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "91f6802d7fa42c36237df62c0bd1ffbadc903f9702458859fa1bb0102b7e80f5",
+        "aux_info/meta_info.json": "179df737a12c33a240bb0b3dda4817642a54651e4b90f5c35a85b4bcc9a9c559",
+        "lib_format_counts.json": "f513db612d291836f87e46706beddc248084348c14a3c870a3bed0cf5d915c5f",
+        "cmd_info.json": "901a14f3d55cab18d10ed468d53cba9e8e2a803bb5eaac4cec5ea8d9d171ddd6"
+      },
+      "finished": "2026-12-28T21:21:45.657866+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 21203366,
+        "num_mapped": 19760173,
+        "num_decoy_fragments": 56815,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 93.19356653089892
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127400.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 19760173,
+        "num_assigned_fragments": 19760173,
+        "num_frags_with_concordant_consistent_mappings": 21279403,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5008600100294167,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 10658002,
+        "SR": 10621401,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 21203366,
+        "mapped": 19760173,
+        "mapped_percent": 93.1936,
+        "decoy": 56815,
+        "remaining": 1386378,
+        "inferred": "U",
+        "compatible": 19760173,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5008600100294167,
+        "format_counts": {
+          "SF": 10658002,
+          "SR": 10621401
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 106047,
+        "sum_TPM": 1000000.00008,
+        "sum_NumReads": 19760173.038
+      }
+    },
+    "SRR6127401": {
+      "recipe": {
+        "run": "SRR6127401",
+        "gsm": "GSM2802860",
+        "lane": "2",
+        "hours": "24",
+        "drug": "DMSO",
+        "reads": 20007979,
+        "fastq_sha256": "38c45d2a72e08518ab4f25ea671ca36e6eb457b3691c1237df304058e7e379de",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127401.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T21:21:51.784495+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127401.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33486414,
+          "seconds": 815.21,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3732504576
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "f50e141139c7ff4a38759e007348cad39ad6a2fd1361c6a12ce677b53f872348",
+        "aux_info/meta_info.json": "0e4a36348979ae843249230374fb28a2db7a82712fee3a6001f28ddd65a3a5ce",
+        "lib_format_counts.json": "00383012ca549ab111fffdff5cbccd8fbf5cb6d5e8765781903932a0deacdadf",
+        "cmd_info.json": "b79df1c7d6bb6ebadb399ebbea6f7ec45eaac3f6fae9dee0c4d98a5c62df9740"
+      },
+      "finished": "2026-12-28T21:35:27.207507+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 20007979,
+        "num_mapped": 18683930,
+        "num_decoy_fragments": 44875,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 93.38239509347746
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127401.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 18683930,
+        "num_assigned_fragments": 18683930,
+        "num_frags_with_concordant_consistent_mappings": 20152182,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.4998198210000287,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 10072460,
+        "SR": 10079722,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 20007979,
+        "mapped": 18683930,
+        "mapped_percent": 93.3824,
+        "decoy": 44875,
+        "remaining": 1279174,
+        "inferred": "U",
+        "compatible": 18683930,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.4998198210000287,
+        "format_counts": {
+          "SF": 10072460,
+          "SR": 10079722
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 103070,
+        "sum_TPM": 1000000.00004,
+        "sum_NumReads": 18683929.958
+      }
+    },
+    "SRR6127402": {
+      "recipe": {
+        "run": "SRR6127402",
+        "gsm": "GSM2802861",
+        "lane": "2",
+        "hours": "24",
+        "drug": "HCI2509",
+        "reads": 20987158,
+        "fastq_sha256": "8b8ad561a52a43283ebac977265742061bf7631a956230a565e1c156b1592fa9",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127402.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T21:35:33.089170+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127402.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33471414,
+          "seconds": 737.67,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3724484608
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "6af1219d6c7ef9e095d3f33eca276b17ba185b21f1c85e4efc07a0c5c11bb43b",
+        "aux_info/meta_info.json": "768d8d6b360c744d5cd1c1504810e38bd1818e6908e7f24d7adb4797b3eb5265",
+        "lib_format_counts.json": "155b170476ecc675359c5910664d04e63579e229baf09e5bc898fdbab702e772",
+        "cmd_info.json": "e36e2360d3fa31a18c497b413ca65230e2a0e7dae673ed4a383a64b7e665f212"
+      },
+      "finished": "2026-12-28T21:47:54.290279+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 20987158,
+        "num_mapped": 19609841,
+        "num_decoy_fragments": 47295,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 93.43733439277486
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127402.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 19609841,
+        "num_assigned_fragments": 19609841,
+        "num_frags_with_concordant_consistent_mappings": 21137401,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.500072312579962,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 10570229,
+        "SR": 10567172,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 20987158,
+        "mapped": 19609841,
+        "mapped_percent": 93.4373,
+        "decoy": 47295,
+        "remaining": 1330022,
+        "inferred": "U",
+        "compatible": 19609841,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.500072312579962,
+        "format_counts": {
+          "SF": 10570229,
+          "SR": 10567172
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 94433,
+        "sum_TPM": 999999.99998,
+        "sum_NumReads": 19609840.985
+      }
+    },
+    "SRR6127403": {
+      "recipe": {
+        "run": "SRR6127403",
+        "gsm": "GSM2802862",
+        "lane": "2",
+        "hours": "24",
+        "drug": "HCI2509",
+        "reads": 21134590,
+        "fastq_sha256": "22af56b0a3e13dd47d6c970c1ca22d54cdfa80c50f69092d348a6baf4aa543cf",
+        "index_report_sha256": "4fa7fca4ba5acf6494104bd230482401e83c1e80734c8f241945942e00c7c018",
+        "salmon": {
+          "tag": "1.12.0--h017bda4_1",
+          "image": "quay.io/biocontainers/salmon@sha256:86e822131cd35946ee98f5ab336a80298db3f7b778c1102a40283e33daaf015f"
+        },
+        "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4",
+        "args": [
+          "quant",
+          "-i",
+          "/inputs/idx",
+          "-l",
+          "A",
+          "-r",
+          "/inputs/SRR6127403.fastq.gz",
+          "-o",
+          "out",
+          "-p",
+          "4",
+          "--fldMean",
+          "140",
+          "--fldSD",
+          "20",
+          "--validateMappings"
+        ],
+        "nextflow": "26.04.9",
+        "runtime_sha256": "8cc797268c5baf6ebcf0a11c49806fb2f63b48860098317f573759e56f6f3751",
+        "revision": "9b7609f715d977f94490387ee0c00aebf7a15a41"
+      },
+      "started": "2026-12-28T21:48:00.223401+00:00",
+      "steps": {
+        "quant": {
+          "command": [
+            "salmon",
+            "quant",
+            "-i",
+            "/inputs/idx",
+            "-l",
+            "A",
+            "-r",
+            "/inputs/SRR6127403.fastq.gz",
+            "-o",
+            "out",
+            "-p",
+            "4",
+            "--fldMean",
+            "140",
+            "--fldSD",
+            "20",
+            "--validateMappings"
+          ],
+          "max_observed_scratch": 33471148,
+          "seconds": 673.05,
+          "exit_code": 0,
+          "oom_killed": false,
+          "peak_bytes": 3942965248
+        }
+      },
+      "status": "fragment_verified_pending_review",
+      "files": {
+        "quant.sf": "22317d2bc20d6101313870035f8314c73761ff661382b670dde97b889e61c59f",
+        "aux_info/meta_info.json": "44f562892c557df87f19d086a406ee3e4d716540efda69f2cd065369a24d5f71",
+        "lib_format_counts.json": "58ea6b7d819da99a13ca571b3bceb7de3e418c72292fced91ad75a7555c4d2d4",
+        "cmd_info.json": "4c1b27e2efd4be45ddd0dbdae774feceec81afc08e8a15ef0bc0a2529af05a32"
+      },
+      "finished": "2026-12-28T21:59:13.547864+00:00",
+      "metadata": {
+        "salmon_version": "1.12.0",
+        "library_types": [
+          "U"
+        ],
+        "num_processed": 21134590,
+        "num_mapped": 19822414,
+        "num_decoy_fragments": 40101,
+        "num_decoy_targets": 90085,
+        "percent_mapped": 93.79133449004688
+      },
+      "format": {
+        "read_files": "[ /inputs/SRR6127403.fastq.gz ]",
+        "expected_format": "U",
+        "compatible_fragment_ratio": 1.0,
+        "num_compatible_fragments": 19822414,
+        "num_assigned_fragments": 19822414,
+        "num_frags_with_concordant_consistent_mappings": 21401306,
+        "num_frags_with_inconsistent_or_orphan_mappings": 0,
+        "strand_mapping_bias": 0.5003539503617209,
+        "MSF": 0,
+        "OSF": 0,
+        "ISF": 0,
+        "MSR": 0,
+        "OSR": 0,
+        "ISR": 0,
+        "SF": 10708228,
+        "SR": 10693078,
+        "MU": 0,
+        "OU": 0,
+        "IU": 0,
+        "U": 0
+      },
+      "mapping": {
+        "processed": 21134590,
+        "mapped": 19822414,
+        "mapped_percent": 93.7913,
+        "decoy": 40101,
+        "remaining": 1272075,
+        "inferred": "U",
+        "compatible": 19822414,
+        "compatible_percent": 100.0,
+        "strand_mapping_bias": 0.5003539503617209,
+        "format_counts": {
+          "SF": 10708228,
+          "SR": 10693078
+        }
+      },
+      "estimates": {
+        "targets": 646577,
+        "positive_estimates": 93912,
+        "sum_TPM": 999999.99998,
+        "sum_NumReads": 19822413.92
+      }
+    }
+  }
+}

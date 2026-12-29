@@ -81,3 +81,29 @@ For a shorter session, append a limit such as `140 2` in place of `140`. Rerun a
 The [controller](../scripts/fragment_quant.py) compares each recipe against its Phase 7 equivalent and changes only the fragment mean in the Salmon command. It verifies source hashes, the index, the transcript map, the [recorded Salmon options](https://salmon.readthedocs.io/en/stable/file_formats.html#command-information-file), strand, transcript IDs and read totals. It installs verified folders under `../results/GSE104526/quant_fld140/` or `quant_fld190/` on the same filesystem. An interrupted library starts again. Reuse requires matching output hashes and verification of the full checkpoint. Keep the primary results and all inputs intact.
 
 Each summary records cumulative Salmon runtime and mapping differences against the primary. Review each set of 16 outputs before gene-level import and refitting. These commands produce no new gene-level tests.
+
+### Results of alternate quantification
+
+The [140 bp](../metadata/quantification/fld140.json) and [190 bp](../metadata/quantification/fld190.json) receipts record 16 runs each at revision `9b7609f`. Run `python3 scripts/review_fragments.py` for the offline audit. Add `--local` on the study laptop to verify actual output files as well.
+
+| Assumed mean | Reads processed | Reads mapped | Cumulative Salmon minutes | Change in positive transcript estimates per library vs 150 bp |
+|---|---:|---:|---:|---:|
+| 140 bp | 340,194,313 | 316,130,867 | 199.9 | −159 to −2 |
+| 150 bp | 340,194,313 | 316,130,867 | 196.6 | Reference |
+| 190 bp | 340,194,313 | 316,130,867 | 203.7 | +519 to +925 |
+
+These are repeated calculations on the same reads. The mapped totals matched within each library. A positive estimate means a transcript received an estimated count above zero. This measure depends on numerical allocation and carries no expression or significance threshold. For single-end data the assumed fragment length affects effective lengths and relative abundance estimates. None of these comparisons identifies the true fragment length.
+
+### Compare gene-level effects
+
+Use the same Phase 8 and 9 directories supplied for the omission fits. The original verified output folders for both alternate means must be present. Keep the primary analysis intact.
+
+```bash
+bash scripts/fragment_fit.sh /path/to/gene_qc/run.directory /path/to/differential/run.directory
+```
+
+The [wrapper](../scripts/fragment_fit.sh) checks the source files, images, primary analysis and space reserve. It processes one mean at a time with [Nextflow](../fragment_fit.nf). The Phase 8 importer reads the alternate estimates from a read-only mount. It uses the original sample metadata only after the audit confirms that every mapped total matches. The [DESeq2 refit](../scripts/fragment_fit.R) uses new counts, effective lengths, normalization factors and dispersions. It retains all 16 libraries and the original 17,845 gene IDs. Newly positive coding genes outside that list appear separately in `outside.tsv`. An all-zero row or unresolved convergence failure stays in the output with its reason.
+
+The [audit](../scripts/check_fragment_fit.py) checks Wald statistics, confidence intervals, drug-by-time contrast identities, independent filtering and pooled secondary BH correction over 35,690 hypotheses. It reports sign reversals, absolute shifts and Spearman correlations on shared informative effects. Adjusted calls are compared separately, including losses to filtering. Each paired table reports the alternate minus primary log2 effect. The primary analysis remains fixed. No Salmon mapping or pathway testing runs here.
+
+The review archive under `../results/GSE104526/fragment_fit/run.*/review.zip` contains the three comparison tables, per-fit results, count tables, software records and checksums. The imported matrices stay local.
