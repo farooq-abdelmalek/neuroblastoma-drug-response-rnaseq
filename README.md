@@ -16,7 +16,9 @@ The HCI-2509 to DMSO expression ratio changed between 4 and 24 hours for **6,294
 
 Explore the [MA plots](docs/figures/de-ma.png), [volcano plots](docs/figures/de-volcano.png) and [gene expression heatmap](docs/figures/de-heatmap.png). The [figure guide](docs/figures/README.md) explains the scales, colors and commands for all 19 figures.
 
-The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple testing, influence checks and [full tables](metadata/de/). These estimates measure relative expression in NGP cells. The [Reactome mapping](metadata/reactome/README.md) was frozen before the [gene tests](docs/phase9-differential.md). No pathways have been tested.
+The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple testing, influence checks and [full tables](metadata/de/). These estimates measure relative expression in NGP cells. The [Reactome mapping](metadata/reactome/README.md) was frozen before the [gene tests](docs/phase9-differential.md).
+
+The [exploratory pathway analysis](docs/phase11-pathways.md) uses all 17,845 interaction statistics. Of 1,403 eligible Reactome pathways, the two prespecified focal sets cover TP53 transcriptional regulation and G2/M checkpoints. Enrichment results are pending.
 
 ## Sensitivity analysis
 

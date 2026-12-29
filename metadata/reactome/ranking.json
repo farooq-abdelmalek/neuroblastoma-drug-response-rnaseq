@@ -1,0 +1,31 @@
+{
+  "ambiguous": 0,
+  "annotated": 10297,
+  "filtered": 3806,
+  "focus": {
+    "R-HSA-3700989": 356,
+    "R-HSA-69481": 155
+  },
+  "genes": 17845,
+  "genes_in_ties": 877,
+  "hierarchy_sha256": "bb71d26e1311bcab24a30ae54c79ea10943c72ed3ba345f8e7333fc972a1da75",
+  "image": "quay.io/biocontainers/bioconductor-fgsea@sha256:9b93be28bf7a307190750430e79edf54c7f1eaab7fdb7e49069cba26b5b7bf4d",
+  "map_sha256": "1b7d08b2432ee603880a1a88d7e615182264d5c5fa3a7b8d67fe969f4830d01c",
+  "phase9_sha256": "40784fd91db6ba2e89b88bcf1983e1d2019bcf629df8c3228892c1ff3f406382",
+  "release": 98,
+  "sha256": {
+    "eligibility.tsv": "87cb6501cedfd57c34d95d1fbe8178d03b10e1ff294b9b01eb7c608d635886bf",
+    "genes.tsv": "0e2eb489fabfa4d53b54b93226750e36812d25b9d79a5aee0bc13aab5abf0f7b",
+    "membership.tsv": "b7996ad4410ec99c4a1c94485fee4822327efce8a72081f97ecc33f568501052",
+    "ranking.tsv": "152972efa953d33c83c067081edc9e30ae5b83fffde1543c7038dda37dd4f31d"
+  },
+  "sizes": {
+    "eligible": 1403,
+    "large": 32,
+    "small": 1408
+  },
+  "tie_fraction": 0.043037265340431494,
+  "ties": 768,
+  "uninformative": 978,
+  "unmatched": 7548
+}

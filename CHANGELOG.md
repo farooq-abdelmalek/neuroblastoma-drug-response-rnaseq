@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Audit Phase 11 eligibility and add a single signed Reactome enrichment analysis with independent score, leading-edge and multiple-testing checks.
+
 - Reconcile fragment-length sensitivity for 17,845 genes across three contrasts. Archive the two refits and add Figure 19 with joint retention and TP53 uncertainty.
 
 - Verify both alternate Salmon cohorts. Add gene-level refits on the original gene set, with checks of effect direction, rank, missing estimates and adjusted decisions.

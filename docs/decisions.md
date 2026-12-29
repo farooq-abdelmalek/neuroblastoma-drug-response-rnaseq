@@ -85,3 +85,7 @@ Freeze the original Phase 9 decisions and unshrunken effects. Compare shared inf
 Keep the four threads and 8 GiB limit used in Phase 7. The [timing trial](phase10-sensitivity.md#thread-comparison) found a small, variable speed benefit from eight threads at higher CPU cost. Requantify sequentially under both planned means. Each completed library is checked separately and can be reused on restart.
 
 The [completed sensitivity checks](phase10-sensitivity.md#results-across-fragment-lengths) leave the 150 bp list and all 16 libraries in place. Report the three interaction sign reversals and the dependence of TP53 precision on fragment length. Keep KLF5 flagged for influence. The 5,787 discoveries meeting the threshold in both alternatives are a descriptive overlap. Maintain the registered primary ranking for any subsequent pathway analysis.
+
+## Phase 11
+
+Use the signed primary interaction Wald statistics for [Reactome enrichment](phase11-pathways.md). All 17,845 genes qualify. Test 1,403 pathways in one family. Fix the simulation settings and descriptive grouping rule before viewing pathway P values. Use the v98 hierarchy only to summarize overlap after correction.
