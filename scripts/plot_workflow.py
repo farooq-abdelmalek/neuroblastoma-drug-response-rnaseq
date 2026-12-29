@@ -87,18 +87,19 @@ def main():
     p.draw.polygon([(1423,877),(1447,877),(1435,896)],fill=INK)
     p.line(808,923,2064,923)
     t(808, 981, 'D /   DOWNSTREAM ANALYSIS', 29, 'bold')
-    t(2064, 981, '01-03 COMPLETE   /   04 PLANNED', 29, 'mono', GRAY, 'r')
+    t(2064, 981, '01-04 COMPLETE   /   05 PLANNED', 29, 'mono', GRAY, 'r')
     for i, (tool, action) in enumerate([
             ('Salmon', f'Quantified all {len(primary)} libraries'),
             ('tximport', 'Imported genes for DESeq2 sample QC'),
             ('DESeq2', 'Tested the drug × time interaction'),
+            ('Sensitivity', 'Checked library omissions and fragment lengths'),
             ('fgsea', 'Explore pathways using ranked genes')]):
-        y=1066+84*i
+        y=1055+73*i
         t(808, y, f'{i+1:02}', 30, 'mono', GRAY)
         t(904, y, tool, 34, 'bold')
         t(1200, y, action, 34, maxw=860)
-        if i<3:
-            p.line(808, y+42, 2064, y+42)
+        if i<4:
+            p.line(808, y+36, 2064, y+36)
     p.save('workflow.png', 'Primary test   /   Compare the HCI-2509 versus DMSO log2 fold change at 24 h with the same contrast at 4 h, adjusting for lane.')
 
 

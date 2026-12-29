@@ -1,0 +1,283 @@
+{
+  "inputs": {
+    "revision": "c1b45f2bca416ccd7bd10b62612a2ceb6c884701",
+    "freeze_revision": "cdedd4f524dbc5905dc8d3092c3f28fc4840c97a",
+    "reactome": {
+      "release": 98,
+      "release_month": "2026-10",
+      "frozen": "2026-12-28",
+      "doi": "10.5281/zenodo.24067822",
+      "source": "https://download.reactome.org/98/Ensembl2Reactome_All_Levels.txt",
+      "source_sha256": "3f6ed306adf9e87716644b12d2dfbf425b79d2e7ea3d8749181214930b132616",
+      "tsv_sha256": "1b7d08b2432ee603880a1a88d7e615182264d5c5fa3a7b8d67fe969f4830d01c",
+      "genes": 13193,
+      "pathways": 2843,
+      "pairs": 160436,
+      "focus_before_intersection": {
+        "R-HSA-3700989": 424,
+        "R-HSA-69481": 171
+      }
+    },
+    "qc_sha256": "fb7e6de24f859b9d941ff8b2c267b6c0f63b716e2d38742d97761a94e08ac84e",
+    "source": "run.sLeFih1g",
+    "images": {
+      "tximport": "quay.io/biocontainers/bioconductor-tximport@sha256:b81a6536a594d5d730a43015a44e28ccdf5047d43e35ac4198bdfe2aa17207c6",
+      "deseq2": "quay.io/biocontainers/bioconductor-deseq2@sha256:de4543b77eba3d5b4b774a50bf2539b9adb0ba7451c9d909bf8def4a1b1dd56d"
+    },
+    "nextflow": "26.04.9",
+    "seed": 104526,
+    "code_sha256": "b3bacff1852b6a9c318e4ecf521ce57557714bf042fa8375fdb879a01ff8263f",
+    "model_input_sha256": "f21da4c89cd14a34f78d20c2663e1519ca49bdf16d5773ab3b088e5a7f26b2d0",
+    "phase9_audit": "1ca5fef0c7f862f6a027f0532e68fee0106619ca8e203b7eaf6fda92f47fedf3",
+    "phase9_zip": "40784fd91db6ba2e89b88bcf1983e1d2019bcf629df8c3228892c1ff3f406382",
+    "phase9_run": "run.UbXn1i3G",
+    "fragment_reports": {
+      "140": "b4cc3c022327433c6d2c145da6fc34de8fc2f39af9ed0b53b895bd87b99926d6",
+      "190": "de6bc1494c2ea6688f530abc8328f91db115439cb2d1e298f2eb37b45b9d575d"
+    },
+    "fragment_summary": {
+      "140": {
+        "mapped": 316130867,
+        "minutes": 199.9,
+        "positive_delta": [
+          -159,
+          -2
+        ],
+        "largest_gap_run": "SRR6127390",
+        "largest_gap_seconds": 13029.7
+      },
+      "190": {
+        "mapped": 316130867,
+        "minutes": 203.7,
+        "positive_delta": [
+          519,
+          925
+        ],
+        "largest_gap_run": "SRR6127396",
+        "largest_gap_seconds": 11100.2
+      }
+    },
+    "primary_quant": "0f6a2403964c280c1c105abfecaec5a3678edc984ca918fe41dc5aea3b961590",
+    "files": {
+      "scripts/fragment_fit.R": "f223582e8f32812a44531bd3c5ddaedb8a99360a59ea99e531aa92b661151c8a",
+      "scripts/fragment_fit.sh": "75b244900b880f1fc469d38677d241ed21252a11ce4de30a975a0d485bc5c2b3",
+      "scripts/differential.R": "b3bacff1852b6a9c318e4ecf521ce57557714bf042fa8375fdb879a01ff8263f",
+      "scripts/gene_qc.R": "135c5af4e28211ccb8555e7cddae49cd301d8deb71dcd7f52bb460a2dee14b3c",
+      "scripts/review_fragments.py": "e45792f632f28a56b06567d33c9593cbbd168d00d6cd772954056c514097a974",
+      "scripts/check_fragment_fit.py": "ace48701c042c7eecab8ce71a75c249c93f50969f5f565d961b53c425d0f791f",
+      "scripts/check_omission.py": "bf724e59f6ab5622f0db41b8532eaf988af9080a7f3bade2d1692c69cd2c4beb",
+      "scripts/check_de.py": "9a26abd94a7c74054cb1e3330daf45eddc1e0240810789b763f548814d64b0e7",
+      "scripts/review_de.py": "6d925fe3c9d690a12c80f90b886be170d370b829b4d6e965f72e4f20dfbee05f",
+      "fragment_fit.nf": "529a658522fc41553e56b25b29f5f33a5b217f184c282ce4d2151e2b3c2cd5fb",
+      "metadata/quantification/primary_qc.tsv": "da5351bb50826be22aa8136498ba2a3db22ad86d10591d366e07bcb0abfcdefc"
+    },
+    "filter_sha256": "80c55752381ee3d1e36fb92bb980a31ff9127a21e6de1b98116345e097da14bc",
+    "map_sha256": "d8698c96c5436901336d71214812b38d2131075b2a2e35f1c5b2a49cc25b8fb4"
+  },
+  "refits": {
+    "140": {
+      "fit": {
+        "mean_bp": "140",
+        "n": "16",
+        "rank": "5",
+        "residual_df": "11",
+        "trend": "parametric",
+        "retried": "0",
+        "failed": "0",
+        "all_zero": "11",
+        "outside": "3",
+        "filter_threshold": "3.81109781520338",
+        "adjusted": "13685",
+        "discoveries": "6349"
+      },
+      "comparisons": {
+        "interaction": {
+          "shared": 16863,
+          "spearman": 0.9932899028999472,
+          "reversed": 225,
+          "max_abs_shift": 18.225553219109152,
+          "primary": 6294,
+          "alternate": 6349,
+          "retained": 6214,
+          "gains": 135,
+          "losses": 80,
+          "lost_filtered": 10,
+          "lost_untested": 0,
+          "original_unavailable": 978,
+          "alternative_unavailable": 976,
+          "primary_calls_unavailable": 0,
+          "primary_calls_reversed": 1,
+          "primary_calls_same_sign": 6293,
+          "median_abs_shift": 0.004752798655730084,
+          "largest_shift_gene": "ENSG00000278299.6"
+        },
+        "h4": {
+          "shared": 17382,
+          "spearman": 0.9901582365112296,
+          "reversed": 264,
+          "max_abs_shift": 5.045557673294335,
+          "primary": 3023,
+          "alternate": 3056,
+          "retained": 2961,
+          "gains": 95,
+          "losses": 62,
+          "lost_filtered": 0,
+          "lost_untested": 0,
+          "original_unavailable": 456,
+          "alternative_unavailable": 460,
+          "primary_calls_unavailable": 0,
+          "primary_calls_reversed": 0,
+          "primary_calls_same_sign": 3023,
+          "median_abs_shift": 0.0024184137370973496,
+          "largest_shift_gene": "ENSG00000258830.1"
+        },
+        "h24": {
+          "shared": 17315,
+          "spearman": 0.9964017363874249,
+          "reversed": 132,
+          "max_abs_shift": 18.95073291253217,
+          "primary": 7930,
+          "alternate": 7976,
+          "retained": 7859,
+          "gains": 117,
+          "losses": 71,
+          "lost_filtered": 0,
+          "lost_untested": 0,
+          "original_unavailable": 522,
+          "alternative_unavailable": 527,
+          "primary_calls_unavailable": 0,
+          "primary_calls_reversed": 0,
+          "primary_calls_same_sign": 7930,
+          "median_abs_shift": 0.0026550292851559854,
+          "largest_shift_gene": "ENSG00000278299.6"
+        }
+      }
+    },
+    "190": {
+      "fit": {
+        "mean_bp": "190",
+        "n": "16",
+        "rank": "5",
+        "residual_df": "11",
+        "trend": "parametric",
+        "retried": "0",
+        "failed": "0",
+        "all_zero": "10",
+        "outside": "26",
+        "filter_threshold": "2.11734695707411",
+        "adjusted": "14377",
+        "discoveries": "6043"
+      },
+      "comparisons": {
+        "interaction": {
+          "shared": 16850,
+          "spearman": 0.9730885457973609,
+          "reversed": 581,
+          "max_abs_shift": 20.02585603589302,
+          "primary": 6294,
+          "alternate": 6043,
+          "retained": 5826,
+          "gains": 217,
+          "losses": 468,
+          "lost_filtered": 1,
+          "lost_untested": 0,
+          "original_unavailable": 978,
+          "alternative_unavailable": 963,
+          "primary_calls_unavailable": 0,
+          "primary_calls_reversed": 2,
+          "primary_calls_same_sign": 6292,
+          "median_abs_shift": 0.022552345026251946,
+          "largest_shift_gene": "ENSG00000256861.1"
+        },
+        "h4": {
+          "shared": 17377,
+          "spearman": 0.9572306315679765,
+          "reversed": 886,
+          "max_abs_shift": 14.376847194127208,
+          "primary": 3023,
+          "alternate": 2878,
+          "retained": 2698,
+          "gains": 180,
+          "losses": 325,
+          "lost_filtered": 0,
+          "lost_untested": 0,
+          "original_unavailable": 456,
+          "alternative_unavailable": 452,
+          "primary_calls_unavailable": 0,
+          "primary_calls_reversed": 4,
+          "primary_calls_same_sign": 3019,
+          "median_abs_shift": 0.012911278897959198,
+          "largest_shift_gene": "ENSG00000256861.1"
+        },
+        "h24": {
+          "shared": 17308,
+          "spearman": 0.9793232350779322,
+          "reversed": 425,
+          "max_abs_shift": 15.21313334137072,
+          "primary": 7930,
+          "alternate": 7727,
+          "retained": 7549,
+          "gains": 178,
+          "losses": 381,
+          "lost_filtered": 0,
+          "lost_untested": 0,
+          "original_unavailable": 522,
+          "alternative_unavailable": 521,
+          "primary_calls_unavailable": 0,
+          "primary_calls_reversed": 4,
+          "primary_calls_same_sign": 7926,
+          "median_abs_shift": 0.013230678850714939,
+          "largest_shift_gene": "ENSG00000259132.1"
+        }
+      }
+    }
+  },
+  "sha256": {
+    "inputs.json": "e82ddd9787b9bbd77f5725190fa3800de7d90d3fec40358cd53f76ccde16a323",
+    "docker.version": "db4ba0a89ba3c63cd68d4eb99ccf9e51bd122c7d3c2e03f79e91d251fb5300ab",
+    "nextflow.version": "799aee9c6e1fe58e8de266d0ad3e0fd49f86b3c2754d50934e87331837a5147e",
+    "140/trace.tsv": "867af789a611a28839ced1b75fdb10a455fbe2dc92f4fcdaca34ea771a65e34e",
+    "140/nextflow.log": "6037c0024fa374587df6967c6083e1f3eb7aaa12113154ad35e9a21ab30e6909",
+    "140/imported/import.tsv": "13ca30666cfcf8bb9f419cffff019bd3b6ade2b74a9dc647af439d7fb1a82830",
+    "140/imported/import.log": "c2affd349c7ce68b065cab4b45370225e1082dbae317861a4e9d2822adeae71f",
+    "140/imported/peak.txt": "379706aa52b001dc8f309e544f592a2240f5be047ab80bde2c9f0d06f945889d",
+    "140/imported/session.txt": "1d883bb8948c56e9979ddee348002605540863d0db454664e57d32404ea8a59c",
+    "140/imported/mean.txt": "251afbc1fe2e0118f21efcd99a65edefb597b294c5b10ed79b7c46017614e8db",
+    "140/fit/interaction.tsv": "bf354e7e74e8d9876dbb6689b439f43b4ec387f47705244c4be1dee96a762dcb",
+    "140/fit/h4.tsv": "75f75e81c3f3f44811a51156484c12b80e6f8ea083e2fc728ee6b3e10036463f",
+    "140/fit/h24.tsv": "4da38563332dfb11d0a3d24a86529a09436deb3bb1717daaa19b19bba63ccf7b",
+    "140/fit/zeros.tsv": "409cb339a4649f2f1149096966069bd9c3e2fc7c7411081eedcb42a79b4eae2c",
+    "140/fit/summary.tsv": "3171a2ea86a621db6a4e7d8e694fa76d236be55e4d6de51cabe003c478b95e88",
+    "140/fit/normalization.tsv": "3ec7bdc6a32bd97460bb6ddc3897b01b82e6c7880b23c732c05f868ad0fa1d1a",
+    "140/fit/session.txt": "b361e1f0d8375df5b52a37a2f030567cb20f157bd2fd6f06b0f3ad97748bbb7b",
+    "140/fit/peak.txt": "04ec53392ed5961f90b4380fd1dcccf7a54652ce6c0b999c1120cb4b1d3fe1ff",
+    "140/fit/analysis.log": "9b638b0661626595877827cc2a5ddc60c72f5fe13d5790612cb118404e8a241e",
+    "140/fit/counts.tsv": "98c2a5a8d5bafa05ddd7194f9137a3719757977e33276a3d0ec93dbdd82b81c6",
+    "140/fit/outside.tsv": "5fed663f4bada9c1060c2234aea783183be732470dd07d12da802c5f5849454e",
+    "190/trace.tsv": "7b56bd997e208a732bfdb5e787fc4b0fae39280c9292a52c2a4b1a2c491f37ca",
+    "190/nextflow.log": "bfbcc633f06f44f1e635847ef5d281360bb32d43f80d7f90f164494683d6e310",
+    "190/imported/import.tsv": "8e1b6d0a6d73967829bf1a5b29a27d86d01e64fc74b71b690259ceb9951d95da",
+    "190/imported/import.log": "c2affd349c7ce68b065cab4b45370225e1082dbae317861a4e9d2822adeae71f",
+    "190/imported/peak.txt": "279f6b77f1b270e53965a4084500f4d8b3fe902d106886b098333944b83651a1",
+    "190/imported/session.txt": "1d883bb8948c56e9979ddee348002605540863d0db454664e57d32404ea8a59c",
+    "190/imported/mean.txt": "7ef97be1c7cb2d665b8b9f75ee41270f4f8a38a7fc03a50dac4e0b8c75b03dc5",
+    "190/fit/interaction.tsv": "4c0d94eddbcb11d2888ab3a137967d9af8769677af5bbfb00c9cc6822c96ae7e",
+    "190/fit/h4.tsv": "573fb0e2343375f606253d74fc1ef44fb6974852279cd77e5c273ee7366078b7",
+    "190/fit/h24.tsv": "991690496576b2c3d70975577a4495e2ccd02d4be08c89b3b73c118ff342da27",
+    "190/fit/zeros.tsv": "ef3a78294c9ad0cbab74bcbde816f731f1cb0577ae5e24c111d714497bc791f2",
+    "190/fit/summary.tsv": "a81a47344f10204877a7e68a6178b4b386c5ac2d91e25b42f35ff9d28d367c7a",
+    "190/fit/normalization.tsv": "466a915d2237dbc5d755e37d13569651d90b58f3c549ee5fea3a92b578efacb7",
+    "190/fit/session.txt": "b361e1f0d8375df5b52a37a2f030567cb20f157bd2fd6f06b0f3ad97748bbb7b",
+    "190/fit/peak.txt": "52663cd80295ccce95f542992f89c88dd9895d4038a18f5620c0fcaefbd06726",
+    "190/fit/analysis.log": "be3c1e55ade0c9297555a66d9b4a8a6066d601f92f7a8bd000c96a29061f4e5f",
+    "190/fit/counts.tsv": "023037dd899fa8a8647730e15c81a497d9aba02f7b308c2e5d3cc90f31ca1566",
+    "190/fit/outside.tsv": "c790052b166e75fc580361fff82b5e5164018e82d65c5d43e29eb51743288178",
+    "interaction_comparison.tsv": "59a3e74422412ebbf2b27202c233d456cc25a7cfb160b2dab49018a8fb4fdcd7",
+    "h4_comparison.tsv": "6905a71975e9bf0f7a2dfb2a56965c3115856b1de1c0c580199679536e5c315b",
+    "h24_comparison.tsv": "a1474fa409bf3a3806ecad748ea93753642270584bbb1c05525779790159e91d"
+  },
+  "imports": {
+    "140": "fce4679b003545db3b0aaa3a08796bb557bc49986f35cfe2ac0b6c72cfaffed1",
+    "190": "ffda4da4904a80ea0442309a25f5972226dcda79bd9c6f86059901d47e10aa95"
+  }
+}

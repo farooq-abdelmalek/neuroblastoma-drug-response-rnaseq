@@ -22,8 +22,9 @@ Run these commands from the repository root. The published PNGs are checked in, 
 | [16 / Dispersion and influence](de-diagnostics.png) | Diagnostics, normalized counts and design | Same command as 13 |
 | [17 / Gene profiles](de-heatmap.png) | Normalized counts, interaction estimates, apeglm results and lanes | Same command as 13 |
 | [18 / Library omissions](omission-stability.png) | [Omission statistics and retention counts](../../metadata/omission/) | `python3 scripts/plot_omission.py` |
+| [19 / Fragment-length sensitivity](fragment-sensitivity.png) | [Paired refits and overlap](../../metadata/fragment_fit/), [primary estimates](../../metadata/de/) | `python3 scripts/plot_fragment_fit.py` |
 
-Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-17, and base R with grid (tested with 4.6.1) for figure 02. Figures 01 and 09-17 use the primary results and require a Git checkout. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
+Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-19, and base R with grid (tested with 4.6.1) for figure 02. Figures 01 and 09-17 use the primary results and require a Git checkout. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
 
 ## Reading the analytical figures
 
@@ -35,6 +36,8 @@ Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-17, and base R
 | 14, 15 | Among discoveries, blue indicates a negative estimate and terracotta a positive estimate. Gray marks adjusted p > 0.05. The interaction describes how the drug-to-control ratio changed. The other panels compare treatment with control at each time. |
 | 16 | Terracotta rings flag genes above the Cook’s distance threshold. The asterisk marks the most influential KLF5 observation. |
 | 17 | Blue and terracotta indicate lower and higher expression relative to the gene’s own mean on the log scale. Ivory marks zero. The scale saturates at ±2 standard deviations. |
+| 18 | A terracotta square identifies the omission with the largest KLF5 shift. A charcoal line marks the full model. |
+| 19 | Open blue circles represent 140 bp, filled charcoal circles 150 bp and terracotta squares 190 bp. Horizontal lines show pointwise 95% Wald intervals. The TP53 example was chosen after reviewing the results. |
 
 ## Conventions for future figures
 

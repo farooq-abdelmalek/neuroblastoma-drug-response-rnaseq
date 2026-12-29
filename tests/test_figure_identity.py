@@ -27,7 +27,7 @@ class FigureIdentity(unittest.TestCase):
         from figure_style import ROOT, BLUE, RUST, PAPER, INK
         for name in ['lane-qc','quantification-qc','sample-pca','sample-correlation',
                      'gene-composition','interaction-effects','de-ma','de-volcano',
-                     'de-diagnostics','de-heatmap','omission-stability']:
+                     'de-diagnostics','de-heatmap','omission-stability','fragment-sensitivity']:
             with self.subTest(name=name), Image.open(ROOT/'docs/figures'/(name+'.png')) as im:
                 self.assertEqual(im.width,2160)
                 self.assertEqual(im.convert('RGB').getpixel((0,0)),ImageColor.getrgb(PAPER))
@@ -35,7 +35,7 @@ class FigureIdentity(unittest.TestCase):
                 self.assertIn(ImageColor.getrgb(INK),colors)
                 if name!='de-diagnostics':
                     self.assertIn(ImageColor.getrgb(BLUE),colors)
-                if name.startswith('de-'):
+                if name.startswith('de-') or name=='fragment-sensitivity':
                     self.assertIn(ImageColor.getrgb(RUST),colors)
 
 

@@ -14,7 +14,7 @@ The HCI-2509 to DMSO expression ratio changed between 4 and 24 hours for **6,294
 
 ![Six examples of time-specific effects and interaction estimates with pointwise confidence intervals.](docs/figures/interaction-effects.png)
 
-Explore the [MA plots](docs/figures/de-ma.png), [volcano plots](docs/figures/de-volcano.png) and [gene expression heatmap](docs/figures/de-heatmap.png). The [figure guide](docs/figures/README.md) explains the scales, colors and commands for all 18 figures.
+Explore the [MA plots](docs/figures/de-ma.png), [volcano plots](docs/figures/de-volcano.png) and [gene expression heatmap](docs/figures/de-heatmap.png). The [figure guide](docs/figures/README.md) explains the scales, colors and commands for all 19 figures.
 
 The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple testing, influence checks and [full tables](metadata/de/). These estimates measure relative expression in NGP cells. The [Reactome mapping](metadata/reactome/README.md) was frozen before the [gene tests](docs/phase9-differential.md). No pathways have been tested.
 
@@ -22,13 +22,15 @@ The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple te
 
 In [16 leave-one-out fits](docs/phase10-sensitivity.md), 6,292 of the 6,294 original interaction discoveries retained their sign in every fit. Only 5,272 met the adjusted P threshold in every fit. The magnitude of the KLF5 interaction depended strongly on one library. All libraries remain in the primary analysis.
 
-All 16 libraries had identical mapping totals at assumed mean fragment lengths of 140, 150 and 190 bp. Transcript abundance estimates changed. The [gene-level sensitivity comparison](docs/phase10-sensitivity.md#compare-gene-level-effects) is pending.
-
 ![Interaction stability and KLF5 estimates after each library omission](docs/figures/omission-stability.png)
+
+With assumed mean fragment lengths of 140 and 190 bp, **6,291 of the 6,294 primary interactions kept their direction in both refits**. Of these, 5,787 met the adjusted P threshold in both. The MYCN interaction changed very little. TP53 retained a positive interaction with a wider interval at 190 bp. These [sensitivity checks](docs/phase10-sensitivity.md#results-across-fragment-lengths) reuse the same 16 libraries. The 150 bp analysis remains primary.
+
+![Fragment-length sensitivity of the primary discoveries and TP53 estimates at 140, 150 and 190 bp.](docs/figures/fragment-sensitivity.png)
 
 ## Study workflow
 
-![Four groups of four libraries, each split evenly across two lanes. Quantification and gene-level QC are complete. Interaction tests are complete. Pathway analysis is planned.](docs/figures/workflow.png)
+![Four groups of four libraries, each split evenly across two lanes. Quantification, gene-level QC, interaction tests and sensitivity analyses are complete. Pathway analysis is planned.](docs/figures/workflow.png)
 
 The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. The [pilot](docs/phase7-pilot.md) and [batch](docs/phase7-batch.md) quantified all 16 libraries.
 

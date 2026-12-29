@@ -30,3 +30,4 @@ metadata/reactome/v98_human.tsv.gz -text
 metadata/de/*.xz -text
 metadata/de/receipt.json -text
 metadata/omission/* -text
+metadata/fragment_fit/* -text

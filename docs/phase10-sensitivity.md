@@ -107,3 +107,47 @@ The [wrapper](../scripts/fragment_fit.sh) checks the source files, images, prima
 The [audit](../scripts/check_fragment_fit.py) checks Wald statistics, confidence intervals, drug-by-time contrast identities, independent filtering and pooled secondary BH correction over 35,690 hypotheses. It reports sign reversals, absolute shifts and Spearman correlations on shared informative effects. Adjusted calls are compared separately, including losses to filtering. Each paired table reports the alternate minus primary log2 effect. The primary analysis remains fixed. No Salmon mapping or pathway testing runs here.
 
 The review archive under `../results/GSE104526/fragment_fit/run.*/review.zip` contains the three comparison tables, per-fit results, count tables, software records and checksums. The imported matrices stay local.
+
+### Results across fragment lengths
+
+Of the **6,294 primary interaction discoveries**, 6,291 (99.95%) had the same direction at both alternative fragment lengths. A total of 5,787 (91.94%) retained their direction and met the adjusted P threshold of 0.05 in both refits. Among the others, 427 met the threshold at 140 bp only, 39 at 190 bp only and 41 in neither alternative. The [overlap table](../metadata/fragment_fit/overlap.json) uses the original discoveries as its denominator throughout.
+
+![Retention of interaction discoveries and the effect of assumed fragment length on TP53 precision](figures/fragment-sensitivity.png)
+
+The [refit summaries](../metadata/fragment_fit/summary.json) compare each alternative separately with 150 bp. Retained, lost and gained refer to adjusted decisions. Retained plus lost equals the original number of discoveries. Retained plus gained equals the number in that alternative. Spearman correlations and shifts use all shared informative estimates, including independently filtered genes. The absence of counts at a whole time point makes an interaction uninformative.
+
+| Contrast | Mean (bp) | Shared | Spearman ρ | Median absolute log2 shift | Maximum | Reversals among shared | Retained | Lost | Gained |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Interaction | 140 | 16,863 | 0.9933 | 0.0048 | 18.23 | 225 | 6,214 | 80 | 135 |
+| Interaction | 190 | 16,850 | 0.9731 | 0.0226 | 20.03 | 581 | 5,826 | 468 | 217 |
+| 4 h | 140 | 17,382 | 0.9902 | 0.0024 | 5.05 | 264 | 2,961 | 62 | 95 |
+| 4 h | 190 | 17,377 | 0.9572 | 0.0129 | 14.38 | 886 | 2,698 | 325 | 180 |
+| 24 h | 140 | 17,315 | 0.9964 | 0.0027 | 18.95 | 132 | 7,859 | 71 | 117 |
+| 24 h | 190 | 17,308 | 0.9793 | 0.0132 | 15.21 | 425 | 7,549 | 381 | 178 |
+
+Both refits used 16 libraries, rank five and 11 residual degrees of freedom. At 140 and 190 bp respectively, 11 and 10 of the 17,845 genes had all-zero rounded counts. All other fits converged. The interaction was uninformative or unavailable for 976 and 963 genes respectively, compared with 978 in the primary fit. All 6,294 original discoveries remained estimable. Interaction adjustment covered 13,685 genes at 140 bp and 14,377 at 190 bp. Independent filtering accounted for 10 of the 80 lost calls at 140 bp and one of the 468 at 190 bp. The remainder had adjusted P above 0.05. Three and 26 previously excluded coding genes, respectively, acquired positive counts outside the frozen universe.
+
+#### Individual genes
+
+These examples were selected after inspection. Values are unshrunken log2 interactions, defined as the 24 h drug effect minus the 4 h drug effect.
+
+| Gene | 140 bp | 150 bp primary | 190 bp | Interpretation |
+|---|---:|---:|---:|---|
+| MYCN | −0.461 | −0.463 | −0.462 | The stronger relative decrease at 24 h is stable. |
+| CDKN1A | +0.465 | +0.460 | +0.449 | The gap below control narrowed at 24 h. |
+| PGK1 | +1.196 | +1.210 | +1.220 | The estimated interaction remained positive. |
+| TP53 | +0.559 | +0.559 | +1.047 | Positive and significant throughout, with much less precision at 190 bp. |
+| KLF5 | −2.063 | −2.296 | −3.067 | Significant throughout, yet sensitive to omission of SRR6127400. |
+| RNF170 | +0.043 | −0.315 | −0.307 | Reversed at 140 bp, adjusted P = 0.916. |
+| TMSB15B | +0.711 | +0.655 | −0.223 | Reversed at 190 bp, adjusted P = 0.691. |
+| CHD3 | −0.450 | −0.474 | +0.660 | Reversed at 190 bp, adjusted P = 0.405. |
+
+The last three genes account for all direction reversals among the 6,294 original discoveries. No reversal in that set met the adjusted threshold in the reversing fit. Two genes outside that set had particularly large shifts. TBC1D3C shifted by +18.23 at 140 bp and ENSG00000256861.1 by −20.03 at 190 bp. Both crossed the threshold only under the indicated assumption. Extreme estimates warrant caution even when overall rank agreement is high.
+
+For **TP53**, the 24 h point estimate was almost unchanged (+0.530 at 150 bp and +0.532 at 190 bp), while its standard error rose from 0.053 to 0.275. The 24 h adjusted P rose to 0.147. The early estimate shifted from −0.029 to −0.516, accounting for most of the change in the interaction. The 190 bp interaction retained an adjusted P of 0.0198. The time-specific and interaction tests answer different questions and use different adjustment families. This comparison alone cannot establish the true fragment distribution or p53 protein activity.
+
+The results support broad directional stability in this dataset. They also show that a stable sign can accompany substantial uncertainty in magnitude. The refits reuse the same libraries and provide no independent biological replication. The primary 150 bp analysis remains the basis for downstream work.
+
+#### Reproduce the review
+
+Run `python3 scripts/review_fragment_fit.py` from the repository root. Add `--export /path/to/review.zip` to verify the original WSL archive as well. Run `python3 scripts/plot_fragment_fit.py` to regenerate Figure 19. The [archived tables](../metadata/fragment_fit/) are XZ-compressed TSV files named by mean and contrast. The [review script](../scripts/review_fragment_fit.py) checks their hashes and verifies the counts, design, Wald tests and adjustment families before reconstructing all three paired tables and checking them against the hashes from the run at `c1b45f2`. The original estimates are in the [Phase 9 archive](../metadata/de/).
