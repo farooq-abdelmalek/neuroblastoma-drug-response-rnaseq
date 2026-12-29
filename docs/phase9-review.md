@@ -80,4 +80,4 @@ The [archive](../metadata/de/) preserves the full result tables as XZ-compressed
 
 The analysis ran at revision `3bd0d2e` after the [Reactome freeze](../metadata/reactome/README.md). With the original WSL run directory, add `--local /absolute/path/to/run.directory` to check the original ZIP, fitted model and local artifacts. To verify the archive against the original inputs, run `python3 scripts/review_de.py --rebuild /path/to/review.zip /path/to/gencode.v50.primary_assembly.annotation.gtf.gz`. The fitted objects stay outside Git.
 
-The [Phase 10 review](phase10-sensitivity.md) reports the 16 omission fits and both alternative single-end fragment lengths. The original interaction list is unchanged. Pathway analysis remains pending.
+The [Phase 10 review](phase10-sensitivity.md) reports the 16 omission fits and both alternative single-end fragment lengths. The original interaction list is unchanged. The [Phase 11 results](phase11-pathways.md#results) describe enrichment across the full ranked gene set.

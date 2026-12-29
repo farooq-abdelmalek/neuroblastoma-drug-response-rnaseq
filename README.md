@@ -2,6 +2,8 @@
 
 An incremental, reproducible bulk RNA-seq project using public data from [GSE104526](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104526).
 
+**Explore the results offline.** The [Quarto report](docs/phase12-report.md) includes five figures and a gene lookup for all 17,845 ranked genes. Run `python3 scripts/study_report.py` with Quarto 1.10.18, then open `reports/GSE104526-report.html`. Use `--check` to verify the evidence without Quarto.
+
 ## Research question
 
 Which protein-coding genes exhibit different drug-versus-vehicle expression ratios after 4 and 24 hours of exposure to HCI-2509 in MYCN-amplified NGP neuroblastoma cells?
@@ -93,11 +95,12 @@ Follow [environment and migration instructions](docs/environment.md). The smoke 
 
 ## Files
 
-- `metadata/` — published sample and run identities and frozen ENA download manifest.
-- `docs/` — scientific decisions and installation instructions.
-- `tests/` — design regression checks and synthetic smoke fixture.
-- `main.nf`, `qc.nf`, `nextflow.config`, `modules/` — incremental DSL2 workflow.
-- `scripts/` — runtime verification and raw FASTQ acquisition commands.
+- `metadata/` contains study records, checksums, analysis tables and run receipts.
+- `docs/` contains the analysis plan, methods, decisions and figure guide.
+- `report/` contains the Quarto template, styles and searchable results interface.
+- `tests/` contains design checks, regression tests and synthetic controls.
+- The root Nextflow workflows and `modules/` cover the smoke test through pathway analysis.
+- `scripts/` contains run wrappers, analysis code, audits and figure generators.
 
 Sequencing inputs, references, work caches and generated outputs live outside the tracked repository. Code licensing will be selected before public release.
 

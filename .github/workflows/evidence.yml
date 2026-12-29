@@ -1,0 +1,23 @@
+name: Check archived RNA-seq evidence
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check committed files and offline regression tests
+        run: |
+          python3 --version
+          python3 tests/check_git_hygiene.py
+          python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Reconcile the study report with archived evidence
+        run: python3 scripts/study_report.py --check

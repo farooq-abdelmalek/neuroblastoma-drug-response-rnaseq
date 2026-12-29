@@ -8,6 +8,10 @@
 *.py text eol=lf
 *.txt text eol=lf
 *.image text eol=lf
+*.qmd text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.yml text eol=lf
 # Preserve exact acquisition evidence bytes for published checksums.
 metadata/acquisition/* -text
 metadata/reference/primary_report.json -text

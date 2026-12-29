@@ -91,3 +91,7 @@ The [completed sensitivity checks](phase10-sensitivity.md#results-across-fragmen
 Use the signed primary interaction Wald statistics for [Reactome enrichment](phase11-pathways.md). All 17,845 genes qualify. Test 1,403 pathways in one family. Fix the simulation settings and descriptive grouping rule before viewing pathway P values. Use the v98 hierarchy only to summarize overlap after correction.
 
 Retain the complete [Phase 11 results](phase11-pathways.md#results). Both focal sets show positive enrichment. Grouping and reversing tied ranks are descriptive checks. No pathway result changes the primary gene list or establishes pathway activity. The two focal sets reflect themes from the original study.
+
+## Phase 12
+
+Build a [standalone Quarto report](phase12-report.md) from the approved snapshot. Keep the search local and display every matching Ensembl gene ID. Distinguish filtered adjusted values from effects withheld for empty time points. Check the report in a clean checkout before independent review. Keep GitHub Actions manual and publication separate.

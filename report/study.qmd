@@ -1,0 +1,112 @@
+---
+pagetitle: "HCI-2509 in NGP neuroblastoma | GSE104526"
+format:
+  html:
+    theme: none
+    minimal: true
+    css: style.css
+    embed-resources: true
+    include-after-body: lookup.html
+    fig-cap-location: bottom
+    link-external-newwindow: false
+execute:
+  enabled: false
+---
+
+```{=html}
+<header class="mast"><span>NGP &nbsp; / &nbsp; BULK RNA-SEQ</span><span>GSE104526 &nbsp; / &nbsp; 29 DEC 2026</span></header>
+<h1>How the HCI-2509 response changes over time</h1>
+<p class="by">Farouk Abdelmalek &nbsp; · &nbsp; Reanalysis of human neuroblastoma cells</p>
+<nav aria-label="Report sections"><a href="#response">Main result</a><a href="#lookup">Find a gene</a><a href="#evidence">Study design</a><a href="#sensitivity">Sensitivity</a><a href="#pathways">Pathways</a><a href="#sources">Sources</a></nav>
+```
+
+::: {.lead}
+In NGP cells, the difference between HCI-2509 and vehicle changed between 4 and 24 hours for **@@hits@@ genes**. MYCN expression was about 19% below control at 4 hours and 41% below control at 24 hours. This stronger relative decrease persisted across sensitivity checks.
+:::
+
+```{=html}
+<div class="stats"><div><strong>@@n@@</strong>coding genes ranked</div><div><strong>@@higher@@</strong>positive interactions at 5% FDR</div><div><strong>@@lower@@</strong>negative interactions at 5% FDR</div></div>
+```
+
+## What changed between harvests? {#response}
+
+We compared HCI-2509 with DMSO separately at each harvest, then tested the change in that comparison. For each gene, the **interaction** is the log₂ drug-to-control ratio at 24 h minus the same quantity at 4 h. A value of +1 means the ratio doubled. A gene can remain below control at both times and still have a positive interaction, as CDKN1A illustrates.
+
+::: {.table-wrap}
+| Gene | 4 h ratio | 24 h ratio | Interaction [95% CI] | Adjusted P |
+|:---|---:|---:|---:|---:|
+@@genes@@
+:::
+
+These examples were selected after inspection. Confidence intervals are pointwise. KLF5 is sensitive to one observation, as shown in the [omission analysis](#sensitivity).
+
+![Drug effects and interaction estimates in six example genes. Horizontal intervals show uncertainty around each estimate.](interaction-effects.png){fig-alt="Six genes with lane-adjusted log2 drug effects at each time and the change between times."}
+
+### Why the direct test matters
+
+Among @@late_only@@ genes significant only at 24 h, **@@no_change_call@@ did not meet the interaction threshold**, including 26 filtered from adjustment. Conversely, @@neither@@ genes had a significant interaction although neither separate comparison passed its threshold. The change in the treatment effect requires its own test.
+
+## Explore a gene {#lookup}
+
+Search by gene symbol or Ensembl gene ID. Results come from the original 150 bp analysis. The search runs inside this file.
+
+```{=html}
+<div class="lookup">
+<form id="search"><label for="gene">Gene symbol or ID</label><div class="controls"><input id="gene" name="gene" value="MYCN" autocomplete="off" spellcheck="false" maxlength="60" required><button type="submit">Find gene</button></div></form>
+<div class="examples"><span>Examples</span><button>MYCN</button><button>CDKN1A</button><button>TP53</button><button>CDK2</button><button>KLF5</button></div>
+<div id="result" aria-live="polite"><p>Enable JavaScript to search the embedded gene table. The other sections work without it.</p></div>
+</div>
+```
+
+The two time-specific tests share one multiple-testing correction. The interaction has its own correction. Filtered genes have no adjusted interaction P value. If both groups have zero counts at a harvest, the affected estimates are withheld here.
+
+## How the study was analyzed {#evidence}
+
+[Gupta and colleagues](https://doi.org/10.18632/oncotarget.24035) exposed MYCN-amplified NGP neuroblastoma cells to 3 µM HCI-2509 or DMSO. Each combination of time and treatment had four reported biological replicates. Each sequencing lane contained two libraries from each combination. The harvests used different samples. Public metadata cannot independently confirm the origin of every culture.
+
+**Read quality and quantification.** All 16 single-end libraries passed the study's retention criteria. Localized tile effects did not justify general trimming. Salmon mapped 92.93% of 340,194,313 reads to transcripts using GENCODE v50 and a compact genomic decoy set. The 50-base reads do not identify the original fragment length. The primary assumption was a mean of 150 bp and a standard deviation of 20 bp.
+
+![Sample structure before gene testing. Treated libraries separate by harvest while vehicle libraries overlap.](sample-pca.png){fig-alt="Principal components of sample expression profiles with time, treatment and lane indicated."}
+
+**Inference.** We imported transcript estimates with tximport 1.38.2, accounted for effective length and fitted DESeq2 1.50.2 with sequencing lane, time, drug and their interaction. We excluded 2,286 coding genes with zero rounded counts across all samples. All remaining genes had valid interaction tests. Independent filtering removed @@filtered@@ low-count genes from the primary Benjamini–Hochberg correction, leaving 14,039. We used two-sided Wald tests at 5% false discovery rate (FDR) and unshrunken effects for inference. The two secondary contrasts shared a separate correction across 35,690 tests. Shrinkage with apeglm served only to rank effect sizes.
+
+## How stable were the findings? {#sensitivity}
+
+**Omitting one library at a time.** Of the original @@hits@@ discoveries, 6,292 kept their direction in all 16 refits. Only 5,272 passed the significance threshold every time. MYCN's log₂ interaction ranged from −0.487 to −0.436. For KLF5, omitting SRR6127400 moved the estimate from −2.296 to −0.372. We retained that library and treat the KLF5 magnitude as uncertain.
+
+![The omission checks distinguish the stability of direction from the stability of statistical significance.](omission-stability.png){fig-alt="Discovery retention across single-library omissions and the marked change in KLF5 after removing SRR6127400."}
+
+**Changing the assumed fragment length.** With alternative means of 140 and 190 bp, 6,291 original discoveries kept their direction and 5,787 also stayed significant in both refits. MYCN changed little. The 24 h TP53 estimate lost precision at 190 bp and its adjusted P rose to 0.147. Its interaction remained significant. These checks reuse the same samples and leave the primary discovery list intact.
+
+## Which pathways stood out? {#pathways}
+
+We ranked all @@n@@ coding genes by their signed interaction Wald statistics, including genes filtered from gene-level adjustment. Of 1,403 eligible Reactome v98 sets, 415 met the exploratory 5% FDR threshold. Both pathways named before testing were enriched toward positive interactions.
+
+::: {.table-wrap}
+| Prespecified pathway | Members | NES | Adjusted P | Leading edge |
+|:---|---:|---:|---:|---:|
+@@pathways@@
+:::
+
+The normalized enrichment score (NES) measures concentration toward one end of the ranking. The leading edge contains the members contributing to the peak. The two pathways shared 16 leading-edge genes. CDK2 illustrates how an early reduction can fade by 24 h, producing a positive interaction.
+
+![Both prespecified gene sets peaked toward the positive end of the interaction ranking.](pathway-curves.png){fig-alt="G2/M checkpoints and transcriptional regulation by TP53 have positive normalized enrichment scores of 2.07 and 1.51."}
+
+![Treatment effects for the 16 genes shared by both leading edges. Selection on the interaction favors genes with changing effects.](pathway-shared.png){fig-alt="Paired estimates of drug versus control at each harvest for 16 genes, including CDK2 and TP53."}
+
+We used fgseaMultilevel with weight 1, seed 104526, one worker and 15–500 genes per set. All eligible sets shared one Benjamini–Hochberg correction. Reversing the ordering of ties left both focal leading edges unchanged. The significant sets formed 47 overlap groups, one containing 296 sets. Their shared membership and gene correlations limit the number of distinct mechanisms we can infer.
+
+## What remains uncertain
+
+The results describe **relative RNA abundance in one cell line**. Changes in cell composition or RNA concentration could contribute. Two harvests cannot locate response onset or a peak. The findings cannot establish a change in total RNA per cell, p53 activation, checkpoint arrest, direct LSD1 mediation or patient benefit. The original paper examined related signatures using these samples. Independent replication would require separate exposures.
+
+## Evidence and sources {#sources}
+
+This report rebuilds the results from archived estimates. It does not rerun raw-read quantification or fit new models. The linked records require internet access. The figures and searchable gene data are embedded.
+
+- [Study design and sample records · GEO GSE104526](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104526) and [Gupta et al., 2018](https://doi.org/10.18632/oncotarget.24035)
+- [Statistical analysis plan](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/blob/511901a/docs/statistical-analysis-plan.md) and [versioned evidence](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/tree/511901a/metadata)
+- [Salmon](https://doi.org/10.1038/nmeth.4197), [tximport](https://doi.org/10.12688/f1000research.7563.2) and [DESeq2](https://doi.org/10.1186/s13059-014-0550-8)
+- [Reactome v98](https://doi.org/10.5281/zenodo.24067822) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [fgsea](https://bioconductor.org/packages/release/bioc/vignettes/fgsea/inst/doc/fgsea-tutorial.html) and [gene correlation in pathway tests](https://doi.org/10.1093/nar/gks461)
+
+[Analysis snapshot 511901a · Study GSE104526 · 16 libraries]{.endnote}

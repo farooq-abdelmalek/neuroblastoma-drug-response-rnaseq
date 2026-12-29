@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a standalone Quarto report, searchable gene estimates, clean-checkout instructions and a manual evidence audit.
+
 - Reconcile all 1,403 Reactome results, archive both focal leading edges and add Figures 20–22. Update the workflow diagram.
 
 - Audit Phase 11 eligibility and add a single signed Reactome enrichment analysis with independent score, leading-edge and multiple-testing checks.
