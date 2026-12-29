@@ -1,0 +1,53 @@
+{
+  "tested": 1403,
+  "significant": 415,
+  "components": 47,
+  "missing_log2err": 0,
+  "focus": {
+    "R-HSA-69481": {
+      "pathway": "R-HSA-69481",
+      "name": "G2/M Checkpoints",
+      "focus": "1",
+      "size": "155",
+      "ES": "0.535158446926397",
+      "NES": "2.06926561262788",
+      "pval": "2.23926346408075e-09",
+      "padj": "5.17200283082679e-08",
+      "log2err": "0.774939030136436",
+      "component": "R-HSA-109581",
+      "leading_n": 88,
+      "flagged_n": 0
+    },
+    "R-HSA-3700989": {
+      "pathway": "R-HSA-3700989",
+      "name": "Transcriptional Regulation by TP53",
+      "focus": "1",
+      "size": "356",
+      "ES": "0.357164432102898",
+      "NES": "1.50669692556767",
+      "pval": "4.27743398806728e-05",
+      "padj": "0.000342927993443337",
+      "log2err": "0.557332238758646",
+      "component": "R-HSA-109581",
+      "leading_n": 114,
+      "flagged_n": 0
+    }
+  },
+  "hashes": {
+    "ranking.tsv": "152972efa953d33c83c067081edc9e30ae5b83fffde1543c7038dda37dd4f31d",
+    "membership.tsv": "b7996ad4410ec99c4a1c94485fee4822327efce8a72081f97ecc33f568501052",
+    "genes.tsv": "0e2eb489fabfa4d53b54b93226750e36812d25b9d79a5aee0bc13aab5abf0f7b",
+    "eligibility.tsv": "87cb6501cedfd57c34d95d1fbe8178d03b10e1ff294b9b01eb7c608d635886bf",
+    "inputs.json": "0ef730d29bb223e539b3e64246b79ca5425943307697355d7db7bf24701eaa69",
+    "revision.txt": "affa36e23ea1e98479c99809693a370aa4360365f8e060097b1999b41d6c9044",
+    "docker.version": "db4ba0a89ba3c63cd68d4eb99ccf9e51bd122c7d3c2e03f79e91d251fb5300ab",
+    "nextflow.version": "799aee9c6e1fe58e8de266d0ad3e0fd49f86b3c2754d50934e87331837a5147e",
+    "trace.tsv": "50ffbc2bef479bf2a1ca863e4d09e6e41b64fdc9a084eddf0b40bd157f830465",
+    "fit/fgsea.tsv": "8d2149da526be92dc60ac4cbeda1e4bc06d2e55556a12677977d8d9accdb4651",
+    "fit/session.txt": "ab7a042f077e954cc40b3e1cd1ca6096c590ff0d8d69930456da73b13722953e",
+    "fit/analysis.log": "dbe25d90dc92ccd296788c57fd6fab04168a342a5da662db1be386dc51f4dba1",
+    "fit/peak.txt": "1d55c32d0dabf0c2373f8cee909f8d663968e16de022864227f6d733d1871665",
+    "results.tsv": "90a170f88f4d11c3790c9110cf0982a1f443731042f798314ee56a69d4a8486f",
+    "links.tsv": "4439d048d0654b21f1f7ec013f303ab543918e1ba1cac8b582b86bd2b197e1cd"
+  }
+}

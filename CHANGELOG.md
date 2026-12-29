@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reconcile all 1,403 Reactome results, archive both focal leading edges and add Figures 20–22. Update the workflow diagram.
+
 - Audit Phase 11 eligibility and add a single signed Reactome enrichment analysis with independent score, leading-edge and multiple-testing checks.
 
 - Reconcile fragment-length sensitivity for 17,845 genes across three contrasts. Archive the two refits and add Figure 19 with joint retention and TP53 uncertainty.

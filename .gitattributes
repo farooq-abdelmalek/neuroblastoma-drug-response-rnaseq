@@ -31,3 +31,4 @@ metadata/de/*.xz -text
 metadata/de/receipt.json -text
 metadata/omission/* -text
 metadata/fragment_fit/* -text
+metadata/pathways/* -text

@@ -1,0 +1,30 @@
+{
+  "components": 47,
+  "direct_link": false,
+  "flagged_edges": 0,
+  "largest_component": 296,
+  "negative": 26,
+  "peaks": {
+    "R-HSA-3700989": {
+      "edge_symmetric_difference": 0,
+      "rank": 2789,
+      "reverse_tie_ES": 0.357164432103
+    },
+    "R-HSA-69481": {
+      "edge_symmetric_difference": 0,
+      "rank": 4260,
+      "reverse_tie_ES": 0.535158446926
+    }
+  },
+  "positive": 389,
+  "shared_leading": 16,
+  "shared_members": 53,
+  "significant": 415,
+  "signs_4h_24h": {
+    "++": 52,
+    "-+": 116,
+    "--": 18
+  },
+  "tested": 1403,
+  "unique_leading": 186
+}

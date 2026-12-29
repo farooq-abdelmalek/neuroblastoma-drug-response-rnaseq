@@ -23,8 +23,11 @@ Run these commands from the repository root. The published PNGs are checked in, 
 | [17 / Gene profiles](de-heatmap.png) | Normalized counts, interaction estimates, apeglm results and lanes | Same command as 13 |
 | [18 / Library omissions](omission-stability.png) | [Omission statistics and retention counts](../../metadata/omission/) | `python3 scripts/plot_omission.py` |
 | [19 / Fragment-length sensitivity](fragment-sensitivity.png) | [Paired refits and overlap](../../metadata/fragment_fit/), [primary estimates](../../metadata/de/) | `python3 scripts/plot_fragment_fit.py` |
+| [20 / Reactome overview](pathway-overview.png) | [All eligible pathways](../../metadata/pathways/results.tsv) | `python3 scripts/plot_pathways.py` |
+| [21 / Focal enrichment curves](pathway-curves.png) | [Interaction ranks](../../metadata/de/), [frozen sets](../../metadata/reactome/), [fgsea results](../../metadata/pathways/) | Same command as 20 |
+| [22 / Shared leading edges](pathway-shared.png) | [Focal genes and time-specific estimates](../../metadata/pathways/focal.tsv) | Same command as 20 |
 
-Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-19, and base R with grid (tested with 4.6.1) for figure 02. Figures 01 and 09-17 use the primary results and require a Git checkout. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
+Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-22, and base R with grid (tested with 4.6.1) for figure 02. Use a Git checkout for the evidence checks. The Windows render uses Georgia Bold, Arial and Consolas. Python can fall back to Liberation or DejaVu fonts and R to system serif, sans and mono families. Font substitution can change spacing.
 
 ## Reading the analytical figures
 
@@ -38,6 +41,9 @@ Use Python with Pillow (tested with 13.0.0) for figures 01 and 03-19, and base R
 | 17 | Blue and terracotta indicate lower and higher expression relative to the gene’s own mean on the log scale. Ivory marks zero. The scale saturates at ±2 standard deviations. |
 | 18 | A terracotta square identifies the omission with the largest KLF5 shift. A charcoal line marks the full model. |
 | 19 | Open blue circles represent 140 bp, filled charcoal circles 150 bp and terracotta squares 190 bp. Horizontal lines show pointwise 95% Wald intervals. The TP53 example was chosen after reviewing the results. |
+| 20 | The four lowest adjusted P values in each direction are shown. Terracotta circles mark positive normalized scores and blue squares mark negative scores. Full labels are in the results table. |
+| 21 | Each tick marks a ranked pathway member. Terracotta marks the leading edge up to the peak. The curves show raw running scores and the numbers on the left show normalized scores. |
+| 22 | Blue circles show 4 h and terracotta squares 24 h. All 16 shared genes appear in decreasing order of the unshrunken interaction estimate. CDK2 is a post hoc illustration. |
 
 ## Conventions for future figures
 

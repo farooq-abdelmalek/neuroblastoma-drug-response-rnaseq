@@ -14,11 +14,17 @@ The HCI-2509 to DMSO expression ratio changed between 4 and 24 hours for **6,294
 
 ![Six examples of time-specific effects and interaction estimates with pointwise confidence intervals.](docs/figures/interaction-effects.png)
 
-Explore the [MA plots](docs/figures/de-ma.png), [volcano plots](docs/figures/de-volcano.png) and [gene expression heatmap](docs/figures/de-heatmap.png). The [figure guide](docs/figures/README.md) explains the scales, colors and commands for all 19 figures.
+Explore the [MA plots](docs/figures/de-ma.png), [volcano plots](docs/figures/de-volcano.png) and [gene expression heatmap](docs/figures/de-heatmap.png). The [figure guide](docs/figures/README.md) explains the scales, colors and commands for all 22 figures.
 
 The [results review](docs/phase9-review.md) covers the 17,845 genes, multiple testing, influence checks and [full tables](metadata/de/). These estimates measure relative expression in NGP cells. The [Reactome mapping](metadata/reactome/README.md) was frozen before the [gene tests](docs/phase9-differential.md).
 
-The [exploratory pathway analysis](docs/phase11-pathways.md) uses all 17,845 interaction statistics. Of 1,403 eligible Reactome pathways, the two prespecified focal sets cover TP53 transcriptional regulation and G2/M checkpoints. Enrichment results are pending.
+## Which pathways show a changing drug response?
+
+Both prespecified Reactome sets were enriched toward positive interactions. For these genes, the HCI-2509 to DMSO expression ratio tended to rise between 4 h and 24 h. G2/M checkpoints had a normalized enrichment score of **+2.07** (adjusted P = 5.17 × 10⁻⁸) and transcriptional regulation by TP53 scored **+1.51** (adjusted P = 3.43 × 10⁻⁴). These RNA patterns alone cannot demonstrate checkpoint arrest or p53 activation.
+
+![Running enrichment curves for G2/M checkpoints and transcriptional regulation by TP53. Both peak toward positive interactions.](docs/figures/pathway-curves.png)
+
+The [exploratory analysis](docs/phase11-pathways.md#results) found 415 of 1,403 pathways at 5% FDR. Many pathways share genes. See the [overview](docs/figures/pathway-overview.png), [16 shared leading-edge genes](docs/figures/pathway-shared.png) and [full results](metadata/pathways/results.tsv).
 
 ## Sensitivity analysis
 
@@ -32,7 +38,7 @@ With assumed mean fragment lengths of 140 and 190 bp, **6,291 of the 6,294 prima
 
 ## Study workflow
 
-![Four groups of four libraries, each split evenly across two lanes. Quantification, gene-level QC, interaction tests and sensitivity analyses are complete. Pathway analysis is planned.](docs/figures/workflow.png)
+![Four groups of four libraries, each split evenly across two lanes. Quantification, gene-level QC, interaction tests, sensitivity checks and exploratory pathway analysis are complete.](docs/figures/workflow.png)
 
 The [acquisition audit](docs/phase4-acquisition.md) covers 16 SRA-derived FASTQs (340,194,313 reads, 16.34 GiB). All local FASTQ hashes matched. [Raw read QC](docs/phase5-qc.md) retained all 16 libraries untrimmed. The [Salmon index](docs/phase6-index.md) passed its reference checks. The [pilot](docs/phase7-pilot.md) and [batch](docs/phase7-batch.md) quantified all 16 libraries.
 
