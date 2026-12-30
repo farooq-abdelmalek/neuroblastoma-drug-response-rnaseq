@@ -1,12 +1,32 @@
-# Environment and runtime validation
+# Computing environment
 
-## Boundaries
+## Checking the published results
 
-The Windows staging repository can be inspected with Git and base R. It cannot certify Linux or container execution. The target is Ubuntu WSL2 with Docker Desktop WSL integration, Java 21 LTS and Nextflow 26.04.9. No paid services, HPC jobs, large files or biological containers are required for this phase.
+A full Git clone and Python 3.12 are sufficient to [verify the archived results](reproduction.md). Some checks use the commit history, so a ZIP download will not work for those checks.
 
-The target local execution root is ~/projects/bulk-rnaseq/. Keep the repository, work, data, references and results as separate siblings. Check backing-drive free space in Windows and available Linux filesystem space before committing to that layout. Keep at least 30 GiB free on the underlying host drive. The approved study needs about 14.90 GiB compressed and an estimated 49.90 GiB peak.
+```bash
+git clone https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq.git
+cd neuroblastoma-drug-response-rnaseq
+python3 scripts/study_report.py --check
+```
 
-## 1. Check from an interactive Windows PowerShell
+Rendering the HTML report also requires Quarto CLI 1.10.18. The [independent statistical checks](phase13-audit.md#reproduce-the-checks) used base R 4.6.1. Neither task requires the raw reads.
+
+## Original analysis environment
+
+The study ran on Ubuntu 26.04.1 LTS under WSL2 with Docker Desktop, OpenJDK 21 and Nextflow 26.04.9. The initial design checks ran on Windows with R 4.6.1. The [runtime record](phase3-runtime.md) lists the versions and describes the original transfer of Git history to Ubuntu by bundle. The public clone above contains that history.
+
+For a separate run, place the checkout under `~/projects/bulk-rnaseq/` alongside `data/`, `references/`, `work/` and `results/`. The original checkout was named `ngp-hci2509-rnaseq`. The scripts locate those directories relative to the checkout. See the [full rerun requirements](reproduction.md#what-a-full-rerun-requires) for checks tied to the original files and run records.
+
+### Disk space
+
+Check the physical drive holding Ubuntu's virtual disk and the location of Docker Desktop's disk image. The original Ubuntu filesystem reported 952 GiB available while the Windows host had only 101 GiB free.
+
+The initial estimate of 49.90 GiB included 14.90 GiB for ENA FASTQs and 35 GiB for computation. The regenerated SRA files occupied 16.34 GiB. Keep a further **30 GiB free on the host** and use the [acquisition limits](acquisition.md) for the chosen download route.
+
+### Windows and Ubuntu checks
+
+In PowerShell, check that Ubuntu uses WSL version 2 and that Docker reports both a client and a server. Replace `C` with the backing drive if it differs.
 
 ```powershell
 wsl --list --verbose
@@ -14,14 +34,14 @@ docker version
 Get-PSDrive C
 ```
 
-Launch Docker Desktop manually if the daemon is not running. In Docker Desktop settings enable WSL integration for the intended Ubuntu distribution. Confirm version 2 in the WSL listing; do not convert or reinstall a distro without reviewing existing workloads.
+Start Docker Desktop if needed and enable [WSL integration](https://docs.docker.com/desktop/features/wsl/) for the Ubuntu distribution. Review existing workloads before converting or reinstalling a distribution.
 
-## 2. Check from Ubuntu
+In Ubuntu, check the available resources, software and network access. The example assumes that the backing drive is mounted at `/mnt/c`.
 
 ```bash
 uname -a
 cat /etc/os-release
-df -h "$HOME"
+df -h "$HOME" /mnt/c
 free -h
 nproc
 git --version
@@ -31,40 +51,16 @@ getent hosts github.com
 getent hosts registry-1.docker.io
 ```
 
-If Java 21 is absent, use the distribution package manager (e.g. on supported Ubuntu, openjdk-21-jre-headless); this requires network access and user authorization to install packages. Install Nextflow using its official instructions and set `NXF_VER=26.04.9`. Verify with `NXF_VER=26.04.9 nextflow -version`. No system configuration changes were executed by the staging workflow.
+If Java 21 is missing, a suitable Ubuntu package is `openjdk-21-jre-headless` where available. Installation needs network access and package installation privileges. Follow the [Nextflow installation guide](https://training.nextflow.io/latest/envsetup/02_local/) and verify the study version with `NXF_VER=26.04.9 nextflow -version`. The original machine's default was 26.10.5.
 
-## 3. Migrate the Git history
+### Test Nextflow and Docker
 
-The separate Git bundle contains all local commits. Copy the bundle to a location Ubuntu can read. From Ubuntu, substitute the actual bundle location and run:
-
-```bash
-mkdir -p "$HOME/projects/bulk-rnaseq"
-cd "$HOME/projects/bulk-rnaseq"
-git clone /path/to/ngp-hci2509-rnaseq.bundle ngp-hci2509-rnaseq
-cd ngp-hci2509-rnaseq
-git log --oneline
-git status --short
-```
-
-Cloning from a bundle creates a local-path origin; remove that origin using `git remote remove origin` after verification. Configure repository-local author name and GitHub-provided noreply email before further commits. Never add a GitHub origin or push without authorization.
-
-## 4. Validate the runtime
-
-Run from the repository root in Ubuntu:
+From the checkout in Ubuntu, run the [smoke test](../scripts/smoke.sh).
 
 ```bash
 bash scripts/smoke.sh
 ```
 
-The script verifies Nextflow version, Docker connectivity, pulls only the small smoke image at the immutable digest verified in phase3-runtime.md, records the digest and uses that image for both runs. It checks the published synthetic output against the input on the initial run and with resume. Inspect the second log for CACHED. Outputs and logs are ignored under .smoke/. A successful run demonstrates basic execution and caching only. The smoke image is not the final scientific environment. Both the initial run and digest-pinned rerun passed, including cached resumes. See phase3-runtime.md.
+The script selects [Nextflow 26.04.9](https://github.com/nextflow-io/nextflow/releases/tag/v26.04.9) and pulls `ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09`. The task requests 1 CPU and 256 MB of memory. It copies a synthetic file, repeats the workflow with `-resume` and checks the output bytes on both runs. The second log must show a cached task. Logs and outputs stay under `.smoke/`.
 
-R 4.6.1 base-R design tests were verified in Windows. Repeat in Linux when R is available or in an approved R container. Bioinformatics containers will use pinned versions and verified image digests before their first use. Full resource limits must be validated before biological work; the smoke task requests 1 CPU and 256 MB.
-
-## Sources
-
-- [Nextflow release 26.04.9](https://github.com/nextflow-io/nextflow/releases/tag/v26.04.9)
-- [Nextflow training manual installation](https://training.nextflow.io/latest/envsetup/02_local/)
-- [Nextflow resource management](https://training.nextflow.io/latest/config_exec/02_resources_and_retries/)
-- [Ubuntu official container tags](https://hub.docker.com/_/ubuntu)
-- [Docker Desktop WSL integration](https://docs.docker.com/desktop/features/wsl/)
-- [Git commit email](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+Both the initial test and the digest-pinned repeat passed. This checks file staging, container execution, publishing and cache reuse. Each analysis stage has its own images and [resource requirements](https://training.nextflow.io/latest/config_exec/02_resources_and_retries/). The smoke test does not measure capacity for indexing or quantification.

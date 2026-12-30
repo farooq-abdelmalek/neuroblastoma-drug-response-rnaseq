@@ -2,92 +2,29 @@
 
 ## Unreleased
 
-- Add a graphical abstract, revise the report and distinguish archived verification from raw-read reanalysis. License the original code under MIT. The analysis plan and archived evidence are unchanged.
+### Study findings
 
-- Check the archived gene, sensitivity and pathway results in base R. Clarify the limits of the MYCN finding across assays.
+- **28 December 2026.** The [lane-adjusted DESeq2 analysis](docs/phase9-review.md) identified 6,294 of 17,845 genes with evidence that the relative response to HCI-2509 differed between 4 and 24 hours at 5% FDR. The analysis separated the interaction test, pooled time-specific tests and apeglm estimates for display. KLF5 showed sensitivity to one observation.
+- **28–29 December.** The [sensitivity analysis](docs/phase10-sensitivity.md) reproduced the full model, omitted each library in turn and repeated quantification with fragment means of 140 and 190 bp. Of the 6,294 primary discoveries at 150 bp, 5,787 retained their direction and met the adjusted P threshold in both refits. The primary list stayed unchanged.
+- **29 December.** The [exploratory Reactome analysis](docs/phase11-pathways.md) ranked all 17,845 genes by the signed interaction statistic. Of 1,403 pathways, 415 met the 5% FDR threshold. The archive includes the leading genes for both prespecified pathways and checks of enrichment scores and multiple-testing corrections.
 
-- Add a standalone Quarto report, searchable gene estimates, clean-checkout instructions and a manual evidence audit.
+### Data and analysis methods
 
-- Reconcile all 1,403 Reactome results, archive both focal leading edges and add Figures 20–22. Update the workflow diagram.
+- **23 December 2026.** The [statistical plan](docs/statistical-analysis-plan.md) defined the study design and hypotheses. Regression tests checked the design. The [WSL2 smoke test](docs/phase3-runtime.md) verified Nextflow execution and cache reuse with a digest-pinned Ubuntu image.
+- **24 December.** ENA metadata matched the saved manifest, but the FASTQ download failed. The [SRA pilot](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/commit/3b1cc9fb57c36743b5095ba35e86c0340de9a451) established an alternative using NCBI SRA Toolkit 3.4.1. The [completed acquisition](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/commit/c1bf573f6fbad5f2febcab6089c09de20eb329bb) reused the pilot and verified all 16 FASTQs. The [audit record](docs/phase4-acquisition.md) includes archive identities and per-file checksums.
+- **25 December.** The [quality review](docs/phase5-review.md) reconciled FastQC and MultiQC results, checked every read header and retained all 16 libraries without trimming. Both lanes contained all four groups. The model included lane under the prespecified blocking rule.
+- **27 December.** A [single-library pilot](docs/phase7-pilot.md) checked library orientation and abundance estimates. The [serial Nextflow workflow](docs/phase7-review.md) verified all 16 Salmon outputs. Length-aware gene import and [sample quality checks](docs/phase8-review.md) retained the full cohort.
+- **28 December.** The [Reactome 98 mapping](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/commit/cdedd4f524dbc5905dc8d3092c3f28fc4840c97a) was fixed before gene testing. [Four timing trials](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/commit/9b7609f715d977f94490387ee0c00aebf7a15a41) compared Salmon at four and eight threads. Per-library checkpoints allowed both alternative fragment-length runs to resume.
 
-- Audit Phase 11 eligibility and add a single signed Reactome enrichment analysis with independent score, leading-edge and multiple-testing checks.
+### Reference construction
 
-- Reconcile fragment-length sensitivity for 17,845 genes across three contrasts. Archive the two refits and add Figure 19 with joint retention and TP53 uncertainty.
+- **25 December 2026.** Offline import resolved an EBI connection failure. The [GENCODE v50 checks](docs/phase6-reference.md) confirmed agreement on all three reference products and documented transcripts shared across gene IDs. A [container locale fix](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/commit/92bd89a4befca637fd62cf1d059873b7804ab823) allowed the Salmon 1.12.0 synthetic pilot to complete.
+- **25–26 December.** The [first MashMap 2 control](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/commit/13dc7bf4eae69f2376cb219bf9c694e2736297f2) returned no matches because its sketch window exceeded the available k-mers. Adding synthetic background restored the expected match. The chromosome 22 search then reached its 20-minute limit. The [checkpointed retry](docs/phase6-decoy-shard.md) completed the first batch and allowed a comparison of runtime and sequence overlap with [minimap2](docs/phase6-alignment-comparison.md).
+- **26 December.** A [four-way simulation](docs/phase6-decoy-validation.md) compared transcript-only, MashMap, minimap2 and combined references. After a [capacity test](docs/phase6-capacity.md), the [expanded chromosome 22 screen](docs/phase6-scale.md) reused ten saved batches and accounted for duplicate decoys. The chromosome 1 run used a 6 GiB container limit.
+- **26–27 December.** The [genome search](docs/phase6-genome.md) covered all 194 primary contigs, reusing verified chromosome 1 and 22 searches. The [Salmon index audit](docs/phase6-index.md) checked file hashes, duplicate assignments and sequence ambiguity across 9,084 genomic probes.
 
-- Verify both alternate Salmon cohorts. Add gene-level refits on the original gene set, with checks of effect direction, rank, missing estimates and adjusted decisions.
+### Reporting and verification
 
-- Record four Salmon timing trials and add resumable, serial quantification for both alternative fragment lengths. The primary 150 bp results remain unchanged.
-
-- Archive the 16 omission checks and illustrate KLF5 sensitivity in Figure 18. Add an isolated Salmon timing comparison at four and eight threads.
-
-- Add a Phase 10 full-model reproduction check, 16 sequential library omissions and an audit of sign changes, shifts, rank correlations and unavailable estimates.
-
-- Refine ten QC and expression figures, document the analytical palette and label reproducibly selected genes on the volcano plots. The underlying estimates and tests are unchanged.
-
-- Archive and verify 17,845 gene results, report 6,294 interactions, flag KLF5 for sensitivity checks and add Figures 13-17.
-
-- Freeze Reactome 98 and add the lane-adjusted DESeq2 interaction workflow, pooled secondary tests and separate apeglm display estimates.
-
-- Audit gene-level sample profiles and retain all 16 libraries. Add Figures 10–12 and update the workflow.
-
-- Add a two-step Nextflow workflow for gene-level import and blind sample QC. Verify all 16 Salmon estimates and preserve the complete gene summaries.
-
-- Reconcile all 16 primary quantifications, add Figure 09 and update the workflow. Preserve the full cohort for gene-level QC.
-
-- Archive the first study quantification and add serial Nextflow tasks with independently verified checkpoints for the remaining libraries.
-
-- Start Phase 7 with a single-library Salmon workflow, read-only inputs, automatic library type inference and offline checks on the pilot outputs.
-
-- Reconcile the final reference audit against all 9,084 genomic probe outcomes and document sequence ambiguity in Figure 08.
-
-- Archive the verified Salmon index report, update Figure 01 and add offline and local checks for index integrity and probe ambiguity.
-
-- Record the 194-contig candidate assembly and Figure 07. Add a bounded Salmon index build with duplicate reconciliation, synthetic probes and artifact hashes.
-
-- Record chromosome 1 results and add resumable extended candidate assembly across 194 primary contigs, reusing verified chromosome 1 and 22 searches.
-
-- Audit the completed chromosome 22 comparison, plot Figure 06 and prepare reusable chromosome 1 candidates under a 6 GiB container limit.
-
-- Reconcile duplicate decoys against exact sequences, Salmon cluster IDs and the index log. Support a retry using only the ten saved discovery batches.
-
-- Record all-target capacity results and add a checkpointed chr22 screen that reuses the known-origin test panel.
-
-- Archive the paired pilot, reconcile the four arms and add Figure 05. Add a temporary full-target capacity check with the existing chr22 pilot decoys.
-
-- Add a paired simulation comparing transcript-only, MashMap, minimap2 and combined reference indexes on the first chromosome 22 batch.
-
-- Archive the paired chromosome 22 pilot and plot mapper runtime, peak memory and directional region overlap in Figure 04.
-
-- Record exact sequence sharing within the first batch and add a reference-only minimap2 comparison with alignment validation.
-
-- Add a study workflow diagram and a common visual style for the lane QC and simulated decoy figures.
-- Archive the first chromosome 22 batch measurements and pause scaling for runtime and specificity review.
-
-- Add a sequence diagram and measured read totals from the Phase 6B synthetic pilot.
-- Checkpoint whole-transcript searches on chromosome 22 within a 20-minute search budget per launch. Document the control result, timeout and restart procedure.
-
-- Diagnose the empty MashMap 2 control at 13dc7bf. Record the observed window sizes, add independent synthetic background and verify the identity of each positive match before indexing.
-
-- Record the verified synthetic assignments and chromosome 22 resource measurements. Add the first candidate compact-decoy shard using MashMap 2 and whole-transcriptome queries.
-
-- Handle Salmon 1.12.0's numeric logging locale inside the isolated pilot container. Check the locale before indexing and record the runtime script hash.
-
-- Record agreement on all three GENCODE reference products. Add a synthetic Salmon test and chromosome 22 MashMap resource pilot pending WSL execution.
-
-- Pin the compressed GENCODE v50 inputs. Support offline import when WSL cannot reach EBI and report transcript sequences shared across gene IDs.
-
-- Add a reproducible R figure for lane and duplication QC. Start Phase 6 with GENCODE release 50 source verification and transcript-to-gene preparation.
-
-- Verify full FASTQ lane counts and the corrected synthetic fixture. Apply the prespecified technical block rule before expression analysis. Retain all 16 libraries untrimmed.
-
-- Reconcile raw FastQC and MultiQC metrics across 16 libraries. Record the untrimmed retention decision, validate candidate lane contrasts, and provide full-header lane verification.
-
-- Close Phase 4 after the Ubuntu rehash and GitHub synchronization at c1bf573. Add Phase 5 raw QC workflow and offline report checks pending live pilot.
-
-- Establish the repository, register the approved scientific design, and add design regression tests.
-- Prepare and verify a containerized infrastructure smoke workflow and cached rerun in Ubuntu WSL2. Pin the retrieved image digest for reproducibility.
-
-- Add frozen ENA file manifest, exact live-metadata reconciliation, resumable transfer and integrity verification with offline regression tests.
-- Add isolated single-run SRA fallback pilot and synthetic tests; pin the user-verified NCBI SRA Toolkit 3.4.1 image. Full acquisition remains pending pilot results.
-- Record successful real pilot and prepare sequential SRA batch workflow with source identity freezing, pilot reuse, explicit verified-archive cleanup and storage cap.
-- Record and audit the completed 16-run acquisition, including exact public metadata, SRA source identities, and regenerated FASTQ integrity evidence.
+- **25–30 December 2026.** The [figure guide](docs/figures/README.md) documents the workflow diagram, controls, analytical color scales and graphical abstract. Ten quality and expression figures were revised without changing the estimates or tests.
+- **29 December.** The [Quarto report](docs/phase12-report.md) added offline gene lookup. A [manual GitHub Actions workflow](.github/workflows/evidence.yml) checks the archived evidence.
+- **30 December.** An [independent base R audit](docs/phase13-audit.md) checked gene, sensitivity and pathway results and clarified the limits of the MYCN comparison across assays. The [reproduction guide](docs/reproduction.md) distinguishes archived checks from reanalysis of raw reads. The [MIT license](LICENSE) covers the original project code.
