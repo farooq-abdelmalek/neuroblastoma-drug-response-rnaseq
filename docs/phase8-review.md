@@ -1,6 +1,6 @@
 # Phase 8 review — Gene expression profiles
 
-**Decision on 27 December 2026.** Retain all 16 libraries and the planned lane adjustment. The sample profiles warrant a formal drug-by-time test after approval. No differential statistics, gene rankings or pathway results were examined.
+**27 December 2026.** The sample review retained all 16 libraries and the planned lane adjustment for the drug-by-time test. At the time of this decision, no differential statistics, gene rankings or pathway results had been examined.
 
 ## From transcript estimates to coding genes
 
@@ -14,7 +14,7 @@ Of 20,131 annotated protein-coding genes, 2,286 had zero counts in every sample 
 
 The leading two components explain 53.68% and 9.91% of variance among the 500 most variable coding genes. With all 17,845 retained genes they explain 51.91% and 8.71%. Across gene selections, absolute Pearson correlations of corresponding scores are 0.995 and 0.981. These are checks on feature selection using the same samples. PCA signs are arbitrary.
 
-Lane has little linear association with the leading two axes (absolute correlations below 0.06 for both selections). PC3 shows a lane association (absolute correlations 0.674 and 0.771, respectively) and explains 4.84% and 4.77%. Sequencing depth also correlates with PC3 (absolute correlations 0.495 and 0.321). These descriptive associations cannot isolate a technical cause. Both lanes contribute two samples to each group. Retain the full-rank design `~ lane + time * drug` with 11 residual degrees of freedom.
+Lane has little linear association with the leading two axes (absolute correlations below 0.06 for both selections). PC3 shows a lane association (absolute correlations 0.674 and 0.771, respectively) and explains 4.84% and 4.77%. Sequencing depth also correlates with PC3 (absolute correlations 0.495 and 0.321). These descriptive associations cannot isolate a technical cause. Both lanes contribute two samples to each group. The analysis retained the full-rank design `~ lane + time * drug` with 11 residual degrees of freedom.
 
 ## Replicate agreement
 
@@ -39,11 +39,11 @@ The top 100 are selected separately per library. The [Phase 7 shares](phase7-rev
 
 The two libraries with the highest duplication, SRR6127402 and SRR6127403, resemble the other two treated 24 h libraries on the opposite lane. Their group spans both lanes and overlaps the other samples in sequencing depth. Dropping these libraries would remove half the replication in that group without an independent technical reason.
 
-The distribution shifts even after normalization. A concentrated library leaves fewer reads for low-abundance transcripts, which can lower detection. Biological changes, library complexity and composition can all contribute. The counts cannot establish a change in absolute RNA per cell. Retain the prespecified normalization and check its assumptions, influence and fragment-length sensitivity during later analysis. Test the interaction directly before attributing a time-dependent response to any gene.
+The distribution shifts even after normalization. A concentrated library leaves fewer reads for low-abundance transcripts, which can lower detection. Biological changes, library complexity and composition can all contribute. The counts cannot establish a change in absolute RNA per cell. The analysis retained the prespecified normalization. The [model review](phase9-review.md#model-checks-and-limits) examined diagnostics and influence. The formal interaction test addressed time dependence for individual genes.
 
 ## Reproduction
 
 - [Import and QC workflow](phase8-gene-qc.md) and [statistical plan](statistical-analysis-plan.md).
 - Run `python3 scripts/review_gene_qc.py` from the repository root. The audit checks provenance, totals, matrix symmetry, score centering, orthogonality and variance. It also recovers the centered sample Gram matrix from squared distances and checks the first five all-gene PCA axes against it.
 - Add `--local /absolute/path/to/run.directory` for the original WSL run. This checks all 20 recorded artifacts, the input receipt, the installed gene map and the 16 quantification tables against archived hashes. Regenerated runs have separate receipts and timestamps.
-- Run `python3 scripts/plot_gene_qc.py` for Figures 10–12. The plotted summaries contain no gene names or differential statistics. Retain the FASTQs and index for the planned 140 and 190 bp fragment-length analyses.
+- Run `python3 scripts/plot_gene_qc.py` for Figures 10–12. The plotted summaries contain no gene names or differential statistics. The [140 and 190 bp sensitivity analyses](phase10-sensitivity.md#results-across-fragment-lengths) used the original FASTQs and index. Keep both for any repeat quantification.

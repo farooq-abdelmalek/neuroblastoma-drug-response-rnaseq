@@ -1,105 +1,101 @@
 # Scientific and engineering decisions
 
-## Phase 0 — approved
+The primary question was whether the relative response to HCI-2509 in NGP cells changed between 4 and 24 hours. This record follows the choices that shaped that comparison. Dates refer to the original analysis in December 2026.
 
-Local execution is preferred. Budget 4 task CPUs and 8–10 GiB aggregate memory, preserve at least 30 GiB free disk space. The permanent execution location is planned on an Ubuntu WSL2 Linux filesystem under ~/projects/bulk-rnaseq/, subject to verification of backing drive and permissions. Do not use academic HPC without authorization.
+## 23 December | Study selection and analysis plan
 
-## Phase 1 — approved
+**Phases 0–1.** The computational budget assumed local execution under Ubuntu WSL2 in `~/projects/bulk-rnaseq/`. The initial budget allowed four task CPUs, 8–10 GiB of aggregate memory and a 30 GiB free-space reserve. No academic computing cluster was used.
 
-GSE104526 was selected after comparison of 13 studies (12 oncology studies and a technical fallback). The three highest-ranked studies were GSE104526 (88/100), GSE145482 (86/100), GSE145171 (78/100). No published hit counts or significance drove selection. GSE104526 consists of 16 single-end libraries, 340,194,313 archived spots and 15,999,909,777 compressed bytes (~14.90 GiB). The provisional peak disk estimate is ~49.90 GiB. See [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104526) and [ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA412925).
+The selection compared 13 studies, including 12 oncology studies and a technical fallback. The three highest scores were GSE104526 (88/100), GSE145482 (86/100) and GSE145171 (78/100). Published hit counts and significance did not enter the ranking.
 
-## Phase 2 — approved
+[GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104526) and [ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA412925) described 16 single-end libraries for GSE104526. ENA listed 340,194,313 spots and 15,999,909,777 compressed bytes (14.90 GiB). The initial peak storage estimate was 49.90 GiB before the reserve.
 
-The approved plan is preserved verbatim as a historical prespecification in statistical-analysis-plan.md. Its original proposed-status wording reflects its creation date; approval was subsequently granted by the project owner. The treatment-by-time interaction is the primary endpoint, with separate time-specific comparisons secondary. The independence of reported biological replicates and unknown batch structure remain limitations. Use Salmon, tximport, DESeq2 and Reactome/fgsea in later phases; exact tool images and reference checksums will be resolved before use. No expression data have been inspected.
+**Phase 2.** The [statistical analysis plan](statistical-analysis-plan.md) was approved before expression data were inspected. Its original wording records the proposal as written. The primary endpoint was the treatment-by-time interaction. The two time-specific drug comparisons formed a separate secondary family. The plan specified Salmon, tximport, DESeq2 and Reactome enrichment with fgsea. Independence of the reported biological replicates and unrecorded batch effects remain sources of uncertainty.
 
-## Phase 3 - approved and completed
+## 23 December | Runtime verification
 
-Keep the first commits in a local staging repository because WSL access and Docker daemon access failed in the restricted Windows session. Git Bash also failed to create an MSYS runtime object. This is not proof that the user's interactive Ubuntu session is broken. Preserve history through a Git bundle and migrate into Linux after the runtime is checked. Configured Git identity is repository-local, using the account-derived GitHub noreply address; confirm attribution on GitHub before pushing. No external repository has been created and no push authorized.
+**Phase 3.** WSL, Docker and Git Bash were unavailable in the restricted Windows session, so a Git bundle transferred the first four commits to Ubuntu. Git used a repository-local noreply address. Base R 4.6.1 ran the design checks on Windows. The [Ubuntu smoke tests](phase3-runtime.md) used Nextflow DSL2, Nextflow 26.04.9, Java 21 LTS and Docker.
 
-Use Nextflow DSL2 and Docker. Target Nextflow 26.04.9 and Java 21 LTS. The owner retrieved the dated Ubuntu image, verified its digest, and passed the initial workflow and cached rerun. The configuration now pins that digest; the revised harness requires a final Ubuntu rerun. See phase3-runtime.md. Base R 4.6.1 supports the existing design checks; the biology toolchain remains deliberately uninstalled until its corresponding phases. The code license awaits an owner decision.
+The initial run identified the Ubuntu image digest. The repeat pinned that digest and recorded `SMOKE_COPY` as submitted and then cached under `[a9/8c0e52]` in `.smoke/check.P0642crv`. GitHub matched the fifth commit, `1d96118e0d4b33b3c5a5a9ed24717b0c78c70995`. Renaming the then-private repository to `neuroblastoma-drug-response-rnaseq` changed the origin URL while preserving the original checkout name. The download checks subsequently verified the backing drive.
 
-The owner confirmed the post-pin smoke rerun passed, with submitted and cached SMOKE_COPY task [a9/8c0e52] and evidence .smoke/check.P0642crv. Five commits were pushed; HEAD 1d96118e0d4b33b3c5a5a9ed24717b0c78c70995 was verified on GitHub. The owner authorized renaming the private repository to neuroblastoma-drug-response-rnaseq. The permanent local directory retains its original name; the origin URL was updated and worktree remained clean. Physical backing-volume confirmation carries forward as the mandatory Phase 4 download preflight.
+## 24 December | Read acquisition
 
-## Phase 4 - approved and completed
+**Phase 4.** The initial plan favored ENA's compressed FASTQs so each file could be verified against its published length and MD5. The downloader compared the 16-file manifest with the live report and supported sequential, resumable HTTPS transfers, gzip checks and atomic renaming. Metadata matched, but direct FASTQ transfers failed.
 
-Use the ENA generated compressed FASTQs rather than regenerating from SRA, to preserve the published lengths and checksums. Compare the frozen 16-file manifest to the live ENA file report before transfer. Use sequential resumable HTTPS downloads, independent length/MD5/gzip validation, and atomic promotion of verified partial files. No biological samples or runs may be excluded without review. Actual FASTQ record counts, length distributions and sequence quality belong to Phase 5.
+The [replacement route](acquisition.md) retrieved the same 16 accessions from NCBI SRA Open Data with a pinned SRA Toolkit 3.4.1 image. The batch recorded S3 object identities, validated each archive and scanned every regenerated FASTQ record. The S3 multipart ETag identifies the object. Separate SHA-256 values identify the archive and regenerated file. The ENA MD5 applies only to the ENA file.
 
-Superseding implementation decision (24 December 2026): direct ENA data transfers failed despite matching live metadata. Use the same 16 accessions from the NCBI public SRA Open Data archive, pinned NCBI SRA Toolkit 3.4.1, and archive validation plus complete FASTQ record validation. Freeze S3 object identities and record archive and FASTQ SHA-256 (multipart ETag is not a file MD5; regenerated FASTQs need not match ENA byte hashes). The pilot was successful and reused. All 16 were subsequently validated, 340,194,313 reads, 17,009,715,650 bases, 17,547,811,763 compressed bytes (16.34 GiB). No run excluded. The owner executed explicit temporary-archive cleanup; observed raw data 17G (`du -sh`), scratch 184K and pilot 24K, 83G free on the Windows backing volume. The 25 GiB retained-data cap was met. Record-level validation is distinct from Phase 5 analytical quality assessment. See phase4-acquisition.md and metadata/acquisition/ for evidence.
+The batch reused the successful pilot and excluded no runs. The [acquisition audit](phase4-acquisition.md) and [archived records](../metadata/acquisition/) account for 340,194,313 reads, 17,009,715,650 bases and 17,547,811,763 compressed bytes (16.34 GiB), within the 25 GiB cap. After verified temporary archives were removed, `du -sh` showed 17G of reads, 184K of scratch data and 24K of pilot files. The Windows drive had 83G free.
 
-## Phase 5 - approved, 25 December 2026
+## 25 December | Library quality and sequencing lane
 
-Retain all 16 single-end libraries untrimmed, without deduplication. Revisit SRR6127402 and SRR6127403 during mapping and expression diagnostics. The [full-header lane counts](../metadata/qc/lane_counts.tsv) establish two lanes crossed with treatment and time. Apply the predeclared rule for crossed blocks using `~ lane + time * drug`. See [the dated review](phase5-review.md) for contrast order, limitations and the completed smoke rerun. No gene statistics were inspected. GitHub synchronization at 2774679 was confirmed by the owner.
+**Phase 5.** The [quality review](phase5-review.md) retained all 16 libraries without trimming or deduplication. SRR6127402 and SRR6127403 had the highest duplication estimates and received [additional scrutiny](phase7-review.md#follow-up-on-duplication) during quantification.
 
-## Phase 6 - approved and completed, 27 December 2026
+The [full-header counts](../metadata/qc/lane_counts.tsv) showed that each treatment and time combination had two libraries per lane. This met the [prespecified rule for a crossed block](statistical-analysis-plan.md#what-would-change-the-design). Before examining gene statistics, the analysis added lane to `~ time * drug`, giving `~ lane + time * drug`. The [model amendment](phase5-review.md#confirmed-sequencing-lanes-and-design-decision) preserved the primary contrast and testing families. The record was synchronized at `2774679`.
 
-Start with a [release-specific reference check](phase6-reference.md). Review primary transcript coverage, identical sequences, short records and storage use before fixing the compact decoy recipe. Preserve all original read files.
+## 25–27 December | Reference selection
 
-On 25 December 2026 the Ubuntu build at a231948 matched the Windows verification on every metric and all three output SHA-256 values. The [Ubuntu report](../metadata/reference/primary_report.json) covers 646,577 primary transcripts and 78,941 genes, including 20,131 protein-coding genes. The complete transcript FASTA supplied 24,093 additional IDs outside the primary model set. All primary IDs matched. The reference occupies about 1.3 GiB in WSL.
+### 25 December · Transcript coverage and controls
 
-There are 1,663 sequence records beyond the first copy and 1,245 distinct sequences shared across gene IDs. Keeping duplicate transcript records preserves identifiers. Shared sequence alone cannot identify the originating gene. Flag this ambiguity during interpretation. The 38 transcripts under 31 bases include two from protein-coding genes. Reconcile short targets to the actual index and quantification outputs before gene-level import. The next step is a bounded [index pilot](phase6-index-pilot.md).
+**Phase 6.** The [GENCODE v50 checks](phase6-reference.md) at `a231948` agreed across Ubuntu and Windows on every reported metric and all three output SHA-256 values. The [Ubuntu report](../metadata/reference/primary_report.json) covers all 646,577 primary transcripts and 78,941 genes, including 20,131 protein-coding genes. Another 24,093 FASTA IDs fell outside the primary model set. The files occupied about 1.3 GiB in WSL.
 
-Phase 6B pilot passed in WSL at 92bd89a on 25 December 2026. All 2,000 simulated genomic reads were correctly rejected as decoys and all 14,000 transcript reads were mapped, with both identical target IDs represented. The chr22 MashMap 3 search peaked at 3.80 GiB in 82.73 s. This result is for one chromosome and only its annotated transcripts. Test the original MashMap 2 decoy method against all eligible verified transcripts on chr22 under the approved 8 GiB and four CPU budget. Preserve a completed shard for possible use in the full reference. See [Phase 6C](phase6-decoy-shard.md).
+The reference contained 1,663 sequence records beyond the first copy and 1,245 distinct sequences shared across gene IDs. Keeping duplicate transcript records preserved identifiers. A shared sequence alone cannot identify its gene of origin. Of the 38 transcripts under 31 bases, two came from protein-coding genes. The eventual seed length determined which targets required further scrutiny.
 
-On 26 December 2026 the MashMap 2 control passed but the all-query chr22 search exceeded 20 minutes at c93a542. Keep the CPU, RAM, search settings and per-launch chromosome search budget. Save validated batches of whole transcripts so the next launch can reuse completed work. Cumulative runtime may exceed 20 minutes. Evaluate this chromosome before authorizing any expansion to other contigs.
+In the [index pilot](phase6-index-pilot.md) at `92bd89a`, Salmon rejected all 2,000 simulated genomic reads as decoys and mapped all 14,000 transcript reads. Both identical target IDs appeared in the output. MashMap 3 took 82.73 s and peaked at 3.80 GiB on chromosome 22 with only that chromosome's annotated transcripts. The [MashMap 2 test](phase6-decoy-shard.md) kept the same chromosome and expanded the queries to all eligible transcripts under an 8 GiB, four-CPU limit.
 
-The first saved batch took almost 17 minutes. The [exact overlap audit](phase6-decoy-shard.md) measures sequence sharing across pooled regions. It cannot resolve which original hits share a continuous sequence. Leave the remaining batches paused and compare [base-level alignment](phase6-alignment-comparison.md) on the same first batch. No change to the final index recipe or statistical plan has been adopted.
+### 26 December · Search cost and simulated error
 
-On 26 December the [paired simulation](phase6-decoy-validation.md) favored combined candidates for reducing genomic misassignment. The [capacity run](phase6-capacity.md) succeeded with these limited decoys and hit the memory cap. Keep the union as a benchmark, preserve the original checkpoint, and test [broader discovery on chr22](phase6-scale.md) under a smaller memory limit. No change to the final recipe or the approved analysis plan follows from this pilot alone.
+The MashMap 2 control passed at `c93a542`, but the full chromosome 22 search exceeded 20 minutes. Saving verified batches of whole transcripts preserved completed work across launches. The CPU, memory, search settings and 20-minute limit per launch stayed fixed. Cumulative runtime could exceed that limit.
 
-The [expanded search](phase6-scale.md) accounted for every duplicate. Extended minimap2 reduced genomic errors relative to strict with the same transcript retention. The pilot union still prevented more genomic errors. Carry extended forward for a bounded chromosome 1 resource check, preserving both interval sets and the earlier benchmark. No final reference selection, study quantification or change to the statistical model.
+The first saved batch alone took almost 17 minutes. The [exact overlap audit](phase6-decoy-shard.md) measured sequence sharing across pooled regions. It could not identify which original hits shared a continuous sequence. The remaining MashMap batches stayed paused. A [base-level alignment comparison](phase6-alignment-comparison.md) used the same first batch.
 
-Chromosome 1 completed all ten batches with 3.00 GiB peak mapper memory. Assemble [extended candidate sequences](phase6-genome.md) under the same per-container limits before deciding how to index. Preserve separate pilot controls and the 30 GiB storage reserve. The 102 short transcripts excluded from genomic search remain in the transcript target list.
+In the [paired simulation](phase6-decoy-validation.md), combining the two candidate sets reduced genomic misassignment. A [capacity test](phase6-capacity.md) with all transcript targets and these limited decoys reached the memory cap. The combined set therefore served as a benchmark while the [expanded chromosome 22 search](phase6-scale.md) tested a less costly approach.
 
-On 27 December 2026 the full search returned 90,834 intervals across the 194-contig assembly. Use this compact reference for a [bounded index build](phase6-index.md) at k = 23 with all primary IDs and the verified Salmon image. Keep the pilot comparison as a limitation. Require reconciliation of duplicate decoys and synthetic outcomes before considering study quantification.
+The expanded search accounted for every duplicate. Extended minimap2 yielded fewer genomic errors than the strict filter at the same transcript retention. The combined pilot still prevented more genomic errors. Both filters were retained for comparison. The chromosome 1 run completed ten batches with 3.00 GiB peak mapper memory, supporting a wider search with the extended filter. The 102 transcripts too short for genomic discovery remained in the transcript target list.
 
-Freeze the verified [index receipt](../metadata/reference/salmon_index.json) from 5c99726 for subsequent checks. The index returned every transcript ID and all duplicate decoys were reconciled. Assess exact sequence sharing for the selected genomic probes separately from the chromosome 22 pilot. No study quantification or phase transition is authorized by the build result alone.
+### 27 December · Final index and sequence ambiguity
 
-The [final overlap audit](phase6-index.md#exact-matches-in-the-final-reference) at `c45b0be` verified the 12 installed files. All 1,688 genomic probes mapped to transcripts had exact matches in the transcript reference. Keep the verified index for a proposed single-library pilot. The synthetic controls cannot predict mapping accuracy in study samples. Await explicit Phase 7 approval before quantifying any library.
+The [assembly-wide search](phase6-genome.md) yielded 90,834 intervals across 194 contigs. The [Salmon build](phase6-index.md) used these partial decoys, all primary transcript IDs, the verified image and k = 23. The 30 GiB storage reserve remained in place. The [index receipt](../metadata/reference/salmon_index.json) at `5c99726` accounts for every transcript ID and reconciles the 749 duplicate decoys.
 
-## Phase 7 - primary quantification approved
+The [final overlap audit](phase6-index.md#exact-matches-in-the-final-reference) at `c45b0be` verified all 12 installed files. All 1,688 genomic probes that mapped to transcripts had exact matches in the transcript reference. This check was separate from the chromosome 22 simulation. Neither experiment gives a mapping accuracy estimate for the study libraries.
 
-The owner confirmed GitHub main at `2276a63` and approved Phase 6. Begin the [quantification pilot](phase7-pilot.md) with SRR6127388, the same library used to test acquisition and raw QC. Review resource use, mapping, compatibility and inferred strand before scaling. Use the prespecified single-end fragment prior. No library-specific insert measurements have been supplied.
+## 27 December | Quantification and sample review
 
-The [pilot evidence](../metadata/quantification/pilot.json) at `53ea962` supports proceeding with [serial primary quantification](phase7-batch.md). Reuse the verified pilot. Preserve automatic inference per sample and pause for review if any format differs from U. The deepest library would need about 19.2 minutes if time scaled with reads. Allow up to 30 minutes per new library with the same CPU, memory and storage protections. No threshold on mapping or expression is used for automatic exclusion.
+**Phase 7.** After reference verification at `2276a63`, the [single-library pilot](phase7-pilot.md) used SRR6127388, the acquisition and QC pilot. Library-specific insert measurements were unavailable. The prespecified single-end fragment distribution had a mean of 150 bp and an SD of 20 bp.
 
-The [primary review](phase7-review.md) reconciled all 340,194,313 reads. Keep all 16 unstranded libraries, the original lane adjustment and the prespecified sensitivity checks. Inspect the expression concentration of the four treated 24 h libraries during gene-level QC.
+The [pilot record](../metadata/quantification/pilot.json) at `53ea962` supported [sequential quantification](phase7-batch.md). The batch reused the pilot. At pilot throughput, the deepest library was expected to take 19.2 minutes. Each new library had a 30-minute limit. Salmon inferred the format separately for each library. A call other than U would have stopped the batch for review. No mapping or expression threshold automatically excluded a sample.
 
-## Phase 8 - gene-level import and sample QC
+The [primary review](phase7-review.md) at `4726c20` accounted for 340,194,313 reads across 16 unstranded libraries. The concentration of expression among abundant transcripts in the four treated 24 h libraries prompted further checks.
 
-On 27 December 2026 the owner approved Phase 7 at `4726c20` and authorized [Phase 8](phase8-gene-qc.md). Compare blind PCA on the 500 most variable coding genes with PCA on all retained coding genes. Resolve sample-level QC before testing treatment effects.
+**Phase 8.** [Gene-level QC](phase8-gene-qc.md) compared blind PCA on the 500 most variable coding genes with PCA on all retained coding genes. The [sample review](phase8-review.md) at `1c15ae4` retained all 16 libraries, 17,845 expressed coding genes and the lane term before differential testing.
 
-The [sample review](phase8-review.md) retains all libraries, 17,845 expressed coding genes and the lane term. Track the 24 h treated group’s concentration during model diagnostics. Await Phase 8 approval before differential testing.
+## 28 December | Differential expression
 
-## Phase 9 - differential expression
+**Phase 9.** The [Reactome 98 mapping](../metadata/reactome/README.md) was fixed before gene testing. The analysis used the lane-adjusted design, a two-sided interaction test and a separate pooled correction for the secondary tests.
 
-On 28 December 2026 the owner approved Phase 8 at `1c15ae4` and authorized Phase 9. Freeze [Reactome 98](../metadata/reactome/README.md) before gene testing. Retain the registered two-sided interaction, separate pooled secondary family and lane-adjusted design.
+Each lane-by-time-by-treatment cell had two observations. DESeq2 requires at least three identical design rows for automatic Cook's screening. The analysis kept the native rule enabled, disabled count replacement and added an influence diagnostic across all 16 columns at the 99th percentile of F(5,11). The diagnostic changed neither P values nor testing families. Individual interactions with zero counts in both arms at either time were withheld from biological interpretation.
 
-Each lane-by-time-by-treatment cell has two observations. DESeq2 requires at least three identical design rows for automatic Cook's screening. Leave the native rule enabled, disable count replacement and report an additional diagnostic across all 16 columns at the conventional 99th percentile of F(5,11). This flag changes neither p-values nor membership of the testing families. Preserve the planned one-library omissions. Withhold biological interpretation of any interaction with both arms zero at either time.
+The [model review](phase9-review.md) retained all 16 libraries and identified 6,294 interaction discoveries. KLF5 warranted an omission check. Adjusted P values for independently filtered genes remained missing. Shrunken estimates served only for display and effect-size ranking.
 
-Retain all 16 libraries and the original 6,294 interaction discoveries after the [Phase 9 review](phase9-review.md). Flag KLF5 for the planned omission analysis. Keep filtered decisions missing and use the shrunken effects only for display and ranking. Sensitivity and pathway analyses remain pending.
+## 28–29 December | Sensitivity to individual libraries and fragment length
 
-## Phase 10 | Sensitivity analysis
+**Phase 10.** The [sensitivity analysis](phase10-sensitivity.md) compared each refit with the original decisions and unshrunken effects. Informative estimates remained comparable even if filtering changed. An opposite sign required two nonzero effects with different signs. Effects unavailable because a whole time point had no counts were recorded separately.
 
-Freeze the original Phase 9 decisions and unshrunken effects. Compare shared informative estimates even if independent filtering changes. Report an opposite sign only for two nonzero effects with different signs. Record an unavailable estimate separately when a whole time point has no counts. The [sensitivity protocol](phase10-sensitivity.md) documents the two checks and the limits of interpretation.
+The [timing trial](phase10-sensitivity.md#thread-comparison) found a small, variable speed benefit from eight threads at higher CPU cost. The two alternative runs retained four threads and an 8 GiB limit. Sequential processing and per-library checks allowed completed outputs to be reused.
 
-Keep the four threads and 8 GiB limit used in Phase 7. The [timing trial](phase10-sensitivity.md#thread-comparison) found a small, variable speed benefit from eight threads at higher CPU cost. Requantify sequentially under both planned means. Each completed library is checked separately and can be reused on restart.
+The [fragment-length results](phase10-sensitivity.md#results-across-fragment-lengths) included three interaction sign reversals and changes in TP53 precision. KLF5 remained sensitive to a single observation. The 5,787 discoveries meeting the threshold in both alternatives with consistent direction describe overlap. The original 150 bp list, gene ranking and all 16 libraries remained the basis for further analysis.
 
-The [completed sensitivity checks](phase10-sensitivity.md#results-across-fragment-lengths) leave the 150 bp list and all 16 libraries in place. Report the three interaction sign reversals and the dependence of TP53 precision on fragment length. Keep KLF5 flagged for influence. The 5,787 discoveries meeting the threshold in both alternatives are a descriptive overlap. Maintain the registered primary ranking for any subsequent pathway analysis.
+## 29 December | Pathways and reporting
 
-## Phase 11
+**Phase 11.** [Reactome enrichment](phase11-pathways.md) used the signed primary interaction Wald statistics for all 17,845 genes. The simulation settings and descriptive grouping rule were fixed before inspection of pathway P values. The analysis corrected all 1,403 tests together. The v98 hierarchy summarized overlap only after correction.
 
-Use the signed primary interaction Wald statistics for [Reactome enrichment](phase11-pathways.md). All 17,845 genes qualify. Test 1,403 pathways in one family. Fix the simulation settings and descriptive grouping rule before viewing pathway P values. Use the v98 hierarchy only to summarize overlap after correction.
+[Both focal sets](phase11-pathways.md#results) showed positive enrichment. They reflect themes from the original study. Grouping and reversing tied ranks were descriptive checks. Enrichment does not establish pathway activity or change the gene discovery list.
 
-Retain the complete [Phase 11 results](phase11-pathways.md#results). Both focal sets show positive enrichment. Grouping and reversing tied ranks are descriptive checks. No pathway result changes the primary gene list or establishes pathway activity. The two focal sets reflect themes from the original study.
+**Phase 12.** The [standalone Quarto report](phase12-report.md) supports local search and displays every matching Ensembl gene ID. It distinguishes filtered adjusted P values from effects withheld because a time point had no counts. A clean checkout supported the report check. The GitHub Actions workflow runs manually and does not publish releases.
 
-## Phase 12
+## 30 December | Independent checks and release materials
 
-Build a [standalone Quarto report](phase12-report.md) from the approved snapshot. Keep the search local and display every matching Ensembl gene ID. Distinguish filtered adjusted values from effects withheld for empty time points. Check the report in a clean checkout before independent review. Keep GitHub Actions manual and publication separate.
+**Phase 13.** Separate base R calculations and the original review exports checked the Phase 12 snapshot. The [audit](phase13-audit.md) preserved all discovery lists and clarified the limits of the MYCN comparison across assays. Independent calculations on the same data do not constitute external review or biological replication.
 
-## Phase 13
+**Phase 14.** The overview and report present the treatment-by-time question and drug-to-control ratios at both harvests. Figure 23 uses archived estimates and pointwise intervals. The data, analysis plan and discovery lists remained unchanged. The [reproduction guide](reproduction.md) distinguishes offline verification from processing raw reads.
 
-Audit the approved Phase 12 snapshot with separate base R calculations and the original review exports. Retain all discovery lists. Explain the limits of cross-assay evidence for MYCN in the report and overview. The [audit](phase13-audit.md) distinguishes internal checks from external review and raw-data reproduction.
-
-## Phase 14
-
-Lead with the treatment-by-time question and show ratios at both harvests. Figure 23 uses the archived estimates and pointwise intervals. Preserve the Phase 13 data, analysis plan and discovery lists. The [reproduction guide](reproduction.md) separates offline verification from processing raw reads. The owner selected MIT for original code and authorized a draft release with repository visibility unchanged.
+The [MIT license](../LICENSE) covers the original code. The release decision covered a draft only, with repository visibility unchanged at that point. The [README](../README.md) discloses AI assistance with implementation, editing and checks.

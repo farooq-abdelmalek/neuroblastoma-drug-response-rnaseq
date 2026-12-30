@@ -2,7 +2,7 @@
 
 ## Completed assembly, 27 December 2026
 
-The [final search report](../metadata/reference/genome_candidates.json) at `3613eba` covers 194 contigs across 25 groups. The extended filter retained 90,834 merged intervals spanning 103,166,089 bases. The FASTA occupies 107,296,697 bytes. Repeated sequences may reduce the final indexed decoy count.
+The [final search report](../metadata/reference/genome_candidates.json) at `3613eba` covers 194 contigs across 25 groups. The extended filter retained 90,834 merged intervals spanning 103,166,089 bases. The FASTA occupies 107,296,697 bytes. The [index audit](phase6-index.md#verified-build-27-december-2026) accounted for 731 intervals identical to earlier decoys and 18 identical to transcripts, leaving 90,085 indexed decoys.
 
 ![Candidate sequence in millions of bases and peak mapper memory by chromosome group](figures/genome-candidates.png)
 
@@ -14,11 +14,11 @@ The [archived run](../metadata/reference/chr1_candidates.json) at `2a8b760` cove
 
 ## Working recipe
 
-Carry the [extended filter](phase6-scale.md) forward to assemble a candidate FASTA. The strict version retained fewer regions and had 219 more genomic errors at the same transcript retention on the chromosome 22 panel. The original pilot union performed better on genomic errors, but only its first MashMap batch was tractable within a single search window. This is a project-specific partial reference. The [Salmon manual](https://salmon.readthedocs.io/en/stable/salmon.html) describes approaches to decoys. Its full genome option and its MashMap-based approach differ from this method.
+The candidate FASTA used the [extended filter](phase6-scale.md). The strict version retained fewer regions and had 219 more genomic errors at the same transcript retention on the chromosome 22 panel. The original pilot union performed better on genomic errors, but only its first MashMap batch was tractable within a single search window. This is a project-specific partial reference. The [Salmon manual](https://salmon.readthedocs.io/en/stable/salmon.html) describes approaches to decoys. Its full genome option and its MashMap-based approach differ from this method.
 
 Mask annotated exons on the verified primary assembly. Run [minimap2](https://lh3.github.io/minimap2/minimap2.html) 2.28 with the same asm20 settings, transcript order and ten whole-transcript batches as the pilots. On each strand, require an alignment span of at least 50 bases on each sequence, at least 80% matching alignment columns and at least 23 consecutive identities. Reject alignments with ambiguous sequence. Masking, seeding, alignment scoring and secondary-hit limits can miss valid matches. Searching separate reference groups also changes the set of competing alignments.
 
-Process chromosomes 1–22, X and Y individually. Search the remaining 170 records, including chrM, together as separate FASTA records. A one-base gap between records in the Python coverage array prevents adjacent intervals on different contigs from merging. No artificial sequence enters minimap2 or the FASTA. Names record source contig and zero-based, end-exclusive coordinates. Retain both interval sets in checkpoints. Export only extended intervals with no sequence deduplication at this stage. Reconcile duplicate decoys when the eventual index is built.
+The search processed chromosomes 1–22, X and Y individually. It grouped the remaining 170 records, including chrM, in one search with separate FASTA records. A one-base gap between records in the Python coverage array prevents adjacent intervals on different contigs from merging. No artificial sequence enters minimap2 or the FASTA. Names record source contig and zero-based, end-exclusive coordinates. Checkpoints retained both interval sets so the filters could be compared on the same searches. Only the extended intervals entered the FASTA. Keeping all sequences until indexing allowed duplicate assignments to be checked against the Salmon log.
 
 ## Run and resume
 

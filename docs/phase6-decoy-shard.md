@@ -1,20 +1,20 @@
 # Phase 6C | First compact-decoy shard
 
-The measured peak of MashMap 3 on chr22 was 3.80 GiB with only chromosome-local queries. The [Salmon 1.12 manual](https://salmon.readthedocs.io/en/stable/salmon.html#preparing-transcriptome-indices-mapping-based-mode) describes MashMap 2 as a compact decoy construction method. The [MashMap project](https://github.com/marbl/MashMap#MashMap3-important-changes) notes the higher sketch sampling rate and RAM use of version 3. Therefore test the original [MashMap 2.0](https://github.com/marbl/MashMap/tree/v2.0) method under a fixed CPU and memory envelope.
+The measured peak of MashMap 3 on chr22 was 3.80 GiB with only chromosome-local queries. The [Salmon 1.12 manual](https://salmon.readthedocs.io/en/stable/salmon.html#preparing-transcriptome-indices-mapping-based-mode) describes MashMap 2 as a compact decoy construction method. The [MashMap project](https://github.com/marbl/MashMap#MashMap3-important-changes) notes the higher sketch sampling rate and RAM use of version 3. The next pilot tested the original [MashMap 2.0](https://github.com/marbl/MashMap/tree/v2.0) method under a fixed CPU and memory envelope.
 
 ## Calibration paused on 26 December 2026
 
 The [first batch report](../metadata/reference/chr22_batch01.json) records 16,384 of 582,422 eligible queries checked (2.81%) at revision `4d2e899`. The mapper finished successfully in 1,014.86 seconds with 1,071,525,888 bytes of peak memory (1.00 GiB). The next batch did not start because the remaining time was below the safety margin.
 
-MashMap reported a candidate match for 16,262 queries (99.26%) and wrote 68,741 records. These are reference transcripts searched against masked chr22. This percentage tells us nothing about the mapping rate of study reads. Review the genomic intervals and the specificity of these matches before expanding the search.
+MashMap reported a candidate match for 16,262 queries (99.26%) and wrote 68,741 records. That percentage describes reference transcripts searched against masked chr22. It cannot predict the mapping rate of study reads. The high match frequency motivated an exact sequence overlap check.
 
-At the same cost per transcript, the full chromosome would require about 10 hours of mapping. A single batch in FASTA order may differ substantially from later batches. The earlier chromosome-local pilot used a different mapper version and query set, so its runtime cannot serve as a direct speed comparison. Keep the checkpoint while reviewing feasibility. No production index has been built.
+At the same cost per transcript, the full chromosome would require about 10 hours of mapping. A single batch in FASTA order may differ substantially from later batches. The earlier chromosome-local pilot used a different mapper version and query set, so its runtime cannot serve as a direct speed comparison. The first checkpoint provided the common input for the subsequent comparison.
 
 ### Read-only check of the first batch
 
 Run `python3 tests/test_audit_chr22.py` and `python3 scripts/audit_chr22.py` from the repository root with the first checkpoint available. This verifies the input and checkpoint hashes, reconstructs the original masked chr22 and first query batch, and splits spans at masked bases as in decoy extraction.
 
-For each of 16,384 transcripts, ask whether any retained candidate segment shares an exact string on either strand. Count each transcript at most once per length. Use 23 bases for the proposed [Salmon seed length](https://salmon.readthedocs.io/en/stable/salmon.html) and 50 bases for the library read length. The second test is stricter. Neither test runs Salmon. This measures sequence sharing, including repeats, within the pooled candidate regions. The merged checkpoint lacks individual query-to-region associations, so this cannot verify individual MashMap hits, estimate false positives or predict study read assignment.
+For each of 16,384 transcripts, the audit checked for an exact match to a retained candidate segment on either strand. Each transcript counted at most once per length. The two lengths were 23 bases for the [Salmon seed](https://salmon.readthedocs.io/en/stable/salmon.html) and 50 bases for a full read. The second test is stricter. Neither test runs Salmon. This measures sequence sharing, including repeats, within the pooled candidate regions. The merged checkpoint lacks individual query-to-region associations, so this cannot verify individual MashMap hits, estimate false positives or predict study read assignment.
 
 ### Observed sequence sharing, 26 December 2026
 
@@ -27,7 +27,7 @@ The [WSL audit](../metadata/reference/chr22_overlap.json) took 37.66 seconds at 
 
 The second set is a subset of the first. The [MashMap](https://github.com/marbl/MashMap) candidate search estimates similarity over longer regions and can tolerate differences throughout an alignment. Even a high-identity alignment can lack an uninterrupted 50-base match. Conversely, a repeated 23-base sequence can occur outside a transcript's own reported alignment. These fractions do not measure error rates.
 
-Keep the 36-batch search paused. The [paired pilot](phase6-alignment-comparison.md) tests whether explicit alignments are practical on the same inputs.
+The search stopped after the first of 36 planned batches. The [paired pilot](phase6-alignment-comparison.md) compared explicit alignments on the same inputs. Its results informed the [expanded chromosome 22 screen](phase6-scale.md).
 
 ## Reproduction
 
@@ -75,4 +75,4 @@ Checkpoints in `../references/gencode_v50/compact_decoy_v2/chr22_checkpoints/` c
 
 The pinned [MashMap 2.0 code](https://github.com/marbl/MashMap/blob/v2.0/src/map/include/computeMap.hpp) outputs a ten-column format with zero-based inclusive target endpoints. Convert the target end to an exclusive end before taking sequences. Merge overlapping or adjacent spans using a coverage bitmap. Split those intervals at masked or ambiguous bases and retain contiguous ACGT regions at least as long as k=23. This prevents artificial junctions and random nucleotide substitution in the extracted decoys. Record each region's original coordinates and extract each separately. These are candidate decoys from only one chromosome. Independent chromosome searches can retain matches that a global best-mapping filter would discard, and the 500-base approximate search may miss short homologous genomic regions. Full-genome decoys would be more comprehensive.
 
-The successful shard is stored in `../references/gencode_v50/compact_decoy_v2/chr22/` with `decoys.fa.gz`, `intervals.tsv` and `report.json`. Its source hashes, software recipe, synthetic assignments, memory and elapsed time are recorded. Reruns verify and reuse a completed shard. Work products from only the current temporary folder are removed after the run. Logs and failure reports remain under `../work/decoy_shard/`. Review the measured workload before scaling this approach to all reference contigs and building the final index. Do not quantify samples against this single-shard reference.
+A run that completes all 36 batches would write a shard to `../references/gencode_v50/compact_decoy_v2/chr22/` with `decoys.fa.gz`, `intervals.tsv` and `report.json`. The report would include source hashes, software settings, synthetic assignments, memory and elapsed time. The study retained only the first batch checkpoint from this search. Reruns verify and reuse a completed shard. Work products from only the current temporary folder are removed after the run. Logs and failure reports remain under `../work/decoy_shard/`. A single chromosome is insufficient for study quantification. The [final reference](phase6-index.md) used candidates from across the primary assembly.

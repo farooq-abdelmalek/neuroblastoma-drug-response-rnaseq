@@ -1,6 +1,6 @@
 # Phase 12 · Rebuilding the scientific report
 
-The [Quarto source](../report/study.qmd) summarizes the approved analyses through [511901a](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/tree/511901a). It includes five figures and a local search of 17,845 gene records. Search by exact symbol or by Ensembl gene ID with or without a version suffix. For ambiguous symbols such as CD99, review all returned IDs.
+The [Quarto source](../report/study.qmd) summarizes the evidence archived at [511901a](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/tree/511901a). Later edits clarified the [cross-assay interpretation of MYCN](phase13-audit.md) and the treatment-by-time comparison without changing that evidence. The report includes five figures and a local search of 17,845 gene records. Search by exact symbol or by Ensembl gene ID with or without a version suffix. For ambiguous symbols such as CD99, review all returned IDs.
 
 ## Reproduce from a fresh checkout
 

@@ -1,6 +1,6 @@
 # Phase 6C | Chromosome 22 alignment comparison
 
-Can we obtain checkable transcript-to-genome alignments at a practical cost on the laptop? The first MashMap 2 batch took 1,014.86 seconds. Its merged intervals support an [overlap audit](phase6-decoy-shard.md), but do not retain individual alignments.
+This comparison measured the cost of obtaining transcript-to-genome alignments that could be checked base by base on the original laptop. The first MashMap 2 batch took 1,014.86 seconds. Its merged intervals support an [overlap audit](phase6-decoy-shard.md), but do not retain individual alignments.
 
 This is a feasibility test. [Salmon's compact decoy method](https://salmon.readthedocs.io/en/stable/salmon.html#preparing-transcriptome-indices-mapping-based-mode) uses masked genomic sequence. The [SalmonTools reference implementation](https://github.com/COMBINE-lab/SalmonTools/blob/master/scripts/generateDecoyTranscriptome.sh) uses MashMap. Using minimap2 for candidate discovery is an experimental modification. A successful pilot alone cannot establish equivalence.
 
@@ -16,7 +16,7 @@ Minimap2 reported 746 alignments involving 325 distinct queries. After checks, 2
 
 The 49 merged minimap2 regions cover 43,459 bases. Of these, 11,979 bases (27.56%) intersect the original [6,722,754 bases of MashMap spans](../metadata/reference/chr22_overlap.json) before sequence filtering. In the reverse direction, those same bases represent 0.18% of the original spans. The region definitions differ. Neither set is a truth standard.
 
-**Decision.** Leave the original search paused. Before selecting a production recipe, test both sets on the same held-out 50-base reads of known origin. Include genomic regions unique to each set, shared regions, independent regions and annotated transcripts. Measure erroneous transcript assignments and loss of genuine transcript reads separately. Account for reads with indistinguishable sequences. Test resource use on larger reference inputs before building the full index. No study sample has been quantified.
+The two searches covered different regions. To compare their consequences for read assignment, the [paired simulation](phase6-decoy-validation.md) tested both methods on the same 50-base reads of known origin. It sampled regions unique to each set, shared regions, regions outside both sets and annotated transcripts. The analysis separated ambiguous templates and measured genomic misassignment and transcript retention separately. The combined set reduced genomic misassignment on this panel. The original MashMap search remained paused while a [capacity test](phase6-capacity.md) assessed a larger reference. This comparison used no study reads.
 
 ## Run in WSL
 

@@ -1,6 +1,6 @@
 # Phase 3 runtime verification
 
-Owner-provided interactive terminal evidence, 23 December 2026. Execution took place on the owner's Ubuntu WSL2 environment; the restricted Windows agent could not independently execute WSL or Docker.
+**23 December 2026.** The measurements and Docker runs below come from the original Ubuntu WSL2 terminal transcript. The Windows session could run the base R design tests but could not access WSL or Docker to repeat the container runs independently.
 
 | Item | Observed |
 |---|---|
@@ -21,15 +21,15 @@ Owner-provided interactive terminal evidence, 23 December 2026. Execution took p
 | DNS | github.com and registry-1.docker.io resolved |
 | Project path | ~/projects/bulk-rnaseq/ngp-hci2509-rnaseq |
 
-Virtual filesystem capacity is not physical capacity. Confirm WSL/Docker backing volumes and host free space before acquiring reads. The host C: observation supports the planned ~49.90 GiB peak with >=30 GiB headroom if C: backs both. The initial local budget remains unchanged.
+At setup, the 101G available on C: was enough for the estimated 49.90 GiB peak and a 30 GiB reserve if both WSL and Docker used that drive. The 952G available inside Ubuntu described a virtual filesystem. The [acquisition checks](acquisition.md) used the physical backing volume as well.
 
 ## Git migration
 
-The owner restored the full bundle on the Linux filesystem. Four commits were preserved, HEAD cbe2138e681a52fdd4ecdb8ea396f8c3dbf78274, branch main, clean worktree. Bundle-path remote removed and repository-local GitHub noreply identity set. No remote GitHub repository was created.
+Restoring the Git bundle in Ubuntu preserved all four commits. The working tree was clean on `main` at `cbe2138e681a52fdd4ecdb8ea396f8c3dbf78274`. The bundle path was removed as a remote and the GitHub noreply address was configured for this repository only.
 
-## Smoke execution
+## Initial smoke test
 
-Command: `bash scripts/smoke.sh`. Selected lines from the owner-provided terminal output:
+The first run of `bash scripts/smoke.sh` used the dated Ubuntu tag. The terminal recorded the image digest and the task identifier on both invocations.
 
 ```text
 version 26.04.9 build 14305
@@ -40,16 +40,18 @@ Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 PASS: infrastructure smoke and cached rerun. Evidence: .smoke/check.plDZPG55
 ```
 
-The smoke harness compares output bytes with a synthetic fixture on both runs and verifies the cache marker. Reported PASS establishes basic execution, data staging, output publishing and Nextflow resume, under the observed runtime. Pin the verified Ubuntu image to its immutable digest in the harness and config for future runs. The post-pin code must be rerun in Ubuntu before claiming that revised script was tested. No biological data or reference sequences have been acquired.
+## Repeat with the image pinned by digest
 
-Windows R 4.6.1 design regression checks passed; the scientific R/Bioconductor environment remains to be installed in its corresponding phase. The smoke image is not the final scientific environment.
+The revised script and configuration selected the same digest directly. With Nextflow 26.04.9, `SMOKE_COPY` ran as `[a9/8c0e52]` and the second invocation reused that task. The transcript recorded a pass in `.smoke/check.P0642crv`.
+
+In both tests, the script compared the published copy with the synthetic input and checked the cache marker. This verified file staging, execution, output publication and Nextflow resume. The smoke test used no study data and could not establish whether the later analysis containers would fit in memory. The separate design tests passed on Windows with R 4.6.1.
+
+## GitHub synchronization
+
+The fifth commit, `1d96118`, included the digest pin. The remote branch matched the local history. Renaming the repository to [neuroblastoma-drug-response-rnaseq](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq) changed the origin URL while preserving all five commits and the local directory name.
 
 ## Sources
 
 - [Docker image pull by digest](https://docs.docker.com/reference/cli/docker/image/pull/)
 - [Nextflow training: resume](https://training.nextflow.io/latest/hello_nextflow/01_hello_world/)
 - [Microsoft WSL disk space](https://learn.microsoft.com/en-us/windows/wsl/vhd-size)
-
-## Final validation and remote synchronization
-
-Owner-provided terminal output subsequently verified the digest-pinned script: Nextflow 26.04.9, the same pinned image digest, task [a9/8c0e52] submitted then cached, PASS and evidence .smoke/check.P0642crv. The repository head was synchronized and confirmed remotely; private repository renamed to [neuroblastoma-drug-response-rnaseq](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq), local origin updated without altering the five commits. The owner approved Phase 3 and progression to Phase 4. Confirm physical backing volume before large downloads.

@@ -14,7 +14,7 @@ All four strategies retained 16,325 of 16,325 distinct clean transcript controls
 
 An additional 831 genomic and 59 transcript templates were identical across source classes. All 890 clean ambiguous reads mapped to transcripts in every arm. Their outcomes and those of their altered partners remain in the archived report, separate from the figure. The simulation deliberately oversampled small genomic regions. It cannot provide an overall error rate for the 16 study libraries.
 
-The combined set added 31,480 bases to the 6,504,809 usable MashMap bases. Generating MashMap candidates remains costly despite this small marginal size. Keep the union as a benchmark, leave the 36-batch search paused and check [full transcript indexing capacity](phase6-capacity.md) before committing to a production strategy.
+The combined set added 31,480 bases to the 6,504,809 usable MashMap bases. Generating MashMap candidates was costly, so the union served as a benchmark and the 36-batch search stopped after one batch. The [capacity test](phase6-capacity.md) then indexed all primary transcripts with these pilot decoys and reached the 8 GiB limit. The benchmark measured simulated read assignments only.
 
 ## Run
 
@@ -55,4 +55,4 @@ For each source, substitution and ambiguity class, the JSON counts paired outcom
 
 For distinct genomic templates, report the fraction mapped to any transcript, lower preferred. For distinct transcript templates, report the fraction retained on any transcript, higher preferred. This does not establish assignment to the correct isoform or gene. Examine paired gains and losses against baseline and between candidates, keeping clean and altered reads separate. Avoid pooling strata into a single accuracy measure. Overlapping windows and related isoforms are dependent.
 
-Prioritize lower genomic leakage without sacrificing transcript retention. If methods trade off across strata, record that uncertainty and examine the union and its resource cost before selecting a production recipe. A successful script run only confirms accounting. It cannot certify full-genome sensitivity or biological results.
+The comparison favored fewer genomic reads assigned to transcripts while preserving transcript retention. Where methods differed across strata, the combined set provided a benchmark for assessing the trade-off and its computational cost. The checks verify read accounting. This panel cannot establish full-genome sensitivity or biological results.

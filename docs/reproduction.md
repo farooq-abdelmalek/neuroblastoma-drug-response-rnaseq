@@ -45,4 +45,8 @@ The laptop used sequential quantification, generally four task CPUs and an 8 GiB
 
 ## Research record
 
-The [statistical plan](statistical-analysis-plan.md) records the original hypotheses. The [decision log](decisions.md) explains the approved design changes and the [audit](phase13-audit.md) states what was checked. Earlier logs describe the project at the time of each step. The [changelog](../CHANGELOG.md) preserves the development history.
+The [statistical plan](statistical-analysis-plan.md) records the original hypotheses. The [lane adjustment](phase5-review.md#confirmed-sequencing-lanes-and-design-decision) applied the prespecified rule for a technical block. The [decision log](decisions.md) traces the analysis choices. The [independent computational audit](phase13-audit.md) records the checks on the Phase 12 snapshot. Earlier logs describe the project at the time of each step. The [changelog](../CHANGELOG.md) preserves the development history.
+
+### Later verification on 30 December 2026
+
+The Phase 13 audit recorded 261 local Python tests for the earlier snapshot. The [manual GitHub Actions run](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/actions/runs/52723192842) at [`0d0444d`](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/commit/0d0444d8f6117867d1dff44d0439ef0dac27fc6f) passed 265 Python tests and verified the report inputs and narrative counts. This later run covered the release materials. It did not rerun the original Phase 12 commit, refit models or process FASTQs.

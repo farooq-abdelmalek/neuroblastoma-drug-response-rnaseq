@@ -4,7 +4,7 @@ The [analysis plan](statistical-analysis-plan.md) calls for reviewing all 16 sam
 
 ## Reproduce the import
 
-In the clean Ubuntu checkout with Docker Desktop running, execute `bash scripts/gene_qc.sh`. Keep the Phase 6 transcript map and the Phase 7 output directories in place. The workflow rechecks all 16 quant.sf hashes, the map and the sample table. It leaves the reads and index untouched. Preserve both for the planned fragment length sensitivity analyses.
+In the clean Ubuntu checkout with Docker Desktop running, execute `bash scripts/gene_qc.sh`. Keep the Phase 6 transcript map and the Phase 7 output directories in place. The workflow rechecks all 16 quant.sf hashes, the map and the sample table. It leaves the reads and index untouched. The [140 and 190 bp quantifications](phase10-sensitivity.md#quantify-the-alternative-means) used the same FASTQs and index. The subsequent [gene-level refits](phase10-sensitivity.md#compare-gene-level-effects) also require the original gene QC and differential analysis directories.
 
 Nextflow 26.04.9 runs two tasks in sequence. Each has a 4 CPU, 8 GiB and 20 minute limit. The preflight requires 38 GiB free on both Ubuntu and the backing Windows volume, including the 30 GiB reserve. The [pinned images](../metadata/gene_qc/images.json) contain tximport 1.38.2 and DESeq2 1.50.2. After image retrieval, the containers run offline. Small synthetic tests run before either study task. Repeating the command enables Nextflow cache reuse and creates a separate results directory.
 

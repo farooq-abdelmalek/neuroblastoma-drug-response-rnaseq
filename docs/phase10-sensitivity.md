@@ -38,7 +38,7 @@ The full model reproduced Phase 9. The 16 refits had no unresolved convergence f
 
 ![Omission checks and KLF5](figures/omission-stability.png)
 
-- **KLF5** stayed negative. Removing SRR6127400 moved the log2 interaction from −2.296 to −0.372 (adjusted P = 0.542 in that refit). Treat the magnitude as sensitive to one observation. Retain the library.
+- **KLF5** stayed negative. Removing SRR6127400 moved the log2 interaction from −2.296 to −0.372 (adjusted P = 0.542 in that refit). The estimated magnitude depended on this observation. SRR6127400 remained in the primary analysis because influence on a single gene did not meet the [sample exclusion criteria](statistical-analysis-plan.md#eligibility-and-exclusions).
 - **ENSG00000196826.7** reversed from −21.136 to +0.090 without SRR6127399. Both treated groups then had zero counts and the standard error was 6.04. A weak estimate near zero gives little support for a positive interaction.
 - **H3C15** lacked a comparable interaction without SRR6127397 because both 4 h groups then had zero counts.
 
@@ -96,7 +96,7 @@ These are repeated calculations on the same reads. The mapped totals matched wit
 
 ### Compare gene-level effects
 
-Use the same Phase 8 and 9 directories supplied for the omission fits. The original verified output folders for both alternate means must be present. Keep the primary analysis intact.
+Use the same Phase 8 and 9 directories supplied for the omission fits. The original verified output folders for both alternate means must be present. The two refits use separate outputs and leave the primary analysis intact.
 
 ```bash
 bash scripts/fragment_fit.sh /path/to/gene_qc/run.directory /path/to/differential/run.directory

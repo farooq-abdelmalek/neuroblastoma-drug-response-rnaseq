@@ -45,8 +45,8 @@ Extended prevented 219 additional genomic errors relative to strict with unchang
 
 ## First large chromosome
 
-The extended filter is the practical candidate for the next resource measurement. The combined set remains the pilot benchmark. The first 16,384-query MashMap search alone took 1,014.86 seconds on chromosome 22. Its cost limits wider use. No method is approved for the final index yet.
+At the end of the chromosome 22 screen, extended minimap2 was selected for a resource test on chromosome 1. The combined set remained the pilot benchmark. The first 16,384-query MashMap search alone took 1,014.86 seconds on chromosome 22, limiting its wider use. The [chromosome 1 run](phase6-genome.md#chromosome-1-result) and [assembly-wide search](phase6-genome.md) subsequently measured feasibility at larger scales. Neither provided independent validation of read assignments.
 
 Run `python3 -u scripts/chr1_candidates.py` in Ubuntu. The [GRCh38.p14 chromosome 1 sequence](https://www.ncbi.nlm.nih.gov/grc/human/data) spans 248,956,422 bases. After input checks and exon masking, the same ten batches run sequentially with the pinned minimap2 image. The container ceiling is four CPUs and 6 GiB without extra swap. The 20-minute discovery budget excludes preparation. Each mapper call has a five-minute timeout. Keep at least 36 GiB free before launch. The runner checks space again before each new batch.
 
-The two filters share a single search. Completed batch intervals stay under `../references/gencode_v50/compact_decoy_v2/mm2_chr1_v1/`. The report records merged sequence digests, time and memory. A normal pause is resumable. Review resource use and candidate volume before extending to more contigs. This step uses no study reads and builds no index.
+The two filters share a single search. Completed batch intervals stay under `../references/gencode_v50/compact_decoy_v2/mm2_chr1_v1/`. The report records merged sequence digests, time and memory. A normal pause is resumable. The measured resource use and candidate volume informed the search across the remaining contigs. This step uses no study reads and builds no index.

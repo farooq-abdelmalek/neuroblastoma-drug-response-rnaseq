@@ -1,6 +1,8 @@
 # Phase 6A | GENCODE reference preparation
 
-Run in Ubuntu WSL2 from the project checkout. The backing drive is C:. This stage uses Python, curl and the standard library. The next stages will use the verified outputs for building decoys and indexing. No samples are processed here.
+The reference preparation script runs in Ubuntu WSL2 with Python's standard library and curl. It uses no study reads. The verified products supplied the [genomic candidate search](phase6-genome.md) and [Salmon index](phase6-index.md).
+
+On the original system, C: held the Ubuntu virtual disk. The [script](../scripts/prepare_reference.py) checks `/mnt/c` explicitly. Before rerunning elsewhere, [identify the physical backing drive](acquisition.md#storage-and-software). If it differs, adapt the mount check to that drive and verify the same space limits there. A check of C: alone cannot establish capacity on another drive.
 
 ```bash
 python3 tests/test_reference.py
@@ -27,4 +29,4 @@ The script reads compressed genome sequence lengths, checks GTF coordinates, sum
 
 `redundant_sequence_records` counts transcript records beyond the first copy of each distinct sequence. `sequences_shared_across_gene_ids` counts distinct sequences represented by multiple gene IDs, once per sequence. Reads from these sequences can be ambiguous between genes. The under-31 counts describe transcript lengths, with a separate count by protein-coding **gene** biotype. These checks do not remove records or set the index k-mer length.
 
-Successful outputs in `primary/` include `primary.fa.gz`, `tx2gene.tsv`, `outside_primary.tsv` and `report.json`. Review the report and counts, duplicate sequence handling, transcript lengths below 31 bases and index resource requirements before choosing k and building a [decoy-aware Salmon reference](https://salmon.readthedocs.io/en/stable/salmon.html). Record the resulting index recipe and checksums before sample quantification. An existing complete output is rechecked on rerun. Failed builds discard only the current temporary product directory. The downloaded references and original FASTQs remain in place.
+Successful outputs in `primary/` include `primary.fa.gz`, `tx2gene.tsv`, `outside_primary.tsv` and `report.json`. The review covered counts, duplicate sequences, transcripts shorter than 31 bases and memory requirements for the [decoy-aware Salmon reference](https://salmon.readthedocs.io/en/stable/salmon.html). The [index record](phase6-index.md) documents the choice of k = 23 and the file checksums. An existing complete output is rechecked on rerun. Failed builds discard only the current temporary product directory. The downloaded references and original FASTQs remain in place.
