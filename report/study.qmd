@@ -104,7 +104,7 @@ The results describe **relative RNA abundance in one cell line**. Changes in cel
 
 ## Evidence and sources {#sources}
 
-The [audit](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/blob/1f046b5/docs/phase13-audit.md) checked archived estimates with separate R calculations. Rebuilding this report uses those estimates without repeating quantification or model fitting. The figures and gene search work offline. Following source links requires internet access and repository links require access to the project.
+The [audit](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/blob/1f046b5/docs/phase13-audit.md) checked archived estimates with separate R calculations. Rebuilding this report uses those estimates without repeating quantification or model fitting. You can view the figures and search for genes offline. Gene search requires JavaScript. You need an internet connection to open the linked publications and project files.
 
 - [Study design and sample records · GEO GSE104526](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104526) and [Gupta et al., 2018](https://doi.org/10.18632/oncotarget.24035)
 - [Statistical analysis plan](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/blob/511901a/docs/statistical-analysis-plan.md) and [versioned evidence](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/tree/511901a/metadata)
