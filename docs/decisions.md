@@ -95,3 +95,7 @@ Retain the complete [Phase 11 results](phase11-pathways.md#results). Both focal 
 ## Phase 12
 
 Build a [standalone Quarto report](phase12-report.md) from the approved snapshot. Keep the search local and display every matching Ensembl gene ID. Distinguish filtered adjusted values from effects withheld for empty time points. Check the report in a clean checkout before independent review. Keep GitHub Actions manual and publication separate.
+
+## Phase 13
+
+Audit the approved Phase 12 snapshot with separate base R calculations and the original review exports. Retain all discovery lists. Explain the limits of cross-assay evidence for MYCN in the report and overview. The [audit](phase13-audit.md) distinguishes internal checks from external review and raw-data reproduction.

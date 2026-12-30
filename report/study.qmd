@@ -14,14 +14,14 @@ execute:
 ---
 
 ```{=html}
-<header class="mast"><span>NGP &nbsp; / &nbsp; BULK RNA-SEQ</span><span>GSE104526 &nbsp; / &nbsp; 29 DEC 2026</span></header>
+<header class="mast"><span>NGP &nbsp; / &nbsp; BULK RNA-SEQ</span><span>GSE104526 &nbsp; / &nbsp; 30 DEC 2026</span></header>
 <h1>How the HCI-2509 response changes over time</h1>
 <p class="by">Farouk Abdelmalek &nbsp; · &nbsp; Reanalysis of human neuroblastoma cells</p>
 <nav aria-label="Report sections"><a href="#response">Main result</a><a href="#lookup">Find a gene</a><a href="#evidence">Study design</a><a href="#sensitivity">Sensitivity</a><a href="#pathways">Pathways</a><a href="#sources">Sources</a></nav>
 ```
 
 ::: {.lead}
-In NGP cells, the difference between HCI-2509 and vehicle changed between 4 and 24 hours for **@@hits@@ genes**. MYCN expression was about 19% below control at 4 hours and 41% below control at 24 hours. This stronger relative decrease persisted across sensitivity checks.
+In NGP cells, the HCI-2509 to vehicle RNA abundance ratio changed between 4 and 24 hours for **@@hits@@ genes**. RNA sequencing placed MYCN about 19% below control at 4 hours and 41% below control at 24 hours. This stronger relative decrease persisted across sensitivity checks.
 :::
 
 ```{=html}
@@ -39,6 +39,8 @@ We compared HCI-2509 with DMSO separately at each harvest, then tested the chang
 :::
 
 These examples were selected after inspection. Confidence intervals are pointwise. KLF5 is sensitive to one observation, as shown in the [omission analysis](#sensitivity).
+
+**How MYCN compares with other measurements.** [Gupta et al., Figure 8 and Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC5839410/) reported no significant MYCN change by RT-PCR at 24 hours and no decrease in MYCN protein in NGP cells at 48 hours. The RT-PCR result leaves the 24-hour RNA estimate unconfirmed across assays. Neither measurement tested how the drug effect changed from 4 to 24 hours. The RNA-seq result alone cannot establish a decrease in MYCN protein.
 
 ![Drug effects and interaction estimates in six example genes. Horizontal intervals show uncertainty around each estimate.](interaction-effects.png){fig-alt="Six genes with lane-adjusted log2 drug effects at each time and the change between times."}
 

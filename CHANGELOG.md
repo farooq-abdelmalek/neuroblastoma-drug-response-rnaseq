@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Check the archived gene, sensitivity and pathway results in base R. Clarify the limits of the MYCN finding across assays.
+
 - Add a standalone Quarto report, searchable gene estimates, clean-checkout instructions and a manual evidence audit.
 
 - Reconcile all 1,403 Reactome results, archive both focal leading edges and add Figures 20–22. Update the workflow diagram.

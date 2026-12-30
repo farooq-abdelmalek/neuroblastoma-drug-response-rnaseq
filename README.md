@@ -12,7 +12,9 @@ The design includes 16 reported biological samples, four in each time-by-treatme
 
 ## Differential expression
 
-The HCI-2509 to DMSO expression ratio changed between 4 and 24 hours for **6,294 genes** at a 5% false discovery rate. After adjustment for sequencing lane, the estimated ratio increased for 3,153 genes and decreased for 3,141. For example, MYCN expression in treated cells was 81% of control at 4 h and 59% at 24 h.
+The HCI-2509 to DMSO expression ratio changed between 4 and 24 hours for **6,294 genes** at a 5% false discovery rate. After adjustment for sequencing lane, the estimated ratio increased for 3,153 genes and decreased for 3,141. For example, RNA-seq placed MYCN at 81% of control at 4 h and 59% at 24 h.
+
+The [scientific and technical audit](docs/phase13-audit.md) reproduced the discovery counts from archived estimates. The MYCN result is stable within this analysis. [Gupta et al., Figure 8](https://pmc.ncbi.nlm.nih.gov/articles/PMC5839410/) reported no significant MYCN change by RT-PCR at 24 h and no decrease in MYCN protein in NGP cells at 48 h.
 
 ![Six examples of time-specific effects and interaction estimates with pointwise confidence intervals.](docs/figures/interaction-effects.png)
 
@@ -62,7 +64,7 @@ The [sample review](docs/phase8-review.md) examines [replicate correlations](doc
 
 ![QC of all 16 libraries. Each group includes two libraries on each lane. Tile quality deficits are larger on lane 1, while two treated 24-hour libraries on lane 2 exceed 50% estimated duplication.](docs/figures/lane-qc.png)
 
-Each group spans both sequencing lanes, allowing an additive lane adjustment. Two treated libraries at 24 hours need follow-up during quantification. Rebuild the figure with `Rscript --vanilla scripts/plot_qc.R` from the [QC metrics](metadata/qc/raw_metrics.tsv) and [verified lane counts](metadata/qc/lane_counts.tsv).
+Each group spans both sequencing lanes, allowing an additive lane adjustment. The [quantification review](docs/phase7-review.md) retained both 24 h libraries with high duplication. Rebuild the figure with `Rscript --vanilla scripts/plot_qc.R` from the [QC metrics](metadata/qc/raw_metrics.tsv) and [verified lane counts](metadata/qc/lane_counts.tsv).
 
 ## How we check the reference
 
