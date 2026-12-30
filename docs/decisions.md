@@ -99,3 +99,7 @@ Build a [standalone Quarto report](phase12-report.md) from the approved snapshot
 ## Phase 13
 
 Audit the approved Phase 12 snapshot with separate base R calculations and the original review exports. Retain all discovery lists. Explain the limits of cross-assay evidence for MYCN in the report and overview. The [audit](phase13-audit.md) distinguishes internal checks from external review and raw-data reproduction.
+
+## Phase 14
+
+Lead with the treatment-by-time question and show ratios at both harvests. Figure 23 uses the archived estimates and pointwise intervals. Preserve the Phase 13 data, analysis plan and discovery lists. The [reproduction guide](reproduction.md) separates offline verification from processing raw reads. The owner selected MIT for original code and authorized a draft release with repository visibility unchanged.

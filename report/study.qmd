@@ -21,7 +21,7 @@ execute:
 ```
 
 ::: {.lead}
-In NGP cells, the HCI-2509 to vehicle RNA abundance ratio changed between 4 and 24 hours for **@@hits@@ genes**. RNA sequencing placed MYCN about 19% below control at 4 hours and 41% below control at 24 hours. This stronger relative decrease persisted across sensitivity checks.
+In NGP neuroblastoma cells, **@@hits@@ genes** showed a different response to HCI-2509 at 24 hours than at 4 hours. MYCN RNA fell further below the level in matched controls. CDKN1A moved closer to it.
 :::
 
 ```{=html}
@@ -30,7 +30,7 @@ In NGP cells, the HCI-2509 to vehicle RNA abundance ratio changed between 4 and 
 
 ## What changed between harvests? {#response}
 
-We compared HCI-2509 with DMSO separately at each harvest, then tested the change in that comparison. For each gene, the **interaction** is the log₂ drug-to-control ratio at 24 h minus the same quantity at 4 h. A value of +1 means the ratio doubled. A gene can remain below control at both times and still have a positive interaction, as CDKN1A illustrates.
+For each gene, we estimated the ratio of RNA abundance in treated cells to that in time-matched DMSO controls. A ratio of 1 means equal abundance. The **interaction** measures how much the ratio changed between harvests on a log₂ scale. A value of +1 means the ratio doubled.
 
 ::: {.table-wrap}
 | Gene | 4 h ratio | 24 h ratio | Interaction [95% CI] | Adjusted P |
@@ -38,7 +38,7 @@ We compared HCI-2509 with DMSO separately at each harvest, then tested the chang
 @@genes@@
 :::
 
-These examples were selected after inspection. Confidence intervals are pointwise. KLF5 is sensitive to one observation, as shown in the [omission analysis](#sensitivity).
+MYCN RNA was about 19% below control at 4 h and 41% below at 24 h. CDKN1A remained below control at both times, yet its interaction was positive because the gap narrowed. We selected these examples after inspecting the results. The table gives pointwise 95% confidence intervals for the interactions. One sample had a large influence on [KLF5](#sensitivity).
 
 **How MYCN compares with other measurements.** [Gupta et al., Figure 8 and Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC5839410/) reported no significant MYCN change by RT-PCR at 24 hours and no decrease in MYCN protein in NGP cells at 48 hours. The RT-PCR result leaves the 24-hour RNA estimate unconfirmed across assays. Neither measurement tested how the drug effect changed from 4 to 24 hours. The RNA-seq result alone cannot establish a decrease in MYCN protein.
 
@@ -46,7 +46,7 @@ These examples were selected after inspection. Confidence intervals are pointwis
 
 ### Why the direct test matters
 
-Among @@late_only@@ genes significant only at 24 h, **@@no_change_call@@ did not meet the interaction threshold**, including 26 filtered from adjustment. Conversely, @@neither@@ genes had a significant interaction although neither separate comparison passed its threshold. The change in the treatment effect requires its own test.
+Of the @@late_only@@ genes that met the significance threshold only at 24 h, **@@no_change_call@@ lacked a significant interaction**. This includes 26 genes filtered from adjustment. Another @@neither@@ genes showed a significant interaction even though neither time-specific comparison reached significance. Comparing two lists of significant genes would miss that distinction.
 
 ## Explore a gene {#lookup}
 
@@ -104,7 +104,7 @@ The results describe **relative RNA abundance in one cell line**. Changes in cel
 
 ## Evidence and sources {#sources}
 
-This report rebuilds the results from archived estimates. It does not rerun raw-read quantification or fit new models. The linked records require internet access. The figures and searchable gene data are embedded.
+The [audit](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/blob/1f046b5/docs/phase13-audit.md) checked archived estimates with separate R calculations. Rebuilding this report uses those estimates without repeating quantification or model fitting. The figures and gene search work offline. Following source links requires internet access and repository links require access to the project.
 
 - [Study design and sample records · GEO GSE104526](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104526) and [Gupta et al., 2018](https://doi.org/10.18632/oncotarget.24035)
 - [Statistical analysis plan](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/blob/511901a/docs/statistical-analysis-plan.md) and [versioned evidence](https://github.com/farooq-abdelmalek/neuroblastoma-drug-response-rnaseq/tree/511901a/metadata)

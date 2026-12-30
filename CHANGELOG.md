@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a graphical abstract, revise the report and distinguish archived verification from raw-read reanalysis. License the original code under MIT. The analysis plan and archived evidence are unchanged.
+
 - Check the archived gene, sensitivity and pathway results in base R. Clarify the limits of the MYCN finding across assays.
 
 - Add a standalone Quarto report, searchable gene estimates, clean-checkout instructions and a manual evidence audit.
