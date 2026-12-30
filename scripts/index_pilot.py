@@ -256,7 +256,7 @@ def main():
         evidence['status']='pilot_only'
         core.atomic_json(base/'pilot.json',evidence)
         print(json.dumps({k:evidence[k] for k in ('synthetic','chr22')},indent=2))
-        print('PASS: calibration only. No human index or sample quantification yet.')
+        print('PASS: synthetic controls and chromosome 22 calibration completed. No study reads used.')
 
 
 if __name__=='__main__':

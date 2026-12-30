@@ -179,7 +179,7 @@ def main():
         require(b.digest(MAP) == data['map_sha256'], 'Changed transcript map')
         summary = review(base / RUN, data)
         (base / 'summary.json').write_text(json.dumps(summary, indent=2, allow_nan=False) + '\n')
-        print('PASS: one library verified. Review required before any batch.')
+        print('PASS: one library verified. Review mapping rate, inferred library type, strand balance and peak memory in summary.json before running the batch.')
     else:
         raise ValueError('Expected prepare, run or review')
 

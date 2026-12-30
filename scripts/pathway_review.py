@@ -122,7 +122,7 @@ def finish(out):
     with zipfile.ZipFile(out/'review.zip','x',compression=zipfile.ZIP_DEFLATED) as z:
         for k in [*files,'audit.json']:
             z.write(out/k,k)
-    print('PASS: all pathway scores, leading edges and BH values reconciled. Review required.')
+    print('PASS: all pathway scores, leading edges and BH values reconciled. Review leading-edge genes in results.tsv and pathway overlap in links.tsv.')
 
 
 if __name__=='__main__':

@@ -254,7 +254,7 @@ def main():
                 core.atomic_json(stage/'report.json',report)
                 stage.rename(dest)
         print(json.dumps(report,indent=2))
-        print("PASS: reference inputs and primary transcript set verified. Indexing has not started.")
+        print("PASS: reference inputs and primary transcript set verified.")
 
 
 if __name__ == '__main__':

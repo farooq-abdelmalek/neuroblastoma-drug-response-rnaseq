@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acquire the approved GSE104526 FASTQs, with immutable metadata and integrity checks."""
+"""Download and verify GSE104526 FASTQs against the frozen ENA manifest (metadata/ena_PRJNA412925.tsv)."""
 import argparse
 import csv
 import datetime as dt
@@ -60,7 +60,7 @@ def by_run(rows, key="run_accession"):
 
 def validate_manifest(rows, design):
     a, d = by_run(rows), by_run(design, "run")
-    require(len(a) == len(d) == 16 and set(a) == set(d), "Run set differs from approved design")
+    require(len(a) == len(d) == 16 and set(a) == set(d), "The ENA manifest and metadata/GSE104526_design.tsv must list the same 16 runs.")
     require(len({x["sample_alias"] for x in rows}) == 16, "Duplicate GEO sample")
     require(len({x["sample_accession"] for x in rows}) == 16, "Duplicate BioSample")
     require(len({x["experiment_accession"] for x in rows}) == 16, "Duplicate experiment")
@@ -218,7 +218,7 @@ def main():
     print(f"Manifest PASS: {len(rows)} single-end libraries, 15,999,909,777 compressed bytes", flush=True)
     if args.check_manifest:
         return
-    require(sys.platform.startswith("linux"), "Acquisition is intended for the approved Linux execution environment")
+    require(sys.platform.startswith("linux"), "FASTQ download and file verification require Linux.")
     require(not args.download or (args.host_volume and shutil.which("curl")), "--download needs curl and --host-volume")
     root = ROOT.parent / "data/GSE104526"
     raw, provenance = root / "raw", root / "provenance"

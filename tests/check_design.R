@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # Reproduce the Phase 2 checks using base R. This file never reads expression data.
-# Run from the unpacked folder: Rscript --vanilla check_design.R GSE104526_design.tsv
+# From the repository root, run Rscript --vanilla tests/check_design.R metadata/GSE104526_design.tsv
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 1L) stop("Supply the path to GSE104526_design.tsv")
 options(contrasts = c("contr.treatment", "contr.poly"), width = 110)
@@ -119,7 +119,7 @@ cat("Synthetic sign tests | illustrative log2 effects only\n")
 print(observed)
 
 # Planning illustration: independent observations with common variance sigma^2.
-# The negative-binomial model will supply gene-specific SEs later.
+# These ratios illustrate contrast precision. The negative-binomial model estimates gene-specific SEs.
 ratio <- sqrt(diag(K %*% solve(crossprod(X)) %*% t(K)))
 assert(max(abs(ratio - c(1, sqrt(0.5), sqrt(0.5)))) < 1e-10, "SE illustration changed")
 cat("Equal-variance illustration, SE / sigma\n")

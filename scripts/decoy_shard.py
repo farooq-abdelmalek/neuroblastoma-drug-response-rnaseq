@@ -388,7 +388,7 @@ def main():
             core.atomic_json(logdir/'failure.json',evidence)
             raise
         print(json.dumps(evidence['chr22'],indent=2))
-        print('PASS: chr22 candidate decoy shard. No human index or sample quantification yet.')
+        print('PASS: chr22 candidate decoy shard saved with decoys.fa.gz, intervals.tsv and checksums in report.json.')
 
 
 if __name__=='__main__':

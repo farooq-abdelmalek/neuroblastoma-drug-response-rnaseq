@@ -113,7 +113,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host-volume", required=True, type=Path)
     args = parser.parse_args()
-    ena.require(sys.platform.startswith("linux"), "Run in approved Ubuntu environment")
+    ena.require(sys.platform.startswith("linux"), "The SRA pilot requires Linux. The study used Ubuntu under WSL2.")
     rows = ena.validate_manifest(ena.parse_tsv(ena.MANIFEST.read_text(encoding="utf8"), ena.FIELDS),
                                  ena.parse_tsv(ena.DESIGN.read_text(encoding="utf8")))
     row = ena.by_run(rows)[RUN]

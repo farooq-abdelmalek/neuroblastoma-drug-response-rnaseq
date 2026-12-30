@@ -154,7 +154,7 @@ def reconcile(folder, lengths, report):
                            first_missing=[[n,lengths[n]] for n in missing[:50]],
                            under_k=sum(n<pilot.K for n in lengths.values()),
                            mapped_probes=meta['num_mapped'],indexed_decoys=meta['num_decoy_targets'])
-    require(all(lengths[n]<pilot.K for n in missing),'Missing targets at or above k. Review required.')
+    require(all(lengths[n]<pilot.K for n in missing),'Missing targets at or above k. See targets.first_missing in the capacity report for up to 50 missing IDs and lengths.')
 
 
 def main():

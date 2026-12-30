@@ -78,7 +78,7 @@ def reconcile(out, expected):
                     and any(line.startswith(">>Adapter Content\t") for line in details[run]), "Missing QC module")
         print(run, count, "reads;", " | ".join(details[run]))
     (out / "module_status.json").write_text(json.dumps(details, indent=2) + "\n", encoding="utf8")
-    print(f"PASS: {len(expected)} matching QC report sets. Module flags still require review.")
+    print(f"PASS: {len(expected)} matching QC report sets. Review flags in module_status.json against the criteria in docs/phase5-qc.md.")
 
 
 if __name__ == "__main__":

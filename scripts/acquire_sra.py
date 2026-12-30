@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acquire the 16 approved runs from public SRA; reuse the verified pilot."""
+"""Retrieve the 16 runs in the GSE104526 manifest from public SRA, reusing the verified pilot."""
 import argparse
 import json
 import os

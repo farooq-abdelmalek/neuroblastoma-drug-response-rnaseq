@@ -38,7 +38,7 @@ class ReleaseTests(unittest.TestCase):
                                     row(True,False,False),row(False,True,True)]),(2,2,1,1,1))
 
     def test_approved_evidence(self):
-        # The release changes presentation only. A later analysis needs its own review.
+        # Compare archived evidence and the statistical plan against the fixed Phase 13 audit commit.
         paths = ['metadata','docs/statistical-analysis-plan.md']
         baseline = '1f046b5c8aa220e516c31cec8a1ade0420232097'
         subprocess.run(['git','diff','--exit-code','--quiet',baseline,'--',*paths],

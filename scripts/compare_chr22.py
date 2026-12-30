@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 6 reference-only comparison. Never publish an index or change checkpoints."""
+"""Compare chromosome 22 reference alignments without publishing an index or modifying saved checkpoints."""
 import json
 import os
 from pathlib import Path
